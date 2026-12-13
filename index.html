@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italiano grammar</title>
+<meta name="description" content="Italian A1 grammar trainer: a short rule recap, then exercises. Progress stays in your browser.">
+<meta name="claude-search" content="A personal Italian grammar trainer for an A1 course. Each unit first shows a short rehearsal of the rule with tables and examples, then exercises: pick the missing word, type the form, fill a whole verb table, turn a word plural, or put words in order. Units follow the class order (sounds, essere, articles, adjectives, avere, numbers, -are verbs, fare, plurals, -ere verbs, volere and potere, andare, prepositions, pronouns), track best scores and mistakes, and offer a mixed review of weak points.">
+<style>
+@font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3.woff") format("woff");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-Italic.woff") format("woff");font-weight:200 900;font-style:italic;font-display:swap}
+h1,h2,h3,.prompt,.score{letter-spacing:-.015em}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1615);--ink:light-dark(#13201f,#e6efee);--mute:light-dark(#566866,#9fb3b0);--line:light-dark(#dde6e5,#21403d);--teal:light-dark(#0d5c59,#0e4643);--tealtx:light-dark(#0d5c59,#7fd3cd);--soft:light-dark(#eaf4f3,#11302d);--red:light-dark(#cf2329,#ff6f6a);--redbtn:#cf2329;--yel:#ffc928;--card:light-dark(#ffffff,#122826);--grey:light-dark(#e3eaea,#28423f);--ok:light-dark(#0d5c59,#7fd3cd);--okbg:light-dark(#e2f2ef,#123b37);--nobg:light-dark(#fdecec,#3a1b1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0;color:inherit;background:none}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+[hidden]{display:none!important}
+.mute{color:var(--mute)}
+i[lang=it]{font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* hero */
+.hero{background:var(--teal);color:#fff;padding:20px 0 26px}
+.hero h1{font-size:clamp(36px,8vw,50px)}
+.hero .sub{margin:4px 0 14px;color:#cde5e2}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.13);border-radius:999px;padding:5px 13px;font-weight:600;font-size:15px}
+.pill b{color:var(--yel);margin-left:4px}
+.next{margin-top:18px;background:var(--card);color:var(--ink);border-radius:20px;padding:18px 18px 16px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.kicker{margin:0;color:var(--mute);font-weight:600;font-size:15px}
+.next h2{font-size:clamp(28px,6vw,36px);margin:4px 0 4px}
+.next p.x{margin:0 0 14px;color:var(--mute)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.go{background:var(--redbtn);color:#fff;font-weight:700;font-size:18px;padding:10px 24px}
+.go:hover:not(:disabled){filter:brightness(1.07)}
+.ghost{border:2px solid var(--line);font-weight:700;padding:8px 18px}
+.ghost:hover:not(:disabled){background:var(--soft)}
+.warn{margin:10px 0 0;color:var(--red);font-weight:600;font-size:15px}
+
+/* units list */
+main{padding:6px 0 40px}
+.part{margin-top:26px}
+.part h2{font-size:28px}
+.part h2 span{color:var(--red)}
+.part p{margin:2px 0 10px;color:var(--mute)}
+.unit{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;border:2px solid var(--line);margin:0 0 8px;background:var(--card)}
+.unit:hover{border-color:var(--tealtx)}
+.unit .num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--soft);color:var(--tealtx)}
+.unit .num.done{background:var(--teal);color:#fff}
+.unit .num.star{background:var(--yel);color:#13201f}
+.unit .mid{flex:1}
+.unit .tt{display:block;font-weight:700;line-height:1.25}
+.unit .xx{display:block;color:var(--mute);font-size:15px;line-height:1.3}
+.unit .st{flex:none;font-size:14px;font-weight:700;color:var(--mute);text-align:right}
+.unit .st.good{color:var(--tealtx)}
+.unit.later{opacity:.75}
+.unit.up{border-color:var(--yel)}
+
+/* learn */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.back{font-weight:700;color:var(--tealtx);padding:0 6px}
+.learn h2{font-size:clamp(32px,7vw,44px);margin:4px 0 12px}
+.blk p{margin:0 0 12px;max-width:62ch}
+.tbl{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;min-width:100%;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:700}
+td:first-child{font-weight:600}
+.tip{background:var(--soft);border-left:5px solid var(--yel);border-radius:10px;padding:9px 13px;margin:0 0 10px;max-width:62ch}
+.ex{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:8px 10px;border-radius:12px;margin:0 0 6px;border:2px solid var(--line)}
+.ex:hover{background:var(--soft)}
+.ex .itx{display:block;font-weight:700}
+.ex .etx{display:block;color:var(--mute);font-size:15px}
+.ex svg{flex:none;width:20px;height:20px;margin-top:4px;color:var(--tealtx)}
+.exs h3{font-size:22px;margin:16px 0 8px}
+.foot{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:12px 0 14px;margin-top:18px}
+.foot .go{width:100%}
+.chk{display:flex;gap:8px;align-items:center;margin:10px 0 0;font-weight:600;font-size:15px;color:var(--mute)}
+.chk input{width:20px;height:20px;accent-color:var(--teal)}
+.cover{margin:6px 0 0;font-size:15px}
+
+/* exercise */
+.top{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mute);font-weight:600}
+.prog{height:6px;background:var(--grey);border-radius:6px;overflow:hidden;margin:6px 0 0}
+.prog i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 16px;margin-top:14px}
+.ask{margin:0 0 8px;color:var(--mute);font-weight:700}
+.prompt{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:600;font-size:clamp(28px,7vw,40px);line-height:1.15;margin:0 0 14px;overflow-wrap:break-word}
+.prompt b{color:var(--tealtx)}
+.gap{display:inline-block;min-width:2.6em;border-bottom:3px solid var(--mute);text-align:center;line-height:1}
+.gap.ok{border-color:var(--ok);color:var(--ok)}
+.gap.no{border-color:var(--red);color:var(--red)}
+.opts{display:grid;gap:8px}
+.opts button{border:2px solid var(--line);text-align:left;padding:8px 14px;font-weight:600;font-size:19px;display:flex;gap:12px;align-items:center}
+.opts button:hover:not(:disabled){background:var(--soft)}
+.opts button span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--grey);font-size:14px;color:var(--mute)}
+.opts button.right{border-color:var(--ok);background:var(--okbg);opacity:1}
+.opts button.wrong{border-color:var(--red);background:var(--nobg);opacity:1}
+.inrow{display:flex;gap:8px}
+.inrow input,.vt input{flex:1;font:inherit;font-size:20px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}
+.vt{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center}
+.vt label{font-weight:700;color:var(--mute)}
+.vt input.ok{border-color:var(--ok);background:var(--okbg)}
+.vt input.no{border-color:var(--red);background:var(--nobg)}
+.vt .fix{font-weight:700;color:var(--ok);min-width:1em}
+.line{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.line.ok{border-color:var(--ok);border-style:solid;background:var(--okbg)}
+.line.no{border-color:var(--red);border-style:solid;background:var(--nobg)}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--card);padding:4px 12px;font-weight:600;font-size:18px;min-height:40px;border-radius:10px}
+.chip:hover:not(:disabled){background:var(--soft)}
+.fb{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+.verdict{margin:0;font-weight:700;font-size:19px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--red)}
+.sol{margin:4px 0 0;font-size:19px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sol b{color:var(--tealtx)}
+.say{flex:none;width:40px;height:40px;min-height:40px;border:2px solid var(--line);border-radius:50%;display:inline-grid;place-items:center}
+.say svg{width:18px;height:18px}
+.why{margin:6px 0 0;max-width:62ch}
+.en{margin:4px 0 0;color:var(--mute)}
+.acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.acts .go{flex:1}
+.peek{margin-top:12px}
+.peek summary{cursor:pointer;font-weight:700;color:var(--tealtx);min-height:44px;display:flex;align-items:center}
+.peek .blk{padding-top:4px}
+
+/* done */
+.score{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:700;font-size:64px;line-height:1;margin:10px 0 2px;color:var(--tealtx)}
+.miss{list-style:none;padding:0;margin:8px 0 0}
+.miss li{border-bottom:1px solid var(--line);padding:8px 0}
+.miss li b{color:var(--tealtx)}
+.load{padding:40px 0;text-align:center}
+.hint{color:var(--mute);font:600 15px "Source Sans 3",system-ui,sans-serif}
+.site{border-top:2px solid var(--line);margin-top:34px;padding:16px 0 30px;color:var(--mute);font-size:15px}
+.site p{margin:0 0 8px}
+.ex.on,.say.on{border-color:var(--yel);background:var(--soft)}
+.ex.on svg,.say.on svg{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.note{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,520px);background:#13201f;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:9}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+ <div class="wrap">
+  <h1>Italiano grammar</h1>
+  <p class="sub">Rehearse a rule, then practise it until it sticks. Units follow your course.</p>
+  <div class="pills" id="pills"></div>
+  <div class="next" id="next">
+   <p class="kicker" id="nextK">Loading your progress…</p>
+   <h2 id="nextT"></h2>
+   <p class="x" id="nextX"></p>
+   <div class="btns"><button class="go" id="nextGo" hidden>Start</button><button class="ghost" id="reviewGo" hidden>Mixed review</button></div>
+   <p class="warn" id="warn" hidden></p>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section id="vLoad" class="load"><p class="mute" id="loadText">Loading…</p></section>
+ <section id="vHome" hidden><div id="parts"></div></section>
+
+ <section id="vLearn" class="learn" hidden>
+  <div class="bar"><button class="back" data-home>← All units</button><span class="kicker" id="lCls"></span></div>
+  <p class="kicker" id="lK"></p>
+  <h2 id="lT"></h2>
+  <div class="blk" id="lBody"></div>
+  <div class="foot"><button class="go" id="lGo">Start the exercises</button></div>
+  <label class="chk"><input type="checkbox" id="typeAll"> Type every answer instead of picking (harder)</label>
+  <p class="cover" id="coverWrap" hidden><button class="ghost" id="coverBtn">We’ve covered this in class</button></p>
+  <div style="height:24px"></div>
+ </section>
+
+ <section id="vEx" hidden>
+  <div class="bar"><button class="back" data-home>← All units</button><span class="kicker" id="eUnit"></span></div>
+  <div class="top"><span id="eStep"></span><span id="eCount"></span></div>
+  <div class="prog"><i id="eBar"></i></div>
+  <div class="card">
+   <p class="ask" id="eAsk"></p>
+   <p class="prompt" id="ePrompt" lang="it"></p>
+   <div class="opts" id="eOpts" hidden></div>
+   <form class="inrow" id="eForm" hidden autocomplete="off"><input id="eIn" lang="it" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Your answer"></form>
+   <form class="vt" id="eTable" hidden autocomplete="off"></form>
+   <div id="eOrder" hidden><div class="line" id="eLine" aria-label="Your sentence"></div><div class="pool" id="ePool"></div></div>
+   <div class="fb" id="eFb" hidden>
+    <p class="verdict" id="eVerdict"></p>
+    <p class="sol" id="eSol"></p>
+    <p class="why" id="eWhy"></p>
+    <p class="en" id="eEn"></p>
+   </div>
+   <div class="acts">
+    <button class="go" id="eCheck">Check</button>
+    <button class="go" id="eNext" hidden>Continue</button>
+    <button class="ghost" id="eOvr" hidden>I was right</button>
+   </div>
+  </div>
+  <details class="peek" id="ePeek"><summary>Peek at the rule</summary><div class="blk" id="ePeekBody"></div></details>
+ </section>
+
+ <section id="vDone" hidden>
+  <div class="bar"><button class="back" data-home>← All units</button></div>
+  <p class="kicker" id="dK"></p>
+  <p class="score" id="dScore"></p>
+  <p id="dText"></p>
+  <div class="btns" style="margin-top:12px"><button class="go" id="dNext">Next unit</button><button class="ghost" id="dAgain">Practise again</button></div>
+  <h3 id="dMissH" style="font-size:24px;margin:26px 0 0">Worth another look</h3>
+  <ul class="miss" id="dMiss"></ul>
+ </section>
+<footer class="site" id="site" hidden>
+  <p>Your progress is saved in this browser only, on this device. Nothing is sent anywhere.</p>
+  <p>Sound uses your device’s Italian voice. On an iPhone, turn off silent mode to hear it.</p>
+  <button class="ghost" id="resetBtn">Reset my progress</button>
+ </footer>
+</main>
+
+<p class="note" id="note" role="status" hidden></p>
+<script>
+/* Grammar units, in course order. Item ids are unit id + index: only ever append items, never reorder.
+   Learn blocks: ['p',text] ['t',[head],[rows]] ['e',italian,english] ['tip',text]
+   Items: c = pick the gap · w = type the gap · q = question with options · t = type a transformation
+          f = fill a whole verb table · o = put the words in order
+   Text markup: **bold**, *Italian*. */
+const PARTS=[
+  {n:1,t:'First steps',x:'Sounds, being and having, and how nouns, articles and adjectives fit together.'},
+  {n:2,t:'Everyday sentences',x:'Regular verbs, fare, “the”, and the words you need to talk about yourself.'},
+  {n:3,t:'More than one',x:'Plural nouns, plural articles and adjectives that follow them.'},
+  {n:4,t:'More verbs',x:'The second verb group and the irregular verbs you use every day.'},
+  {n:5,t:'Linking it all',x:'Small words, prepositions, pronouns and big numbers.'},
+  {n:6,t:'Coming up',x:'Not covered in class yet. Open them when you get there, or peek ahead.'}
+];
+const P=['io','tu','lui / lei','noi','voi','loro'];
+const UNITS=[
+/* ---------------- Part 1 ---------------- */
+{id:'u01',part:1,t:'Sounds: c, g, ch, gh',x:'When c and g are soft or hard, and the silent h.',cls:'28.10 · 4.11 · 11.11',
+learn:[
+ ['p','**C** and **G** change their sound depending on the vowel after them. Get this right and you can read any Italian word aloud.'],
+ ['t',['','soft','hard'],[
+  ['**c**','*ce, ci* — like “ch” in “chess”: *cena, arrivederci*','*ca, co, cu, che, chi* — like “k”: *casa, cosa, cuoco, che, chiaro*'],
+  ['**g**','*ge, gi* — like “j” in “jam”: *gelato, buongiorno*','*ga, go, gu, ghe, ghi* — like “g” in “go”: *gallo, gola, gusto, ghepardo, ghiro*']]],
+ ['tip','The **h** makes c and g hard before e and i: *ci* sounds “chee”, *chi* sounds “kee”.'],
+ ['tip','On its own, **h** is silent: *ho, hai, ha* sound like “o, ai, a”.'],
+ ['p','Two more pairs: **gn** sounds like the Spanish ñ (*signora, gnocchi*); **gli** sounds like the “lli” in “million” (*figlio, famiglia*).'],
+ ['e','Buongiorno, Chiara!','Good morning, Chiara!'],
+ ['e','Che cosa mangi? Un gelato.','What are you eating? An ice cream.'],
+ ['e','La signora ha un figlio.','The lady has a son.']],
+items:[
+ {k:'q',p:'In **cena** the c is…',a:'soft',o:['hard'],w:'c + e → soft, like “ch” in “chess”.'},
+ {k:'q',p:'In **cuore** the c is…',a:'hard',o:['soft'],w:'c + u → hard, like “k”.'},
+ {k:'q',p:'In **gelato** the g is…',a:'soft',o:['hard'],w:'g + e → soft, like “j”.'},
+ {k:'q',p:'In **funghi** the g is…',a:'hard',o:['soft'],w:'g + h + i → hard. The h keeps it hard.'},
+ {k:'q',p:'In **chiave** (key), ch sounds like…',a:'“k”',o:['“ch” in “church”','“sh”'],w:'In Italian, ch is always hard: “kee-ah-ve”.'},
+ {k:'q',p:'Which word has a hard c?',a:'cosa',o:['cena','ciao','arancia'],w:'c + o → hard. The others have c + e/i → soft.'},
+ {k:'q',p:'Which word has a soft g?',a:'giraffa',o:['gatto','gufo','ghiaccio'],w:'g + i → soft. In ghiaccio the h keeps the g hard.'},
+ {k:'q',p:'How do you write “kee-ah-ve” (key)?',a:'chiave',o:['ciave','kiave','cchiave'],w:'The “k” sound before i is written ch.'},
+ {k:'q',p:'How do you write “ghe-par-do” (cheetah, with a hard g)?',a:'ghepardo',o:['gepardo','guepardo','gheppardo'],w:'Hard g before e is written gh.'},
+ {k:'q',p:'Which word starts with a soft sound?',a:'cipolla',o:['carota','colla','cuore'],w:'c + i → soft.'},
+ {k:'q',p:'In **ho** (I have), the h is…',a:'silent',o:['like English “h”','like “k”'],w:'Italian h is never pronounced.'},
+ {k:'q',p:'**gn** in *signora* sounds like…',a:'ñ in Spanish “España”',o:['g and n said separately','“gn” in English “signal”'],w:'gn is one sound: “si-ño-ra”.'},
+ {k:'q',p:'**gli** in *famiglia* sounds like…',a:'“lli” in “million”',o:['“gl” in “glue”','“gli” in “glitter”'],w:'gli is one soft l-sound: “fa-mi-lya”.'}
+]},
+{id:'u02',part:1,t:'Essere and the subject pronouns',x:'sono, sei, è… plus non, Lei and essere di.',cls:'28.10 · 18.11',
+learn:[
+ ['p','**essere** means “to be”. It is irregular, so the six forms are learned by heart.'],
+ ['t',['','essere','pronoun means'],[['io','sono','I'],['tu','sei','you (informal)'],['lui / lei / Lei','è','he / she / you (formal)'],['noi','siamo','we'],['voi','siete','you (plural)'],['loro','sono','they']]],
+ ['tip','Italians usually leave out the pronoun, because the verb already says who: *Sono di Brescia.* = I’m from Brescia.'],
+ ['tip','**Lei** with a capital L is the polite “you” (German *Sie*), for men and women. It uses the lui/lei form: *Lei è italiano, signor Rossi?*'],
+ ['tip','**non** goes straight before the verb: *Non sono tedesca.* A question has the same word order; only your voice goes up: *Sei italiana?*'],
+ ['tip','**è** with an accent = is. **e** without an accent = and.'],
+ ['p','Say where you are from with **essere di** + city: *Sono di Francoforte.*'],
+ ['e','Io sono di Brescia, e tu?','I’m from Brescia, and you?'],
+ ['e','Lei è di Roma, signora?','Are you from Rome, madam?'],
+ ['e','Noi siamo tedeschi.','We are German.'],
+ ['e','Loro non sono a casa.','They aren’t at home.']],
+items:[
+ {k:'c',s:'Io ___ di Brescia.',a:'sono',o:['sei','è','siamo'],en:'I’m from Brescia.'},
+ {k:'c',s:'Tu ___ italiana?',a:'sei',o:['sono','è','siete'],en:'Are you Italian?'},
+ {k:'c',s:'Marco ___ di Napoli.',a:'è',o:['e','sei','sono'],en:'Marco is from Naples.',w:'Marco = lui → è. Without the accent, e means “and”.'},
+ {k:'c',s:'Noi ___ studenti.',a:'siamo',o:['siete','sono','sei'],en:'We are students.'},
+ {k:'c',s:'Voi ___ di Roma?',a:'siete',o:['siamo','sono','è'],en:'Are you (all) from Rome?'},
+ {k:'c',s:'Anna e Luca ___ amici.',a:'sono',o:['siamo','è','siete'],en:'Anna and Luca are friends.',w:'Anna e Luca = loro → sono (the same word as io sono).'},
+ {k:'q',p:'You speak politely to Signor Bianchi. Which question is right?',a:'Lei è di Milano?',o:['Tu sei di Milano?','Lui sei di Milano?'],w:'Formal “you” = Lei + è.'},
+ {k:'w',s:'Io non ___ tedesca. (essere)',a:'sono',en:'I’m not German.'},
+ {k:'w',s:'Di dove ___ voi? (essere)',a:'siete',en:'Where are you (all) from?'},
+ {k:'w',s:'Loro ___ di Francoforte. (essere)',a:'sono',en:'They are from Frankfurt.'},
+ {k:'f',v:'essere',en:'to be',f:['sono','sei','è','siamo','siete','sono']},
+ {k:'o',s:'Io non sono di Roma.',en:'I’m not from Rome.'},
+ {k:'o',s:'Noi non siamo stanchi.',en:'We aren’t tired.'}
+]},
+{id:'u03',part:1,t:'Nouns: masculine or feminine',x:'-o, -a and -e endings, and the exceptions.',cls:'4.11',
+learn:[
+ ['p','Every Italian noun is masculine or feminine. The last letter usually tells you which.'],
+ ['t',['ending','gender','examples'],[['-o','masculine','*zaino, libro, ragazzo*'],['-a','feminine','*casa, maestra, ragazza*'],['-e','either: learn it with the article','*il fiore* (m), *la chiave* (f), *lo studente* (m)']]],
+ ['tip','Nouns ending in **-ione** are feminine: *la lezione, la stazione, l’informazione*.'],
+ ['tip','Exceptions to remember: *la mano* (hand) is feminine; *il problema, il programma* are masculine; *la foto, la radio* are feminine.'],
+ ['tip','Words for people often have both forms: *amico → amica, maestro → maestra, signore → signora*. Some are both, and only the article changes: *il / la collega, il / la cantante*.'],
+ ['e','Ho un libro e una penna.','I have a book and a pen.'],
+ ['e','La lezione è interessante.','The lesson is interesting.'],
+ ['e','Il problema è difficile.','The problem is difficult.']],
+items:[
+ {k:'q',p:'**zaino** is…',a:'masculine',o:['feminine'],w:'-o → masculine: lo zaino.'},
+ {k:'q',p:'**finestra** is…',a:'feminine',o:['masculine'],w:'-a → feminine: la finestra.'},
+ {k:'q',p:'**lezione** is…',a:'feminine',o:['masculine'],w:'-ione → feminine: la lezione.'},
+ {k:'q',p:'**problema** is…',a:'masculine',o:['feminine'],w:'Exception: il problema, like il programma.'},
+ {k:'q',p:'**mano** (hand) is…',a:'feminine',o:['masculine'],w:'Exception: la mano.'},
+ {k:'q',p:'**ristorante** is…',a:'masculine',o:['feminine'],w:'-e nouns can be either; this one is il ristorante.'},
+ {k:'q',p:'**chiave** (key) is…',a:'feminine',o:['masculine'],w:'-e noun, feminine: la chiave.'},
+ {k:'q',p:'**stazione** is…',a:'feminine',o:['masculine'],w:'-ione → feminine: la stazione.'},
+ {k:'t',p:'Make it feminine: **amico**',a:'amica',en:'friend'},
+ {k:'t',p:'Make it feminine: **maestro**',a:'maestra',en:'teacher'},
+ {k:'t',p:'Make it feminine: **signore**',a:'signora',en:'gentleman → lady'},
+ {k:'q',p:'**giornale** (newspaper) is…',a:'masculine',o:['feminine'],w:'-e noun, masculine: il giornale.'},
+ {k:'q',p:'**notte** (night) is…',a:'feminine',o:['masculine'],w:'-e noun, feminine: la notte.'}
+]},
+{id:'u04',part:1,t:'A, an: un, uno, una, un’',x:'Which one depends on gender and on the next letter.',cls:'4.11 · 11.11',
+learn:[
+ ['p','The word for “a / an” changes with the gender of the noun and with the first letter of the next word.'],
+ ['t',['before…','masculine','feminine'],[['most consonants','**un** libro','**una** casa'],['a vowel','**un** amico','**un’** amica'],['s + consonant, z, ps, gn, y','**uno** studente, **uno** zaino','**una** studentessa']]],
+ ['tip','Masculine never takes an apostrophe: *un amico*. Feminine before a vowel does: *un’amica*. That’s how you can see the difference in writing.'],
+ ['tip','The article goes with the word right after it, even if that’s an adjective: *un ottimo atleta*, *uno strano libro*.'],
+ ['tip','Jobs after **essere** take un / una: *Sono un’insegnante.*'],
+ ['e','Ho uno zaino e una penna.','I have a backpack and a pen.'],
+ ['e','Lei è un’amica di Marco.','She is a friend of Marco’s.'],
+ ['e','Lui è uno studente.','He is a student.']],
+items:[
+ {k:'c',s:'___ libro',a:'un',o:['uno','una','un’'],en:'a book'},
+ {k:'c',s:'___ zaino',a:'uno',o:['un','una','un’'],en:'a backpack',w:'z → uno.'},
+ {k:'c',s:'___ amica',a:'un’',o:['un','una','uno'],en:'a (female) friend',w:'Feminine before a vowel → un’.'},
+ {k:'c',s:'___ amico',a:'un',o:['un’','uno','una'],en:'a (male) friend',w:'Masculine before a vowel → un, with no apostrophe.'},
+ {k:'c',s:'___ studente',a:'uno',o:['un','una','un’'],en:'a student',w:'s + consonant → uno.'},
+ {k:'c',s:'___ psicologo',a:'uno',o:['un','una','un’'],en:'a psychologist',w:'ps → uno.'},
+ {k:'c',s:'___ casa',a:'una',o:['un','un’','uno'],en:'a house'},
+ {k:'c',s:'___ yogurt',a:'uno',o:['un','una','un’'],en:'a yoghurt',w:'y → uno.'},
+ {k:'w',s:'Io ho ___ mela nello zaino.',a:'una',en:'I have an apple in my backpack.'},
+ {k:'w',s:'Il nonno ha ___ orologio antico.',a:'un',en:'Grandpa has an antique watch.'},
+ {k:'w',s:'Elena ha ___ arancia.',a:'un’',en:'Elena has an orange.',w:'arancia is feminine and starts with a vowel → un’.'},
+ {k:'w',s:'Tu sei ___ ottimo atleta.',a:'un',en:'You are an excellent athlete.',w:'The article goes with ottimo, which starts with a vowel → un.'},
+ {k:'w',s:'Il pirata ha ___ isola segreta.',a:'un’',en:'The pirate has a secret island.'},
+ {k:'w',s:'Io ho ___ zio a Roma.',a:'uno',en:'I have an uncle in Rome.'}
+]},
+{id:'u05',part:1,t:'Adjectives agree',x:'bravo, brava, intelligente: matching the noun.',cls:'28.10 · 18.11',
+learn:[
+ ['p','An adjective takes the gender of the noun it describes. Most adjectives come **after** the noun: *un ragazzo bravo, una casa grande*.'],
+ ['t',['type','masculine','feminine'],[['-o / -a','bravo, italiano','brava, italiana'],['-e (same for both)','intelligente, francese','intelligente, francese']]],
+ ['tip','Look at the noun’s gender, not its ending: *il problema* is masculine, so *il problema nuovo*.'],
+ ['tip','Nationalities are adjectives and start with a small letter: *Anna è tedesca. Pierre è francese.*'],
+ ['tip','A few short, common adjectives often go before the noun: *una bella casa, un buon caffè*. Both orders are fine at your level.'],
+ ['e','Marco è italiano, Giulia è italiana.','Marco is Italian, Giulia is Italian.'],
+ ['e','Ho un gatto nero.','I have a black cat.'],
+ ['e','La professoressa è seria.','The teacher is serious.'],
+ ['e','L’uomo è prudente e la donna è intelligente.','The man is careful and the woman is intelligent.']],
+items:[
+ {k:'c',s:'Giulia è ___. (italiano)',a:'italiana',o:['italiano','italiane','italiani'],en:'Giulia is Italian.'},
+ {k:'c',s:'Pierre è ___. (francese)',a:'francese',o:['francesa','franceso','francesi'],en:'Pierre is French.',w:'-e adjectives are the same for masculine and feminine.'},
+ {k:'c',s:'un ragazzo ___ (bravo)',a:'bravo',o:['brava','bravi','brave'],en:'a good boy'},
+ {k:'c',s:'una donna ___ (bello)',a:'bella',o:['bello','belle','belli'],en:'a beautiful woman'},
+ {k:'c',s:'La professoressa è ___. (serio)',a:'seria',o:['serio','serie','seri'],en:'The teacher is serious.'},
+ {k:'c',s:'Anna è molto ___. (intelligente)',a:'intelligente',o:['intelligenta','intelligento','intelligenti'],en:'Anna is very intelligent.'},
+ {k:'w',s:'Sara è ___. (tedesco)',a:'tedesca',en:'Sara is German.'},
+ {k:'w',s:'Il caffè è ___. (buono)',a:'buono',en:'The coffee is good.'},
+ {k:'w',s:'La pizza è ___. (buono)',a:'buona',en:'The pizza is good.'},
+ {k:'w',s:'Luca è ___. (simpatico)',a:'simpatico',en:'Luca is nice.'},
+ {k:'w',s:'Marta è ___. (simpatico)',a:'simpatica',en:'Marta is nice.'},
+ {k:'o',s:'Ho un gatto grande.',en:'I have a big cat.',alt:['Ho un grande gatto.']},
+ {k:'o',s:'Sono una figlia simpatica.',en:'I am a nice daughter.'}
+]},
+{id:'u06',part:1,t:'Avere: to have',x:'ho, hai, ha… and when Italian says “have” for “be”.',cls:'4.11 · 18.11',
+learn:[
+ ['p','**avere** means “to have”. Also irregular. The **h** is never pronounced: *ho* sounds like “o”.'],
+ ['t',['','avere'],[['io','ho'],['tu','hai'],['lui / lei / Lei','ha'],['noi','abbiamo'],['voi','avete'],['loro','hanno']]],
+ ['tip','The h is only there to tell words apart: *ho* (I have) vs *o* (or), *ha* (has) vs *a* (to), *hanno* (they have) vs *anno* (year).'],
+ ['tip','Italian uses **avere** where English uses “to be”: *Ho 35 anni* (I’m 35), *Ho fame* (I’m hungry), *Ho sete* (I’m thirsty).'],
+ ['tip','Negation as always: *Non ho un cane.*'],
+ ['e','Ho una domanda.','I have a question.'],
+ ['e','Quanti anni hai?','How old are you?'],
+ ['e','Noi abbiamo una casa piccola.','We have a small house.'],
+ ['e','I bambini hanno fame.','The children are hungry.']],
+items:[
+ {k:'c',s:'Io ___ una domanda.',a:'ho',o:['hai','ha','hanno'],en:'I have a question.'},
+ {k:'c',s:'Tu ___ un cane?',a:'hai',o:['ho','ha','avete'],en:'Do you have a dog?'},
+ {k:'c',s:'Il nonno ___ un orologio antico.',a:'ha',o:['a','hai','hanno'],en:'Grandpa has an antique watch.',w:'lui → ha. Without the h, a means “to / at”.'},
+ {k:'c',s:'Noi ___ fame.',a:'abbiamo',o:['avete','hanno','siamo'],en:'We are hungry.',w:'Hunger uses avere: avere fame.'},
+ {k:'c',s:'Voi ___ tempo stasera?',a:'avete',o:['abbiamo','hanno','siete'],en:'Do you (all) have time tonight?'},
+ {k:'c',s:'I bambini ___ un gatto.',a:'hanno',o:['anno','ha','avete'],en:'The children have a cat.',w:'loro → hanno. Without the h, anno means “year”.'},
+ {k:'q',p:'How do you say “I’m 30”?',a:'Ho 30 anni.',o:['Sono 30 anni.','Ho 30 anno.'],w:'Age uses avere and the plural anni.'},
+ {k:'w',s:'Quanti anni ___ tu? (avere)',a:'hai',en:'How old are you?'},
+ {k:'w',s:'Io non ___ un cane. (avere)',a:'ho',en:'I don’t have a dog.'},
+ {k:'w',s:'Loro ___ una villetta. (avere)',a:'hanno',en:'They have a small house.'},
+ {k:'f',v:'avere',en:'to have',f:['ho','hai','ha','abbiamo','avete','hanno']},
+ {k:'c',s:'Luca ___ un bravo ragazzo.',a:'è',o:['ha'],en:'Luca is a good boy.',w:'He IS a good boy → essere.'},
+ {k:'c',s:'Tu ___ una sciarpa gialla.',a:'hai',o:['sei'],en:'You have a yellow scarf.',w:'You HAVE a scarf → avere.'},
+ {k:'o',s:'Io non ho un cane.',en:'I don’t have a dog.'}
+]},
+{id:'u07',part:1,t:'Numbers 0–100',x:'From zero to cento, and the maths words from class.',cls:'4.11 · 11.11',
+learn:[
+ ['p','0 to 20 have their own words. After that the pattern is regular: tens + units.'],
+ ['t',['','',''],[['0 zero','7 sette','14 quattordici'],['1 uno','8 otto','15 quindici'],['2 due','9 nove','16 sedici'],['3 tre','10 dieci','17 diciassette'],['4 quattro','11 undici','18 diciotto'],['5 cinque','12 dodici','19 diciannove'],['6 sei','13 tredici','20 venti']]],
+ ['t',['tens','',''],[['20 venti','50 cinquanta','80 ottanta'],['30 trenta','60 sessanta','90 novanta'],['40 quaranta','70 settanta','100 cento']]],
+ ['tip','Before **uno** and **otto** the tens drop their last vowel: *ventuno, ventotto, trentuno, trentotto*.'],
+ ['tip','**tre** at the end gets an accent: *ventitré, trentatré*.'],
+ ['p','Maths words from class: *più* (+), *meno* (−), *per* (×), *diviso* (÷), *uguale* or *fa* (=).'],
+ ['e','Sette più sei uguale tredici.','Seven plus six equals thirteen.'],
+ ['e','Quindici diviso cinque fa tre.','Fifteen divided by five is three.'],
+ ['e','Ho ventotto anni.','I’m twenty-eight.']],
+items:[
+ {k:'c',s:'21 = ___',a:'ventuno',o:['ventiuno','ventuna','vent’uno'],w:'venti + uno → ventuno: the i drops.'},
+ {k:'c',s:'28 = ___',a:'ventotto',o:['ventiotto','ventotte','vintotto'],w:'venti + otto → ventotto.'},
+ {k:'c',s:'17 = ___',a:'diciassette',o:['settedici','dicisette','diciasette']},
+ {k:'c',s:'50 = ___',a:'cinquanta',o:['cinquecento','quindici','cinquenta']},
+ {k:'c',s:'90 = ___',a:'novanta',o:['novecento','diciannove','noventa']},
+ {k:'c',s:'7 + 6 = ___',a:'tredici',o:['dodici','quattordici','sedici'],en:'Seven plus six equals thirteen.'},
+ {k:'w',s:'15 − 8 = ___',a:'sette',en:'Fifteen minus eight is seven.'},
+ {k:'w',s:'3 × 4 = ___',a:'dodici',en:'Three times four is twelve.'},
+ {k:'w',s:'18 ÷ 3 = ___',a:'sei',en:'Eighteen divided by three is six.'},
+ {k:'w',s:'9 + 5 = ___',a:'quattordici',en:'Nine plus five is fourteen.'},
+ {k:'t',p:'Write **41** in words',a:'quarantuno'},
+ {k:'t',p:'Write **68** in words',a:'sessantotto'},
+ {k:'t',p:'Write **99** in words',a:'novantanove'},
+ {k:'w',s:'Ho ___ anni. (23)',a:'ventitré',en:'I’m twenty-three.',w:'tre at the end of a number takes an accent: ventitré.'}
+]},
+/* ---------------- Part 2 ---------------- */
+{id:'u08',part:2,t:'Verbs in -are',x:'parlo, parli, parla… and the -care / -iare traps.',cls:'11.11 · 18.11',
+learn:[
+ ['p','Most Italian verbs end in **-are**. Take off -are and add the ending for each person.'],
+ ['t',['','parlare (to speak)','ending'],[['io','parlo','-o'],['tu','parli','-i'],['lui / lei / Lei','parla','-a'],['noi','parliamo','-iamo'],['voi','parlate','-ate'],['loro','parlano','-ano']]],
+ ['tip','Stress: *pàrlano*. The loro form is stressed like the io form, not on the ending.'],
+ ['tip','Verbs in **-care / -gare** add an h to keep the hard sound before i: *cercare → cerchi, cerchiamo*; *pagare → paghi, paghiamo*.'],
+ ['tip','Verbs in **-iare** keep only one i: *mangiare → mangi, mangiamo*; *studiare → studi, studiamo*.'],
+ ['p','From class: abitare, lavorare, studiare, mangiare, ascoltare, guardare, aspettare, comprare, cucinare, cercare, trovare, portare, visitare, preparare, amare.'],
+ ['e','Io abito a Francoforte.','I live in Frankfurt.'],
+ ['e','Dove lavori?','Where do you work?'],
+ ['e','Noi mangiamo a casa.','We eat at home.'],
+ ['e','Perché studi italiano? Studio italiano perché amo l’Italia.','Why do you study Italian? I study Italian because I love Italy.']],
+items:[
+ {k:'c',s:'Io ___ in centro. (abitare)',a:'abito',o:['abiti','abita','abitano'],en:'I live in the centre.'},
+ {k:'c',s:'Tu ___ la TV? (guardare)',a:'guardi',o:['guarda','guardo','guardate'],en:'Do you watch TV?'},
+ {k:'c',s:'Lei ___ tre lingue. (parlare)',a:'parla',o:['parle','parli','parlo'],en:'She speaks three languages.'},
+ {k:'c',s:'Loro ___ in un ufficio. (lavorare)',a:'lavorano',o:['lavorono','lavora','lavorate'],en:'They work in an office.',w:'-are verbs: loro → -ano.'},
+ {k:'c',s:'Noi ___ un albergo economico. (cercare)',a:'cerchiamo',o:['cerciamo','cercate','cercano'],en:'We are looking for a cheap hotel.',w:'The h keeps the c hard before i.'},
+ {k:'c',s:'Tu ___ italiano? (studiare)',a:'studi',o:['studii','studia','studio'],en:'Do you study Italian?',w:'studiare → tu studi, with only one i.'},
+ {k:'w',s:'Noi ___ il treno. (aspettare)',a:'aspettiamo',en:'We are waiting for the train.'},
+ {k:'w',s:'Voi ___ la musica? (ascoltare)',a:'ascoltate',en:'Are you (all) listening to the music?'},
+ {k:'w',s:'Marco ___ una macchina. (comprare)',a:'compra',en:'Marco is buying a car.'},
+ {k:'w',s:'Io ___ la cena. (preparare)',a:'preparo',en:'I’m making dinner.'},
+ {k:'w',s:'Tu ___ con la carta? (pagare)',a:'paghi',en:'Are you paying by card?',w:'paghi: the h keeps the g hard.'},
+ {k:'f',v:'mangiare',en:'to eat',f:['mangio','mangi','mangia','mangiamo','mangiate','mangiano']},
+ {k:'f',v:'lavorare',en:'to work',f:['lavoro','lavori','lavora','lavoriamo','lavorate','lavorano']},
+ {k:'o',s:'Perché studi italiano?',en:'Why do you study Italian?'}
+]},
+{id:'u09',part:2,t:'Fare: to do, to make',x:'faccio, fai, fa… and talking about your job.',cls:'11.11 · 18.11',
+learn:[
+ ['p','**fare** means “to do” or “to make”. Irregular, and used everywhere.'],
+ ['t',['','fare'],[['io','faccio'],['tu','fai'],['lui / lei / Lei','fa'],['noi','facciamo'],['voi','fate'],['loro','fanno']]],
+ ['p','Three ways to say what you do for a living:'],
+ ['t',['','pattern'],[['*Sono un’insegnante.*','essere + un / una + job'],['*Faccio l’insegnante.*','fare + il / la / l’ + job'],['*Lavoro come insegnante.*','lavorare come + job (no article)']]],
+ ['tip','Fixed phrases with fare: *fare colazione* (have breakfast), *fare la spesa* (do the food shopping), *fare una pausa* (take a break), *fare il bagno / la doccia* (have a bath / shower).'],
+ ['e','Che lavoro fai?','What do you do for work?'],
+ ['e','Faccio l’ingegnere.','I’m an engineer.'],
+ ['e','Facciamo colazione al bar.','We have breakfast at the café.'],
+ ['e','Cosa fate stasera?','What are you (all) doing tonight?']],
+items:[
+ {k:'c',s:'Che lavoro ___ tu?',a:'fai',o:['fa','faccio','fate'],en:'What do you do for work?'},
+ {k:'c',s:'Io ___ colazione al bar.',a:'faccio',o:['fai','fa','facciamo'],en:'I have breakfast at the café.'},
+ {k:'c',s:'Che cosa ___ Marco?',a:'fa',o:['fai','faccio','fanno'],en:'What is Marco doing?'},
+ {k:'c',s:'Noi ___ una pausa.',a:'facciamo',o:['faciamo','fate','fanno'],en:'We take a break.'},
+ {k:'c',s:'Cosa ___ voi stasera?',a:'fate',o:['fatte','facete','fanno'],en:'What are you (all) doing tonight?'},
+ {k:'c',s:'I ragazzi ___ la spesa.',a:'fanno',o:['fano','fa','fate'],en:'The boys do the shopping.'},
+ {k:'w',s:'Tu ___ il bagno o la doccia? (fare)',a:'fai',en:'Do you have a bath or a shower?'},
+ {k:'w',s:'Io ___ l’insegnante. (fare)',a:'faccio',en:'I’m a teacher.'},
+ {k:'c',s:'Faccio ___ medico.',a:'il',o:['un','lo','come'],en:'I’m a doctor.',w:'fare + definite article + job: faccio il medico.'},
+ {k:'c',s:'Anna è ___ insegnante.',a:'un’',o:['l’','un','una'],en:'Anna is a teacher.',w:'essere + un / una; feminine before a vowel → un’.'},
+ {k:'c',s:'Lavoro ___ cameriere.',a:'come',o:['il','un','per'],en:'I work as a waiter.',w:'lavorare come + job, with no article.'},
+ {k:'f',v:'fare',en:'to do, to make',f:['faccio','fai','fa','facciamo','fate','fanno']},
+ {k:'o',s:'Faccio colazione al bar.',en:'I have breakfast at the café.'}
+]},
+{id:'u10',part:2,t:'The: il, lo, la, l’',x:'The definite article, built on what you know from un / uno.',cls:'11.11 · 18.11',
+learn:[
+ ['p','The word for “the” follows the same logic as un / uno / una / un’.'],
+ ['t',['before…','masculine','feminine'],[['most consonants','**il** libro','**la** casa'],['a vowel','**l’**amico','**l’**amica'],['s + consonant, z, ps, gn, y','**lo** studente, **lo** zaino','**la** studentessa']]],
+ ['tip','Shortcut: where you say **uno**, say **lo**. Where you say **un**, say **il** (or **l’** before a vowel).'],
+ ['tip','Italian uses “the” more than English: *Il caffè è buono.* (Coffee is good.) *Amo la musica.* (I love music.)'],
+ ['e','Lo zaino è nuovo.','The backpack is new.'],
+ ['e','L’amica di Marco è simpatica.','Marco’s friend is nice.'],
+ ['e','Il ristorante è in centro.','The restaurant is in the centre.']],
+items:[
+ {k:'c',s:'___ libro',a:'il',o:['lo','la','l’'],en:'the book'},
+ {k:'c',s:'___ zaino',a:'lo',o:['il','la','l’'],en:'the backpack'},
+ {k:'c',s:'___ amica',a:'l’',o:['la','lo','il'],en:'the (female) friend'},
+ {k:'c',s:'___ studente',a:'lo',o:['il','l’','la'],en:'the student'},
+ {k:'c',s:'___ stazione',a:'la',o:['il','lo','l’'],en:'the station'},
+ {k:'c',s:'___ albergo',a:'l’',o:['il','lo','la'],en:'the hotel'},
+ {k:'c',s:'___ psicologo',a:'lo',o:['il','l’','la'],en:'the psychologist'},
+ {k:'c',s:'___ problema',a:'il',o:['la','lo','l’'],en:'the problem',w:'problema is masculine → il problema.'},
+ {k:'w',s:'___ chiave (f)',a:'la',en:'the key'},
+ {k:'w',s:'___ uovo',a:'l’',en:'the egg'},
+ {k:'w',s:'___ specchio',a:'lo',en:'the mirror'},
+ {k:'w',s:'___ città',a:'la',en:'the city'},
+ {k:'w',s:'___ giornale (m)',a:'il',en:'the newspaper'},
+ {k:'t',p:'Change to “the”: **un’isola**',a:'l’isola',en:'the island'},
+ {k:'t',p:'Change to “the”: **uno yogurt**',a:'lo yogurt',en:'the yoghurt'}
+]},
+{id:'u11',part:2,t:'Where from, where to live: di, a, in',x:'Sono di…, abito a… / in…, and the personal-info questions.',cls:'11.11 · 18.11',
+learn:[
+ ['t',['pattern','example','meaning'],[['essere **di** + city','Sono di Brescia.','I’m from Brescia.'],['abitare / vivere **a** + city','Abito a Francoforte.','I live in Frankfurt.'],['abitare **in** + country','Abito in Germania.','I live in Germany.'],['abitare **in** + street','Abito in via Roma 6.','I live at Via Roma 6.'],['lavorare **in** + un / una + place','Lavoro in un ufficio.','I work in an office.']]],
+ ['tip','Quick rule: city → **a**, country → **in**. The same goes for *andare*: *Vado a Roma, vado in Italia.*'],
+ ['p','The personal-information questions from class:'],
+ ['t',['question','answer'],[['Come ti chiami?','Mi chiamo… / Sono…'],['Di dove sei?','Sono di…'],['Dove abiti?','Abito a… / in…'],['Qual è il tuo numero di telefono?','Il mio numero è…'],['Qual è la tua email?','La mia email è… (@ = chiocciola, . = punto)'],['Che lavoro fai?','Sono… / Faccio… / Lavoro come…']]],
+ ['e','Abito in Germania, ma sono di Roma.','I live in Germany, but I’m from Rome.'],
+ ['e','Dove lavori? Lavoro in un ospedale.','Where do you work? I work in a hospital.']],
+items:[
+ {k:'c',s:'Sono ___ Brescia.',a:'di',o:['a','in','da'],en:'I’m from Brescia.'},
+ {k:'c',s:'Abito ___ Germania.',a:'in',o:['a','di','da'],en:'I live in Germany.'},
+ {k:'c',s:'Abito ___ Francoforte.',a:'a',o:['in','di','da'],en:'I live in Frankfurt.'},
+ {k:'c',s:'Anna vive ___ Italia.',a:'in',o:['a','di','da'],en:'Anna lives in Italy.'},
+ {k:'c',s:'Loro abitano ___ Roma.',a:'a',o:['in','di','da'],en:'They live in Rome.'},
+ {k:'c',s:'Lavoro ___ un ospedale.',a:'in',o:['a','di','da'],en:'I work in a hospital.'},
+ {k:'w',s:'Di dove sei? Sono ___ Napoli.',a:'di',en:'Where are you from? I’m from Naples.'},
+ {k:'w',s:'Dove abiti? Abito ___ Berlino.',a:'a',en:'Where do you live? I live in Berlin.'},
+ {k:'w',s:'Mario abita ___ Svizzera.',a:'in',en:'Mario lives in Switzerland.'},
+ {k:'q',p:'In an email address, what do Italians call **@**?',a:'chiocciola',o:['punto','lumaca','at']},
+ {k:'c',s:'Come ti ___?',a:'chiami',o:['chiama','chiamo','chiamate'],en:'What’s your name?'},
+ {k:'o',s:'Abito in Germania ma sono di Roma.',en:'I live in Germany, but I’m from Rome.'},
+ {k:'o',s:'Lavoro in un ufficio.',en:'I work in an office.'}
+]},
+{id:'u12',part:2,t:'Question words',x:'chi, che cosa, come, dove, quando, perché, quale, quanto.',cls:'book, lessons 1–2',
+learn:[
+ ['t',['word','meaning','example'],[['chi','who','*Chi è?*'],['che cosa / cosa / che','what','*Che cosa mangi?*'],['come','how','*Come stai?*'],['dove','where','*Dove abiti?*'],['di dove','where… from','*Di dove sei?*'],['quando','when','*Quando parti?*'],['perché','why / because','*Perché studi italiano?*'],['quale / qual','which, what','*Qual è il tuo nome?*'],['quanto / -a / -i / -e','how much, how many','*Quanti anni hai?*']]],
+ ['tip','**perché** means both “why” and “because”: *Perché? Perché sì!*'],
+ ['tip','Before **è**, quale becomes **qual**, with no apostrophe: *Qual è il tuo numero?*'],
+ ['tip','**quanto** agrees with the noun: *Quanti anni hai? Quante lingue parli? Quanta acqua bevi?*'],
+ ['e','Come ti chiami? Di dove sei?','What’s your name? Where are you from?'],
+ ['e','Quanto costa il caffè?','How much is the coffee?']],
+items:[
+ {k:'c',s:'___ ti chiami?',a:'Come',o:['Dove','Chi','Quale'],en:'What’s your name?'},
+ {k:'c',s:'___ abiti?',a:'Dove',o:['Come','Quando','Chi'],en:'Where do you live?'},
+ {k:'c',s:'___ sei? Sono di Napoli.',a:'Di dove',o:['Dove','Come','Chi'],en:'Where are you from? I’m from Naples.'},
+ {k:'c',s:'___ studi italiano? Perché amo l’Italia.',a:'Perché',o:['Quando','Come','Che cosa'],en:'Why do you study Italian? Because I love Italy.'},
+ {k:'c',s:'___ è il tuo numero di telefono?',a:'Qual',o:['Qual’','Come','Chi'],en:'What is your phone number?',w:'qual + è, with no apostrophe.'},
+ {k:'c',s:'___ anni hai?',a:'Quanti',o:['Quanto','Quante','Quale'],en:'How old are you?',w:'anni is masculine plural → quanti.'},
+ {k:'c',s:'___ lingue parli?',a:'Quante',o:['Quanti','Quanto','Quale'],en:'How many languages do you speak?',w:'lingue is feminine plural → quante.'},
+ {k:'c',s:'___ fai di lavoro?',a:'Che cosa',o:['Chi','Dove','Quanto'],en:'What do you do for work?'},
+ {k:'c',s:'___ è la ragazza con Marco? È Giulia.',a:'Chi',o:['Che','Come','Quale'],en:'Who is the girl with Marco? It’s Giulia.'},
+ {k:'w',s:'___ costa il caffè? Un euro.',a:'Quanto',en:'How much is the coffee? One euro.'},
+ {k:'w',s:'___ arriva il treno? Alle tre.',a:'Quando',en:'When does the train arrive? At three.'},
+ {k:'w',s:'___ stai? Bene, grazie.',a:'Come',en:'How are you? Fine, thanks.'},
+ {k:'o',s:'Qual è la tua email?',en:'What is your email?'}
+]},
+/* ---------------- Part 3 ---------------- */
+{id:'u13',part:3,t:'Plural nouns',x:'-o → -i, -a → -e, -e → -i, and the ones that don’t change.',cls:'25.11 · 2.12',
+learn:[
+ ['t',['singular','plural','examples'],[['-o','-i','*maestro → maestri, tavolo → tavoli*'],['-a','-e','*maestra → maestre, donna → donne*'],['-e','-i','*lezione → lezioni, bicchiere → bicchieri*'],['accented last vowel','no change','*il caffè → i caffè, la città → le città*'],['foreign words','no change','*il computer → i computer, lo yogurt → gli yogurt*']]],
+ ['tip','**-ca / -ga** always add an h to keep the hard sound: *amica → amiche, collega → colleghe*.'],
+ ['tip','**-co / -go** vary: *tedesco → tedeschi, albergo → alberghi* stay hard, but *amico → amici* turns soft. Learn these as you meet them.'],
+ ['tip','**-io** usually keeps one i: *negozio → negozi, orologio → orologi*. But *zio → zii*.'],
+ ['tip','Irregular: *l’uomo → gli uomini, l’uovo → le uova, la mano → le mani*.'],
+ ['e','Ho due fratelli e tre sorelle.','I have two brothers and three sisters.'],
+ ['e','Le lezioni sono il mercoledì.','The lessons are on Wednesdays.']],
+items:[
+ {k:'c',s:'un libro, due ___',a:'libri',o:['libre','libra','libro'],en:'one book, two books'},
+ {k:'c',s:'una casa, due ___',a:'case',o:['casi','casa','casse'],en:'one house, two houses'},
+ {k:'c',s:'una lezione, due ___',a:'lezioni',o:['lezione','leziona','lezionie'],en:'one lesson, two lessons',w:'-e → -i, also for feminine nouns.'},
+ {k:'c',s:'una città, due ___',a:'città',o:['citti','citte','cittàe'],en:'one city, two cities',w:'Words ending in an accented vowel don’t change.'},
+ {k:'c',s:'un’amica, due ___',a:'amiche',o:['amice','amici','amicas'],en:'one friend, two friends',w:'-ca → -che: the h keeps the c hard.'},
+ {k:'c',s:'un amico, due ___',a:'amici',o:['amichi','amiche','amicos'],en:'one friend, two friends',w:'amico → amici: here the c turns soft. Compare tedesco → tedeschi.'},
+ {k:'t',p:'Plural of **tavolo**',a:'tavoli',en:'tables'},
+ {k:'t',p:'Plural of **donna**',a:'donne',en:'women'},
+ {k:'t',p:'Plural of **bicchiere**',a:'bicchieri',en:'glasses'},
+ {k:'t',p:'Plural of **caffè**',a:'caffè',en:'coffees'},
+ {k:'t',p:'Plural of **albergo**',a:'alberghi',en:'hotels',w:'The h keeps the g hard: alberghi.'},
+ {k:'t',p:'Plural of **negozio**',a:'negozi',en:'shops'},
+ {k:'t',p:'Plural of **computer**',a:'computer',en:'computers'},
+ {k:'t',p:'Plural of **uomo**',a:'uomini',en:'men',w:'Irregular: l’uomo → gli uomini.'}
+]},
+{id:'u14',part:3,t:'Plural articles: i, gli, le',x:'il → i, lo / l’ → gli, la / l’ → le.',cls:'2.12 · 9.12',
+learn:[
+ ['t',['singular','plural'],[['il libro','**i** libri'],['lo zaino','**gli** zaini'],['l’amico','**gli** amici'],['la casa','**le** case'],['l’amica','**le** amiche']]],
+ ['tip','Masculine: il → **i**; lo and l’ → **gli**. Feminine: la and l’ → **le**. *le* never takes an apostrophe.'],
+ ['t',['','a / an','the (singular)','the (plural)'],[['masculine','un / uno','il / lo / l’','i / gli'],['feminine','una / un’','la / l’','le']]],
+ ['e','Gli studenti e le studentesse sono in classe.','The male and female students are in class.'],
+ ['e','I bambini guardano gli animali.','The children are looking at the animals.']],
+items:[
+ {k:'c',s:'___ libri',a:'i',o:['gli','le','il'],en:'the books'},
+ {k:'c',s:'___ zaini',a:'gli',o:['i','le','lo'],en:'the backpacks'},
+ {k:'c',s:'___ amici',a:'gli',o:['i','le','l’'],en:'the friends'},
+ {k:'c',s:'___ amiche',a:'le',o:['gli','l’','i'],en:'the (female) friends'},
+ {k:'c',s:'___ studenti',a:'gli',o:['i','le','lo'],en:'the students'},
+ {k:'c',s:'___ case',a:'le',o:['la','i','gli'],en:'the houses'},
+ {k:'t',p:'Make it plural: **il tavolo**',a:'i tavoli',en:'the tables'},
+ {k:'t',p:'Make it plural: **lo specchio**',a:'gli specchi',en:'the mirrors'},
+ {k:'t',p:'Make it plural: **l’albero**',a:'gli alberi',en:'the trees'},
+ {k:'t',p:'Make it plural: **la finestra**',a:'le finestre',en:'the windows'},
+ {k:'t',p:'Make it plural: **l’isola**',a:'le isole',en:'the islands',w:'le never takes an apostrophe.'},
+ {k:'t',p:'Make it plural: **la città**',a:'le città',en:'the cities'},
+ {k:'t',p:'Make it plural: **il caffè**',a:'i caffè',en:'the coffees'},
+ {k:'t',p:'Make it plural: **lo zio**',a:'gli zii',en:'the uncles'}
+]},
+{id:'u15',part:3,t:'Adjectives in the plural',x:'ragazzi simpatici, case grandi: noun and adjective together.',cls:'18.11 · 25.11',
+learn:[
+ ['p','Adjectives follow the noun into the plural, using the same endings as nouns.'],
+ ['t',['','singular','plural'],[['-o adjective, masculine','un ragazzo simpatico','due ragazzi simpatici'],['-o adjective, feminine','una ragazza simpatica','due ragazze simpatiche'],['-e adjective, masculine','un libro interessante','due libri interessanti'],['-e adjective, feminine','una casa grande','due case grandi']]],
+ ['tip','A mixed group of men and women takes the masculine plural: *Marco e Giulia sono italiani.*'],
+ ['tip','**molto** before an adjective means “very” and never changes: *Le finestre sono molto grandi.*'],
+ ['e','Gli amici di Luca sono simpatici.','Luca’s friends are nice.'],
+ ['e','Le pizze sono buone.','The pizzas are good.']],
+items:[
+ {k:'c',s:'i ragazzi ___ (bravo)',a:'bravi',o:['brave','bravo','brava'],en:'the good boys'},
+ {k:'c',s:'le donne ___ (bello)',a:'belle',o:['belli','bella','bello'],en:'the beautiful women'},
+ {k:'c',s:'i libri ___ (interessante)',a:'interessanti',o:['interessante','interessanto','interessanta'],en:'the interesting books'},
+ {k:'c',s:'le case ___ (grande)',a:'grandi',o:['grande','grando','grandie'],en:'the big houses',w:'-e adjectives: plural -i for both genders.'},
+ {k:'c',s:'Marco e Giulia sono ___. (italiano)',a:'italiani',o:['italiane','italiano','italiana'],en:'Marco and Giulia are Italian.',w:'A mixed group → masculine plural.'},
+ {k:'c',s:'Anna e Sara sono ___. (tedesco)',a:'tedesche',o:['tedeschi','tedesca','tedesce'],en:'Anna and Sara are German.'},
+ {k:'w',s:'Gli studenti sono ___. (stanco)',a:'stanchi',en:'The students are tired.',w:'stanco → stanchi: the h keeps the hard sound.'},
+ {k:'w',s:'Le pizze sono ___. (buono)',a:'buone',en:'The pizzas are good.'},
+ {k:'w',s:'I bambini sono ___. (felice)',a:'felici',en:'The children are happy.'},
+ {k:'w',s:'Le lezioni sono ___. (facile)',a:'facili',en:'The lessons are easy.'},
+ {k:'w',s:'Gli amici di Luca sono ___. (simpatico)',a:'simpatici',en:'Luca’s friends are nice.'},
+ {k:'t',p:'Make it plural: **la casa nuova**',a:'le case nuove',en:'the new houses'},
+ {k:'t',p:'Make it plural: **il ragazzo alto**',a:'i ragazzi alti',en:'the tall boys'},
+ {k:'o',s:'Le finestre sono molto grandi.',en:'The windows are very big.'}
+]},
+/* ---------------- Part 4 ---------------- */
+{id:'u16',part:4,t:'Verbs in -ere',x:'prendo, prendi, prende… where they differ from -are.',cls:'25.11 · 2.12',
+learn:[
+ ['p','The second group: **-ere** verbs. io, tu and noi end like -are verbs; lui / lei, voi and loro are different.'],
+ ['t',['','prendere (to take)','compare: parlare'],[['io','prendo','parlo'],['tu','prendi','parli'],['lui / lei / Lei','prend**e**','parl**a**'],['noi','prendiamo','parliamo'],['voi','prend**ete**','parl**ate**'],['loro','prend**ono**','parl**ano**']]],
+ ['tip','The spelling stays the same, so the sound changes: *leggo, leggono* (hard g) but *leggi, legge, leggiamo, leggete* (soft g).'],
+ ['tip','**bere** (to drink) works as if it were *bevere*: *bevo, bevi, beve, beviamo, bevete, bevono*.'],
+ ['p','From class: leggere, scrivere, vedere, prendere, mettere, chiedere, rispondere (a), vivere, chiudere, credere, perdere, ricevere, correre, vendere, spendere, ripetere, decidere, discutere.'],
+ ['e','Prendo un caffè, grazie.','I’ll have a coffee, thanks.'],
+ ['e','Leggi il giornale?','Do you read the newspaper?'],
+ ['e','Loro vivono a Milano.','They live in Milan.'],
+ ['e','Che cosa prendete?','What are you (all) having?']],
+items:[
+ {k:'c',s:'Tu ___ il caffè o il tè? (prendere)',a:'prendi',o:['prende','prendo','prenda'],en:'Are you having coffee or tea?'},
+ {k:'c',s:'Lui ___ una lettera. (scrivere)',a:'scrive',o:['scriva','scrivi','scrivo'],en:'He is writing a letter.',w:'-ere: lui / lei → -e (not -a).'},
+ {k:'c',s:'Che cosa ___ voi? (prendere)',a:'prendete',o:['prendate','prendiamo','prendono'],en:'What are you (all) having?',w:'-ere: voi → -ete.'},
+ {k:'c',s:'Loro ___ a Milano. (vivere)',a:'vivono',o:['vivano','vive','vivete'],en:'They live in Milan.',w:'-ere: loro → -ono (not -ano).'},
+ {k:'c',s:'Io ___ un libro. (leggere)',a:'leggo',o:['leggio','legho','leggi'],en:'I’m reading a book.',w:'The spelling stays gg; before o it sounds hard.'},
+ {k:'c',s:'Anna ___ la finestra. (chiudere)',a:'chiude',o:['chiuda','chiudi','chiudono'],en:'Anna closes the window.'},
+ {k:'w',s:'Noi ___ un film. (vedere)',a:'vediamo',en:'We are watching a film.'},
+ {k:'w',s:'Voi ___ la porta? (chiudere)',a:'chiudete',en:'Are you (all) closing the door?'},
+ {k:'w',s:'Marco ___ sempre le chiavi. (perdere)',a:'perde',en:'Marco always loses his keys.'},
+ {k:'w',s:'Gli studenti ___ alla domanda. (rispondere)',a:'rispondono',en:'The students answer the question.'},
+ {k:'w',s:'Io ___ acqua. (bere)',a:'bevo',en:'I drink water.',w:'bere → bevo, bevi, beve…'},
+ {k:'f',v:'scrivere',en:'to write',f:['scrivo','scrivi','scrive','scriviamo','scrivete','scrivono']},
+ {k:'f',v:'leggere',en:'to read',f:['leggo','leggi','legge','leggiamo','leggete','leggono']},
+ {k:'o',s:'Che cosa prendi?',en:'What are you having?'}
+]},
+{id:'u17',part:4,t:'Volere and potere',x:'want and can, usually with a second verb.',cls:'2.12 · 9.12',
+learn:[
+ ['t',['','volere (to want)','potere (can, may)'],[['io','voglio','posso'],['tu','vuoi','puoi'],['lui / lei / Lei','vuole','può'],['noi','vogliamo','possiamo'],['voi','volete','potete'],['loro','vogliono','possono']]],
+ ['p','Both are usually followed by a verb in the infinitive: *Voglio andare in biblioteca. Posso pagare con la carta?* **volere** can also take a noun: *Vuoi un gatto?*'],
+ ['tip','**potere** covers German *können* and *dürfen*: being able (*Non posso venire, ho la febbre*) and being allowed (*Posso entrare?*).'],
+ ['tip','Polite requests: *Può parlare più lentamente, per favore?* (formal) / *Puoi ripetere?* (informal). At the bar, *vorrei* (I would like) is politer than *voglio*.'],
+ ['e','Voglio andare in biblioteca oggi.','I want to go to the library today.'],
+ ['e','Volete guardare la TV?','Do you (all) want to watch TV?'],
+ ['e','Non posso suonare la chitarra perché ho il braccio rotto.','I can’t play the guitar because I have a broken arm.'],
+ ['e','Può parlare più lentamente, per favore?','Could you speak more slowly, please?']],
+items:[
+ {k:'c',s:'Io ___ mangiare una pizza. (volere)',a:'voglio',o:['vuoi','vuole','vogliono'],en:'I want to eat a pizza.'},
+ {k:'c',s:'Tu ___ venire al cinema con noi? (volere)',a:'vuoi',o:['voglio','vuole','volete'],en:'Do you want to come to the cinema with us?'},
+ {k:'c',s:'Maria non ___ uscire stasera perché è stanca. (potere)',a:'può',o:['puoi','posso','possono'],en:'Maria can’t go out tonight because she’s tired.'},
+ {k:'c',s:'Noi ___ imparare l’italiano. (volere)',a:'vogliamo',o:['volete','vogliono','voliamo'],en:'We want to learn Italian.'},
+ {k:'c',s:'Voi ___ parlare più lentamente, per favore? (potere)',a:'potete',o:['possiamo','possono','potate'],en:'Could you (all) speak more slowly, please?'},
+ {k:'c',s:'I bambini ___ giocare in giardino. (volere)',a:'vogliono',o:['vuole','volete','vogliamo'],en:'The children want to play in the garden.'},
+ {k:'q',p:'Asking permission: “Scusi, ___ pagare con la carta?”',a:'posso',o:['voglio'],w:'Permission → potere.',en:'Excuse me, can I pay by card?'},
+ {k:'q',p:'“Oggi non ___ andare al lavoro: ho la febbre.”',a:'posso',o:['voglio'],w:'You are not able to, because you’re ill → potere.',en:'I can’t go to work today: I have a fever.'},
+ {k:'q',p:'“Marco non ___ studiare, preferisce guardare la televisione.”',a:'vuole',o:['può'],w:'He doesn’t feel like it → volere.',en:'Marco doesn’t want to study, he prefers watching TV.'},
+ {k:'w',s:'Io ___ un caffè, per favore. (volere)',a:'voglio',en:'I want a coffee, please.'},
+ {k:'w',s:'Mi dispiace, non ___ venire alla festa. (potere, io)',a:'posso',en:'I’m sorry, I can’t come to the party.'},
+ {k:'w',s:'Che cosa ___ mangiare per cena? (volere, voi)',a:'volete',en:'What do you (all) want to eat for dinner?'},
+ {k:'f',v:'volere',en:'to want',f:['voglio','vuoi','vuole','vogliamo','volete','vogliono']},
+ {k:'f',v:'potere',en:'can, to be able to',f:['posso','puoi','può','possiamo','potete','possono']},
+ {k:'o',s:'Posso pagare con la carta?',en:'Can I pay by card?'}
+]},
+{id:'u18',part:4,t:'Andare: to go',x:'vado, vai, va… and a, in, al, da after it.',cls:'book, lessons 3–4',
+learn:[
+ ['t',['','andare'],[['io','vado'],['tu','vai'],['lui / lei / Lei','va'],['noi','andiamo'],['voi','andate'],['loro','vanno']]],
+ ['p','Where to? The little word depends on the place:'],
+ ['t',['pattern','example','meaning'],[['**a** + city','Vado a Roma.','to Rome'],['**in** + country','Vado in Italia.','to Italy'],['**in** + many places (no article)','Vado in centro / in banca / in ufficio / in biblioteca / in vacanza.','to the centre / bank / office / library / on holiday'],['**a** + a few fixed words','Vado a casa / a scuola / a letto.','home / to school / to bed'],['**al / alla** + place with “the”','Vado al bar / al cinema / al mare / alla stazione.','to the café / cinema / seaside / station'],['**da** + person','Vado da Marco / dal medico.','to Marco’s / to the doctor’s']]],
+ ['tip','*al* = a + il, *alla* = a + la, *dal* = da + il. More on these in the prepositions unit.'],
+ ['e','Domani noi andiamo a Firenze.','Tomorrow we’re going to Florence.'],
+ ['e','Voi andate in vacanza?','Are you (all) going on holiday?'],
+ ['e','Stasera vado al cinema.','Tonight I’m going to the cinema.']],
+items:[
+ {k:'c',s:'Domani noi ___ a Firenze.',a:'andiamo',o:['andate','vanno','andamo'],en:'Tomorrow we’re going to Florence.'},
+ {k:'c',s:'Voi ___ in vacanza?',a:'andate',o:['andiamo','vanno','vai'],en:'Are you (all) going on holiday?'},
+ {k:'c',s:'Io ___ a casa.',a:'vado',o:['vai','va','ando'],en:'I’m going home.'},
+ {k:'c',s:'Marco ___ al bar.',a:'va',o:['vai','vado','vanno'],en:'Marco is going to the café.'},
+ {k:'c',s:'I ragazzi ___ a scuola.',a:'vanno',o:['vano','va','andano'],en:'The boys go to school.'},
+ {k:'c',s:'Vado ___ Roma.',a:'a',o:['in','al','da'],en:'I’m going to Rome.',w:'city → a.'},
+ {k:'c',s:'Vado ___ Spagna.',a:'in',o:['a','al','da'],en:'I’m going to Spain.',w:'country → in.'},
+ {k:'c',s:'Stasera andiamo ___ cinema.',a:'al',o:['a','in','nel'],en:'Tonight we’re going to the cinema.'},
+ {k:'c',s:'Domani vado ___ medico.',a:'dal',o:['al','in','a'],en:'Tomorrow I’m going to the doctor’s.',w:'To a person’s place → da: da + il = dal.'},
+ {k:'w',s:'Tu ___ in centro? (andare)',a:'vai',en:'Are you going to the centre?'},
+ {k:'w',s:'Loro ___ in banca. (andare)',a:'vanno',en:'They are going to the bank.'},
+ {k:'w',s:'Io vado ___ ufficio.',a:'in',en:'I’m going to the office.'},
+ {k:'f',v:'andare',en:'to go',f:['vado','vai','va','andiamo','andate','vanno']},
+ {k:'o',s:'Stasera vado al cinema.',en:'Tonight I’m going to the cinema.',alt:['Vado al cinema stasera.']}
+]},
+/* ---------------- Part 5 ---------------- */
+{id:'u19',part:5,t:'Little words: anche, invece, molto…',x:'also, instead, very, often, never, well.',cls:'25.11',
+learn:[
+ ['t',['word','meaning','example'],[['anche','also, too','*Anch’io prendo un caffè.*'],['invece','instead, on the other hand','*Io bevo il tè, Marco invece beve il caffè.*'],['molto','very, a lot','*È molto bello. Lavoro molto.*'],['poco','little, not much','*La sera mangio poco.*'],['sempre','always','*Faccio sempre colazione.*'],['spesso','often','*Vado spesso al cinema.*'],['non… mai','never','*Non bevo mai il latte.*'],['bene / male','well / badly','*Parli bene l’italiano!*']]],
+ ['tip','**molto** before an adjective or after a verb (very, a lot) never changes: *molto belle, lavorano molto*. Before a noun it agrees: *molti amici, molta acqua*.'],
+ ['tip','**non… mai**: non before the verb, mai after it.'],
+ ['tip','**bene** says how you do something (*parli bene*); **buono** describes a thing (*la pizza è buona*).'],
+ ['e','Anche Marco è tedesco.','Marco is German too.'],
+ ['e','Io lavoro molto, Giulia invece lavora poco.','I work a lot; Giulia, on the other hand, works little.']],
+items:[
+ {k:'c',s:'Io bevo il tè, Marco ___ beve il caffè.',a:'invece',o:['anche','molto','sempre'],en:'I drink tea; Marco drinks coffee instead.'},
+ {k:'c',s:'Io sono tedesco. E Anna? ___ Anna è tedesca.',a:'Anche',o:['Invece','Molto','Mai'],en:'I’m German. And Anna? Anna is German too.'},
+ {k:'c',s:'La casa è ___ bella.',a:'molto',o:['molta','molti','molte'],en:'The house is very beautiful.',w:'molto + adjective = very; it doesn’t change.'},
+ {k:'c',s:'Ho ___ amici a Roma.',a:'molti',o:['molto','molte','molta'],en:'I have a lot of friends in Rome.',w:'molto + noun agrees: amici (masculine plural) → molti.'},
+ {k:'c',s:'Non bevo ___ il latte.',a:'mai',o:['sempre','anche','molto'],en:'I never drink milk.'},
+ {k:'c',s:'Parli ___ l’italiano!',a:'bene',o:['buono','bravo','bella'],en:'You speak Italian well!',w:'How you do something → bene.'},
+ {k:'c',s:'La pizza è ___.',a:'buona',o:['bene','bena','bravo'],en:'The pizza is good.',w:'Describing a thing → buono / buona.'},
+ {k:'w',s:'Faccio ___ colazione al bar. (always)',a:'sempre',en:'I always have breakfast at the café.'},
+ {k:'w',s:'Vado ___ al cinema. (often)',a:'spesso',en:'I often go to the cinema.'},
+ {k:'w',s:'La sera mangio ___. (not much)',a:'poco',en:'In the evening I don’t eat much.'},
+ {k:'w',s:'Bevo ___ acqua. (molto)',a:'molta',en:'I drink a lot of water.',w:'acqua is feminine singular → molta.'},
+ {k:'o',s:'Non bevo mai il caffè.',en:'I never drink coffee.'},
+ {k:'o',s:'Anche Marco è tedesco.',en:'Marco is German too.'}
+]},
+{id:'u20',part:5,t:'Prepositions and al, nel, del…',x:'di, a, da, in, con, su, per, and how they merge with “the”.',cls:'book, lessons 2–4',
+learn:[
+ ['t',['preposition','main meanings'],[['di','of, from (a city)'],['a','to, at, in (a city)'],['da','from, at / to someone’s place'],['in','in, to (a country, many places)'],['con','with'],['su','on, about'],['per','for'],['tra / fra','between, in (time)']]],
+ ['p','**a, di, da, in, su** merge with the definite article:'],
+ ['t',['','il','lo','l’','la','i','gli','le'],[['**a**','al','allo','all’','alla','ai','agli','alle'],['**di**','del','dello','dell’','della','dei','degli','delle'],['**da**','dal','dallo','dall’','dalla','dai','dagli','dalle'],['**in**','nel','nello','nell’','nella','nei','negli','nelle'],['**su**','sul','sullo','sull’','sulla','sui','sugli','sulle']]],
+ ['tip','The pattern: a → **al**…, in → **nel**…, di → **del**…; the ending copies the article (il → -l, lo → -llo, la → -lla, i → -i, gli → -gli, le → -lle).'],
+ ['tip','**con, per, tra / fra** don’t merge: *con il latte, per la mamma*.'],
+ ['e','Il libro è sul tavolo.','The book is on the table.'],
+ ['e','La macchina del professore è nuova.','The teacher’s car is new.'],
+ ['e','Andiamo alla stazione.','Let’s go to the station.']],
+items:[
+ {k:'c',s:'a + il = ___',a:'al',o:['allo','alla','ail']},
+ {k:'c',s:'in + la = ___',a:'nella',o:['nela','inla','nel']},
+ {k:'c',s:'di + lo = ___',a:'dello',o:['del','della','dei']},
+ {k:'c',s:'su + il = ___',a:'sul',o:['sull’','sullo','suil']},
+ {k:'c',s:'Il libro è ___ tavolo.',a:'sul',o:['al','nel','del'],en:'The book is on the table.'},
+ {k:'c',s:'Andiamo ___ stazione.',a:'alla',o:['al','nella','della'],en:'Let’s go to the station.'},
+ {k:'c',s:'La macchina ___ professore è nuova.',a:'del',o:['dal','al','nel'],en:'The teacher’s car is new.'},
+ {k:'c',s:'Vado al cinema ___ Giulia.',a:'con',o:['di','per','da'],en:'I’m going to the cinema with Giulia.'},
+ {k:'w',s:'Il gatto è ___ giardino. (in + il)',a:'nel',en:'The cat is in the garden.'},
+ {k:'w',s:'Il regalo è ___ la mamma.',a:'per',en:'The present is for mum.'},
+ {k:'w',s:'Gli studenti rispondono ___ domande. (a + le)',a:'alle',en:'The students answer the questions.'},
+ {k:'w',s:'Il numero ___ albergo è sul sito. (di + l’)',a:'dell’',en:'The hotel’s number is on the website.'},
+ {k:'w',s:'Torno ___ ufficio alle sei. (da + l’)',a:'dall’',en:'I come back from the office at six.'},
+ {k:'w',s:'Le chiavi sono ___ borsa. (in + la)',a:'nella',en:'The keys are in the bag.'}
+]},
+{id:'u21',part:5,t:'Object pronouns: lo, la, gli, le…',x:'it, him, her, them, and to him, to her.',cls:'book, lessons 3–4',
+learn:[
+ ['t',['','direct (whom / what)','indirect (to whom)'],[['me','mi','mi'],['you','ti','ti'],['him, it (m)','lo','gli'],['her, it (f)','la','le'],['you (formal)','La','Le'],['us','ci','ci'],['you (plural)','vi','vi'],['them (m)','li','gli'],['them (f)','le','gli']]],
+ ['p','Pronouns go **before** the verb: *Il caffè? Lo prendo senza zucchero.* *Marco? Gli scrivo un messaggio.*'],
+ ['tip','With **non**: non + pronoun + verb: *Non la vedo.* (I don’t see her / it.)'],
+ ['tip','Verbs with **a** + person take the indirect pronoun: *scrivere a, rispondere a, telefonare a*. *Telefono ad Anna → Le telefono.* (Before a vowel, a often becomes **ad**.)'],
+ ['tip','**piacere** works with indirect pronouns: *Mi piace la pizza.* = Pizza pleases me = I like pizza. *Ti piace?* = Do you like it?'],
+ ['e','Il giornale? Lo leggo ogni mattina.','The newspaper? I read it every morning.'],
+ ['e','Rispondo a Giulia: le scrivo un’email.','I reply to Giulia: I write her an email.']],
+items:[
+ {k:'c',s:'Il caffè? ___ prendo senza zucchero.',a:'Lo',o:['La','Li','Gli'],en:'Coffee? I take it without sugar.'},
+ {k:'c',s:'La pizza? ___ mangio il venerdì.',a:'La',o:['Lo','Le','Li'],en:'Pizza? I eat it on Fridays.'},
+ {k:'c',s:'I libri? ___ leggo la sera.',a:'Li',o:['Le','Lo','Gli'],en:'The books? I read them in the evening.'},
+ {k:'c',s:'Le lettere? ___ scrivo domani.',a:'Le',o:['Li','La','Gli'],en:'The letters? I’ll write them tomorrow.'},
+ {k:'c',s:'Vedo Marco e ___ saluto.',a:'lo',o:['gli','la','le'],en:'I see Marco and say hello to him.',w:'salutare + direct object → lo.'},
+ {k:'c',s:'Scrivo a Marco → ___ scrivo.',a:'Gli',o:['Lo','Le','Li'],en:'I write to him.',w:'scrivere a + person → indirect: to him = gli.'},
+ {k:'c',s:'Telefono ad Anna → ___ telefono.',a:'Le',o:['La','Gli','Lo'],en:'I phone her.',w:'to her = le.'},
+ {k:'c',s:'Signora, ___ posso aiutare?',a:'La',o:['Le','Lo','Gli'],en:'Madam, can I help you?',w:'aiutare takes a direct object; formal you = La.'},
+ {k:'c',s:'Marco ___ ama. (me)',a:'mi',o:['me','io','ci'],en:'Marco loves me.'},
+ {k:'w',s:'Il giornale? Non ___ leggo.',a:'lo',en:'The newspaper? I don’t read it.'},
+ {k:'w',s:'Rispondo a Giulia → ___ rispondo.',a:'le',en:'I reply to her.'},
+ {k:'w',s:'Scrivo agli amici → ___ scrivo.',a:'gli',en:'I write to them.',w:'to them = gli.'},
+ {k:'c',s:'___ piace la pizza? (to you, informal)',a:'Ti',o:['Tu','Te','Ci'],en:'Do you like pizza?'},
+ {k:'o',s:'Non la vedo.',en:'I don’t see her.'}
+]},
+{id:'u22',part:5,t:'Big numbers and years',x:'Hundreds, thousands, and how to say a year.',cls:'2.12',
+learn:[
+ ['t',['','',''],[['100 cento','400 quattrocento','1000 mille'],['200 duecento','500 cinquecento','2000 duemila'],['300 trecento','900 novecento','3000 tremila']]],
+ ['tip','Numbers are written as one word: 678 = *seicentosettantotto*.'],
+ ['tip','**mille** becomes **mila** in the plural: *duemila, tremila*. And there’s no “one” in front: 100 = *cento*, 1000 = *mille*.'],
+ ['tip','Years: 1990 = *millenovecentonovanta*, 2026 = *duemilaventisei*. “In 2026” = *nel 2026*.'],
+ ['tip','Before **ottanta** and **otto**, cento often drops its o: 180 = *centottanta*.'],
+ ['e','Sono nato nel millenovecentottantacinque.','I was born in 1985.'],
+ ['e','Il biglietto costa duecento euro.','The ticket costs two hundred euros.']],
+items:[
+ {k:'c',s:'200 = ___',a:'duecento',o:['duecenti','duecente','dueciento']},
+ {k:'c',s:'1000 = ___',a:'mille',o:['mila','unmille','millo']},
+ {k:'c',s:'3000 = ___',a:'tremila',o:['tremille','tremilla','tremili'],w:'mille → mila in the plural.'},
+ {k:'c',s:'115 = ___',a:'centoquindici',o:['centoquinze','centocinque','quindicicento']},
+ {k:'t',p:'Write **230** in words',a:'duecentotrenta'},
+ {k:'t',p:'Write **405** in words',a:'quattrocentocinque'},
+ {k:'t',p:'Write **678** in words',a:'seicentosettantotto'},
+ {k:'t',p:'Write **999** in words',a:'novecentonovantanove'},
+ {k:'t',p:'Write the year **1990** in words',a:'millenovecentonovanta'},
+ {k:'t',p:'Write the year **2005** in words',a:'duemilacinque'},
+ {k:'t',p:'Write the year **2026** in words',a:'duemilaventisei'},
+ {k:'t',p:'Write the year **1980** in words',a:['millenovecentottanta','millenovecentoottanta']},
+ {k:'c',s:'2020 = ___',a:'duemilaventi',o:['duemillaventi','duemilaventa','duemilventi']}
+]},
+/* ---------------- Part 6: coming up ---------------- */
+{id:'u23',part:6,next:1,t:'Verbs in -ire',x:'dormo, dormi… and finisco, finisci with -isc-.',cls:'coming up',
+learn:[
+ ['p','The third group: **-ire** verbs. There are two patterns.'],
+ ['t',['','dormire (to sleep)','finire (to finish)'],[['io','dormo','fin**isc**o'],['tu','dormi','fin**isc**i'],['lui / lei / Lei','dorme','fin**isc**e'],['noi','dormiamo','finiamo'],['voi','dormite','finite'],['loro','dormono','fin**isc**ono']]],
+ ['p','Like dormire: *aprire, partire, sentire, offrire*. Like finire (with -isc-): *capire, preferire, pulire, spedire*.'],
+ ['tip','noi and voi never take -isc-: *finiamo, finite*.'],
+ ['tip','-isc- follows the c-rule: *finisco* (“sk”) but *finisci, finisce* (“sh”).'],
+ ['tip','You already know one: *Non capisco!*'],
+ ['e','Dormo otto ore.','I sleep eight hours.'],
+ ['e','Preferisco il tè.','I prefer tea.'],
+ ['e','A che ora parte il treno?','What time does the train leave?']],
+items:[
+ {k:'c',s:'Io ___ otto ore. (dormire)',a:'dormo',o:['dormisco','dormi','dorme'],en:'I sleep eight hours.'},
+ {k:'c',s:'Tu ___ la finestra? (aprire)',a:'apri',o:['apre','apro','aprisci'],en:'Will you open the window?'},
+ {k:'c',s:'A che ora ___ il treno? (partire)',a:'parte',o:['parta','parti','partisce'],en:'What time does the train leave?'},
+ {k:'c',s:'Io non ___. (capire)',a:'capisco',o:['capo','capisci','capiamo'],en:'I don’t understand.'},
+ {k:'c',s:'Loro ___ il tè. (preferire)',a:'preferiscono',o:['preferono','preferiscano','preferisce'],en:'They prefer tea.'},
+ {k:'c',s:'Noi ___ alle cinque. (finire)',a:'finiamo',o:['finisciamo','finite','finiscono'],en:'We finish at five.',w:'noi and voi have no -isc-.'},
+ {k:'w',s:'Voi ___ la musica? (sentire)',a:'sentite',en:'Can you (all) hear the music?'},
+ {k:'w',s:'Lei ___ il lavoro alle sei. (finire)',a:'finisce',en:'She finishes work at six.'},
+ {k:'w',s:'Tu ___ l’italiano? (capire)',a:'capisci',en:'Do you understand Italian?'},
+ {k:'f',v:'dormire',en:'to sleep',f:['dormo','dormi','dorme','dormiamo','dormite','dormono']},
+ {k:'f',v:'finire',en:'to finish',f:['finisco','finisci','finisce','finiamo','finite','finiscono']},
+ {k:'o',s:'Non capisco la domanda.',en:'I don’t understand the question.'}
+]},
+{id:'u24',part:6,next:1,t:'Venire and uscire',x:'to come and to go out: two irregular verbs.',cls:'coming up',
+learn:[
+ ['t',['','venire (to come)','uscire (to go out)'],[['io','vengo','esco'],['tu','vieni','esci'],['lui / lei / Lei','viene','esce'],['noi','veniamo','usciamo'],['voi','venite','uscite'],['loro','vengono','escono']]],
+ ['tip','**uscire** starts with *u-* only in noi and voi: *usciamo, uscite*. Everywhere else it’s *esc-*.'],
+ ['tip','**andare** = to go somewhere else; **venire** = to come towards the person you’re talking to: *Vieni da me stasera?* (Are you coming to mine tonight?)'],
+ ['tip','*Vengo da Berlino* = I come (travel) from Berlin. *Sono di Berlino* = I’m from Berlin (origin).'],
+ ['e','Vieni al cinema con noi?','Are you coming to the cinema with us?'],
+ ['e','Stasera esco con gli amici.','Tonight I’m going out with friends.']],
+items:[
+ {k:'c',s:'Tu ___ al cinema con noi? (venire)',a:'vieni',o:['vengi','viene','venite'],en:'Are you coming to the cinema with us?'},
+ {k:'c',s:'Io ___ da Berlino. (venire)',a:'vengo',o:['veno','vieno','viengo'],en:'I come from Berlin.'},
+ {k:'c',s:'Marco ___ alla festa? (venire)',a:'viene',o:['vene','vieni','vengono'],en:'Is Marco coming to the party?'},
+ {k:'c',s:'Loro ___ in treno. (venire)',a:'vengono',o:['venono','viengono','vieni'],en:'They are coming by train.'},
+ {k:'c',s:'Stasera io ___ con gli amici. (uscire)',a:'esco',o:['usco','esci','uscio'],en:'Tonight I’m going out with friends.'},
+ {k:'c',s:'Voi ___ stasera? (uscire)',a:'uscite',o:['escite','uscete','escono'],en:'Are you (all) going out tonight?',w:'noi and voi start with u-: usciamo, uscite.'},
+ {k:'w',s:'Noi ___ alle otto. (uscire)',a:'usciamo',en:'We go out at eight.'},
+ {k:'w',s:'Anna ___ con Marco. (uscire)',a:'esce',en:'Anna is going out with Marco.'},
+ {k:'w',s:'Da dove ___ voi? (venire)',a:'venite',en:'Where are you (all) coming from?'},
+ {k:'f',v:'venire',en:'to come',f:['vengo','vieni','viene','veniamo','venite','vengono']},
+ {k:'f',v:'uscire',en:'to go out',f:['esco','esci','esce','usciamo','uscite','escono']},
+ {k:'q',p:'You invite a friend over: “___ a casa mia stasera?”',a:'Vieni',o:['Vai'],w:'Movement towards the speaker → venire.',en:'Are you coming to my place tonight?'}
+]},
+{id:'u25',part:6,next:1,t:'Reflexive verbs',x:'mi chiamo, mi alzo: verbs with mi, ti, si.',cls:'coming up (you know mi chiamo from 28.10)',
+learn:[
+ ['p','Reflexive verbs end in **-arsi, -ersi, -irsi** and take a pronoun that points back to the subject. You already know one: *Mi chiamo Pol.* (literally “I call myself Pol”).'],
+ ['t',['','chiamarsi (to be called)','alzarsi (to get up)'],[['io','**mi** chiamo','**mi** alzo'],['tu','**ti** chiami','**ti** alzi'],['lui / lei / Lei','**si** chiama','**si** alza'],['noi','**ci** chiamiamo','**ci** alziamo'],['voi','**vi** chiamate','**vi** alzate'],['loro','**si** chiamano','**si** alzano']]],
+ ['tip','The verb part is a normal -are / -ere / -ire verb. Just put mi, ti, si, ci, vi, si in front.'],
+ ['tip','**non** goes before the pronoun: *Non mi alzo presto.*'],
+ ['p','Daily-routine verbs: *svegliarsi* (wake up), *alzarsi* (get up), *lavarsi* (wash), *vestirsi* (get dressed), *riposarsi* (rest).'],
+ ['e','Mi sveglio alle sette e mi alzo subito.','I wake up at seven and get up straight away.'],
+ ['e','Come si chiama tuo fratello?','What’s your brother called?']],
+items:[
+ {k:'c',s:'Io ___ chiamo Pol.',a:'mi',o:['ti','si','me'],en:'My name is Pol.'},
+ {k:'c',s:'Come ___ chiami?',a:'ti',o:['mi','si','tu'],en:'What’s your name?'},
+ {k:'c',s:'Lei come ___ chiama?',a:'si',o:['ti','mi','la'],en:'What’s your name? (formal)'},
+ {k:'c',s:'Noi ___ alziamo alle sette.',a:'ci',o:['si','vi','noi'],en:'We get up at seven.'},
+ {k:'c',s:'A che ora vi ___? (svegliarsi)',a:'svegliate',o:['sveglia','svegliamo','svegliano'],en:'What time do you (all) wake up?'},
+ {k:'c',s:'I bambini ___ lavano le mani.',a:'si',o:['ci','gli','li'],en:'The children wash their hands.'},
+ {k:'w',s:'Tu ___ alzi presto? (pronoun)',a:'ti',en:'Do you get up early?'},
+ {k:'w',s:'Marco si ___ alle otto. (alzarsi)',a:'alza',en:'Marco gets up at eight.'},
+ {k:'w',s:'Io mi ___ in bagno. (lavarsi)',a:'lavo',en:'I wash in the bathroom.'},
+ {k:'f',v:'alzarsi',en:'to get up',f:['mi alzo','ti alzi','si alza','ci alziamo','vi alzate','si alzano']},
+ {k:'o',s:'Non mi alzo presto.',en:'I don’t get up early.'},
+ {k:'o',s:'Mi sveglio alle sette.',en:'I wake up at seven.'}
+]}
+];
+
+</script>
+<script>
+{
+const LOCAL=true;
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i lang="it">$1</i>');
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const UMAP=new Map(UNITS.map(u=>[u.id,u]));
+const unitNo=u=>UNITS.indexOf(u)+1;
+const partOf=u=>PARTS.find(p=>p.n===u.part);
+
+let db=null,tts=null;
+const S={units:new Map(),days:new Map(),settings:{typeAll:false,covered:[]},got:false};
+let run=null,view='vLoad',curUnit=null,raf=0;
+
+/* ---------- saving: one write at a time per document ---------- */
+const pend=new Map(),busy=new Set();
+function warn(t){$('warn').textContent=t;$('warn').hidden=!t}
+const LS='italiano-grammar:';
+function save(path,data){
+  if(LOCAL){try{localStorage.setItem(LS+path,JSON.stringify(data));warn('')}catch(e){warn('This browser isn’t keeping your progress (private browsing?). You can still practise.')}return}
+  if(!db)return;pend.set(path,data);if(!busy.has(path))flush(path);
+}
+function loadLocal(){
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);if(!k||!k.startsWith(LS))continue;
+      const path=k.slice(LS.length),v=JSON.parse(localStorage.getItem(k)||'null');if(!v||typeof v!=='object')continue;
+      const [col,id]=path.split('/');
+      if(col==='units'&&UMAP.has(id))S.units.set(id,v);
+      else if(col==='days')S.days.set(id,v);
+      else if(path==='meta/settings')S.settings={typeAll:!!v.typeAll,covered:Array.isArray(v.covered)?v.covered:[]};
+    }
+  }catch(e){warn('This browser isn’t keeping your progress (private browsing?). You can still practise.')}
+}
+async function flush(path){
+  busy.add(path);
+  while(pend.has(path)){
+    const d=pend.get(path);pend.delete(path);
+    for(let a=0;a<2;a++){
+      try{await db.doc(path).set(d);warn('');break}
+      catch(e){
+        const code=e&&e.code;
+        if(code==='unavailable'&&a===0){await sleep(700+Math.random()*900);continue}
+        warn(code==='invalid_argument'?'This view can’t save progress. Open the page as its owner to keep your results.':'Couldn’t save your last answer ('+(code||'error')+'). It will be retried with your next one.');
+        if(!pend.has(path)&&code!=='invalid_argument')pend.set(path,d);
+        busy.delete(path);return;
+      }
+    }
+  }
+  busy.delete(path);
+}
+function uDoc(id){return S.units.get(id)||{runs:0,best:0,last:'',items:{}}}
+function record(uid,idx,ok){
+  const d={...uDoc(uid)};d.items={...(d.items||{})};
+  const c=d.items[idx]||[0,0];d.items[idx]=ok?[c[0]+1,c[1]]:[c[0],c[1]+1];
+  S.units.set(uid,d);save('units/'+uid,d);
+  const t=today(),dd={...(S.days.get(t)||{date:t,n:0,ok:0})};dd.n++;if(ok)dd.ok++;
+  S.days.set(t,dd);save('days/'+t,dd);
+}
+function finishUnit(uid,pct){
+  const d={...uDoc(uid)};d.runs=(d.runs||0)+1;d.best=Math.max(d.best||0,pct);d.last=today();
+  S.units.set(uid,d);save('units/'+uid,d);
+}
+function saveSettings(){save('meta/settings',S.settings)}
+
+/* ---------- speech: Claude's voice first, the device's Italian voice as a fallback ---------- */
+let itVoice=null,sayN=0,noteT=0;
+function pickVoice(){try{const vs=window.speechSynthesis?window.speechSynthesis.getVoices():[];itVoice=vs.find(v=>/^it([-_]|$)/i.test(v.lang))||null}catch(e){itVoice=null}}
+const canSpeak=()=>!!(itVoice||tts);
+function note(msg){const n=$('note');n.textContent=msg;n.hidden=false;clearTimeout(noteT);noteT=setTimeout(()=>{n.hidden=true},5000)}
+function busyBtn(btn,on){if(btn)btn.classList.toggle('on',on)}
+function deviceSay(t,btn,n){
+  const ss=window.speechSynthesis;
+  if(!itVoice||!ss){busyBtn(btn,false);note('Sound isn’t available here.');return}
+  try{
+    ss.cancel();
+    const u=new SpeechSynthesisUtterance(t);u.voice=itVoice;u.lang=itVoice.lang;u.rate=0.92;
+    let started=false;
+    u.onstart=()=>{started=true};
+    u.onend=()=>{if(n===sayN)busyBtn(btn,false)};
+    u.onerror=e=>{busyBtn(btn,false);if(!started&&e.error!=='interrupted'&&e.error!=='canceled')note('Couldn’t play the sound ('+(e.error||'error')+').')};
+    ss.speak(u);
+    setTimeout(()=>{if(n===sayN&&!started&&!ss.speaking){busyBtn(btn,false);note('No sound? Check that your phone isn’t on silent.')}},2000);
+  }catch(e){busyBtn(btn,false);note('Couldn’t play the sound.')}
+}
+function say(t,btn){
+  t=String(t||'').replace(/\([^)]*\)/g,'').replace(/___/g,' ').replace(/\s+/g,' ').trim();if(!t)return;
+  const n=++sayN;
+  for(const b of document.querySelectorAll('.on'))b.classList.remove('on');
+  busyBtn(btn,true);
+  if(tts){
+    tts.speak(t,{language:'it',rate:0.9}).then(()=>{if(n===sayN)busyBtn(btn,false)},e=>{
+      if(n!==sayN)return;
+      const c=e&&e.code;
+      if(c==='busy'){busyBtn(btn,false);note('The voice is busy right now. Try again in a moment.');return}
+      if(c==='rate_limited'){busyBtn(btn,false);note('Too many sounds at once. Try again in a moment.');return}
+      if(c==='viewer_stopped'||c==='stopped'||c==='interrupted'){busyBtn(btn,false);return}
+      if(c==='not_granted'){tts=null;if(view==='vLearn')renderLearn()}
+      if(itVoice)deviceSay(t,btn,n);else{busyBtn(btn,false);note('Couldn’t play the sound'+(c?' ('+c+')':'')+'.')}
+    });
+    return;
+  }
+  deviceSay(t,btn,n);
+}
+try{if(window.speechSynthesis){pickVoice();window.speechSynthesis.addEventListener('voiceschanged',()=>{pickVoice();if(view==='vLearn')renderLearn()})}}catch(e){}
+
+/* ---------- answer checking ---------- */
+const norm=s=>String(s||'').toLowerCase().replace(/[’`´]/g,"'").replace(/[.!?¿¡,;:"…]/g,' ').replace(/'\s+/g,"'").replace(/\s+/g,' ').trim();
+const deacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const answers=it=>Array.isArray(it.a)?it.a:[it.a];
+function judge(input,accepted){
+  const t=norm(input);if(!t)return 'empty';
+  const acc=accepted.map(norm);
+  if(acc.includes(t))return 'ok';
+  if(acc.map(deacc).includes(deacc(t)))return 'accent';
+  return 'no';
+}
+
+/* ---------- progress numbers ---------- */
+function unitStats(u){
+  const d=uDoc(u.id);let ok=0,miss=0;
+  for(const k in d.items||{}){ok+=d.items[k][0];miss+=d.items[k][1]}
+  return {runs:d.runs||0,best:d.best||0,last:d.last||'',ok,miss};
+}
+const isLater=u=>u.next&&!S.settings.covered.includes(u.id);
+function upNext(){
+  const core=UNITS.filter(u=>!isLater(u));
+  const fresh=core.find(u=>!unitStats(u).runs);
+  if(fresh)return {u:fresh,why:'new'};
+  const weak=core.map(u=>[u,unitStats(u)]).filter(([u,s])=>s.best<90).sort((a,b)=>a[1].best-b[1].best)[0];
+  if(weak)return {u:weak[0],why:'weak'};
+  const old=core.map(u=>[u,unitStats(u)]).sort((a,b)=>a[1].last<b[1].last?-1:1)[0];
+  return old?{u:old[0],why:'old'}:null;
+}
+function reviewPool(){
+  const out=[];
+  for(const u of UNITS){
+    const st=unitStats(u);if(!st.runs)continue;
+    const d=uDoc(u.id),age=st.last?Math.max(0,(new Date(today())-new Date(st.last))/864e5):30;
+    u.items.forEach((it,idx)=>{const c=(d.items||{})[idx]||[0,0];out.push({uid:u.id,idx,w:c[1]*3-c[0]*0.5+Math.min(age,30)*0.15+Math.random()*2})});
+  }
+  out.sort((a,b)=>b.w-a.w);
+  const per={},pick=[];
+  for(const x of out){if((per[x.uid]||0)>=3)continue;per[x.uid]=(per[x.uid]||0)+1;pick.push(x);if(pick.length>=12)break}
+  return shuffle(pick);
+}
+
+/* ---------- views ---------- */
+function show(v){
+  view=v;for(const id of ['vLoad','vHome','vLearn','vEx','vDone'])$(id).hidden=id!==v;
+  $('hero').hidden=!(v==='vHome'||v==='vLoad');
+  window.scrollTo(0,0);
+}
+function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(view==='vHome'||view==='vLoad')renderHome()})}
+function renderHome(){
+  if(!S.got)return;
+  if(view==='vLoad')show('vHome');
+  const core=UNITS.filter(u=>!isLater(u));
+  const done=core.filter(u=>unitStats(u).runs).length;
+  let ok=0,all=0;for(const u of UNITS){const s=unitStats(u);ok+=s.ok;all+=s.ok+s.miss}
+  let wk=0;for(let i=0;i<7;i++){const d=S.days.get(addDays(today(),-i));if(d)wk+=d.n||0}
+  $('pills').innerHTML=`<span class="pill">Units done<b>${done} / ${core.length}</b></span><span class="pill">Answers this week<b>${wk}</b></span>`+(all?`<span class="pill">Right<b>${Math.round(ok/all*100)}%</b></span>`:'');
+  const nx=upNext();
+  if(nx){
+    const u=nx.u,st=unitStats(u);
+    $('nextK').textContent=(nx.why==='new'?'Up next':nx.why==='weak'?`Worth another go · best ${st.best}%`:'Freshen up')+` · Unit ${unitNo(u)}`;
+    $('nextT').textContent=u.t;$('nextX').textContent=u.x;
+    $('nextGo').hidden=false;$('nextGo').textContent=nx.why==='new'?'Start this unit':'Practise this unit';$('nextGo').dataset.u=u.id;
+  }
+  const pool=UNITS.some(u=>unitStats(u).runs);
+  $('reviewGo').hidden=!pool;
+  let h='';
+  for(const p of PARTS){
+    h+=`<section class="part"><h2><span>${p.n}</span> · ${esc(p.t)}</h2><p>${esc(p.x)}</p>`;
+    for(const u of UNITS.filter(x=>x.part===p.n)){
+      const st=unitStats(u),n=unitNo(u),later=isLater(u),up=nx&&nx.u===u;
+      const cls=st.runs?(st.best>=90?'num star':'num done'):'num';
+      const status=st.runs?`<span class="st${st.best>=90?' good':''}">best ${st.best}%</span>`:later?'<span class="st">coming up</span>':up?'<span class="st good">next</span>':'<span class="st">new</span>';
+      h+=`<button class="unit${later?' later':''}${up?' up':''}" data-u="${u.id}"><span class="${cls}">${st.runs&&st.best>=90?'★':n}</span><span class="mid"><span class="tt">${n}. ${esc(u.t)}</span><span class="xx">${esc(u.x)} · <span>class ${esc(u.cls)}</span></span></span>${status}</button>`;
+    }
+    h+='</section>';
+  }
+  $('parts').innerHTML=h;
+}
+$('parts').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)openUnit(b.dataset.u)});
+$('nextGo').addEventListener('click',()=>openUnit($('nextGo').dataset.u));
+$('reviewGo').addEventListener('click',startReview);
+for(const b of document.querySelectorAll('[data-home]'))b.addEventListener('click',goHome);
+function goHome(){run=null;show('vHome');renderHome()}
+
+/* learn page */
+function blocksHTML(u){
+  let h='',ex='';
+  for(const b of u.learn){
+    if(b[0]==='p')h+=`<p>${md(b[1])}</p>`;
+    else if(b[0]==='tip')h+=`<p class="tip">${md(b[1])}</p>`;
+    else if(b[0]==='t'){
+      const head=b[1].some(x=>x)?`<thead><tr>${b[1].map(x=>`<th>${md(x)}</th>`).join('')}</tr></thead>`:'';
+      h+=`<div class="tbl"><table lang="it">${head}<tbody>${b[2].map(r=>`<tr>${r.map(c=>`<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }else if(b[0]==='e'){
+      ex+=`<button class="ex" data-say="${esc(b[1])}"${canSpeak()?'':' disabled'}><span><span class="itx" lang="it">${esc(b[1])}</span><span class="etx">${esc(b[2])}</span></span>${canSpeak()?SPK:''}</button>`;
+    }
+  }
+  if(ex)h+=`<div class="exs"><h3>Examples${canSpeak()?` <span class="hint">tap to listen${IOS?' · iPhone: turn off silent mode':''}</span>`:''}</h3>${ex}</div>`;
+  return h;
+}
+function openUnit(id){
+  curUnit=UMAP.get(id);if(!curUnit)return;
+  renderLearn();show('vLearn');
+}
+function renderLearn(){
+  const u=curUnit,st=unitStats(u);
+  $('lK').textContent=`Unit ${unitNo(u)} of ${UNITS.length} · ${partOf(u).t}`;
+  $('lCls').textContent='class '+u.cls;
+  $('lT').textContent=u.t;
+  $('lBody').innerHTML=blocksHTML(u);
+  $('lGo').textContent=`${st.runs?'Practise again':'Start the exercises'} (${u.items.length})`;
+  $('typeAll').checked=!!S.settings.typeAll;
+  $('coverWrap').hidden=!isLater(u);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b)});
+$('lGo').addEventListener('click',()=>startUnit(curUnit));
+$('typeAll').addEventListener('change',()=>{S.settings={...S.settings,typeAll:$('typeAll').checked};saveSettings()});
+$('coverBtn').addEventListener('click',()=>{S.settings={...S.settings,covered:[...new Set([...S.settings.covered,curUnit.id])]};saveSettings();renderLearn()});
+
+/* ---------- running exercises ---------- */
+function startUnit(u){
+  const q=u.items.map((it,idx)=>({uid:u.id,idx,first:true}));
+  run={mode:'unit',u,q,pos:0,firstOk:0,total:q.length,missed:[],tries:{}};
+  show('vEx');nextItem();
+}
+function startReview(){
+  const q=reviewPool().map(x=>({uid:x.uid,idx:x.idx,first:true}));
+  if(!q.length)return;
+  run={mode:'review',u:null,q,pos:0,firstOk:0,total:q.length,missed:[],tries:{}};
+  show('vEx');nextItem();
+}
+const ASK={c:'Pick the missing word',w:'Type the missing word',q:'Choose the right answer',t:'Type the answer',f:'Fill in the whole verb',o:'Put the words in order'};
+function fullSentence(it){
+  if(it.k==='c'||it.k==='w')return it.s.replace(/\s*\([^)]*\)\s*$/,'').replace('___',answers(it)[0]);
+  if(it.k==='o')return it.s;
+  return '';
+}
+function solHTML(it){
+  if(it.k==='c'||it.k==='w'){
+    const [pre,post]=it.s.replace(/\s*\([^)]*\)\s*$/,'').split('___');
+    return `${esc(pre)}<b>${esc(answers(it)[0])}</b>${esc(post||'')}`;
+  }
+  if(it.k==='o')return esc(it.s);
+  if(it.k==='f')return `${esc(it.v)}: <b>${it.f.map(esc).join(', ')}</b>`;
+  return `${md(it.p.replace(/\*\*/g,''))} → <b>${esc(answers(it)[0])}</b>`;
+}
+function gapHTML(s,fill,cls){
+  const parts=esc(s).split('___');
+  return parts.join(`<span class="gap${cls?' '+cls:''}">${fill?esc(fill):'&nbsp;'}</span>`);
+}
+function nextItem(){
+  if(run.pos>=run.q.length){finishRun();return}
+  const cur=run.q[run.pos],u=UMAP.get(cur.uid),it=u.items[cur.idx];
+  run.cur={...cur,u,it,done:false};
+  let kind=it.k;
+  if(kind==='c'&&S.settings.typeAll)kind='w';
+  run.cur.kind=kind;
+  $('eUnit').textContent=run.mode==='review'?'Mixed review':`Unit ${unitNo(u)} · ${u.t}`;
+  $('eStep').textContent=run.mode==='review'?`from unit ${unitNo(u)}: ${u.t}`:(cur.first?'':'one more try');
+  $('eCount').textContent=`${Math.min(run.pos+1,run.q.length)} / ${run.q.length}`;
+  $('eBar').style.width=Math.round(run.pos/run.q.length*100)+'%';
+  $('eAsk').textContent=kind==='f'?`Fill in every form of ${it.v} (${it.en})`:ASK[kind];
+  for(const id of ['eOpts','eForm','eTable','eOrder','eFb','eNext','eOvr'])$(id).hidden=true;
+  $('eCheck').hidden=false;$('eCheck').disabled=false;
+  const P6=['io','tu','lui / lei','noi','voi','loro'];
+  if(kind==='c'||kind==='w')$('ePrompt').innerHTML=gapHTML(it.s);
+  else if(kind==='q'||kind==='t')$('ePrompt').innerHTML=md(it.p);
+  else if(kind==='f')$('ePrompt').innerHTML=`<b>${esc(it.v)}</b>`;
+  else if(kind==='o')$('ePrompt').textContent=it.en;
+  $('ePrompt').lang=kind==='o'?'en':'it';
+  if(kind==='c'||kind==='q'){
+    const opts=shuffle([answers(it)[0],...it.o]);run.cur.opts=opts;
+    $('eOpts').innerHTML=opts.map((o,i)=>`<button type="button" data-i="${i}" lang="it"><span>${i+1}</span>${esc(o)}</button>`).join('');
+    $('eOpts').hidden=false;$('eCheck').hidden=true;
+  }else if(kind==='w'||kind==='t'){
+    $('eIn').value='';$('eIn').disabled=false;$('eForm').hidden=false;
+    $('eIn').placeholder=kind==='t'?'Your answer':'Missing word';
+    $('eIn').focus({preventScroll:true});
+  }else if(kind==='f'){
+    $('eTable').innerHTML=P6.map((p,i)=>`<label for="vt${i}">${p}</label><input id="vt${i}" lang="it" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i<5?'next':'done'}"><span class="fix" id="vf${i}"></span>`).join('');
+    $('eTable').hidden=false;
+    $('vt0').focus({preventScroll:true});
+  }else if(kind==='o'){
+    const words=it.s.replace(/[.!?]+$/,'').split(/\s+/);
+    words[0]=words[0].charAt(0).toLowerCase()+words[0].slice(1);
+    run.cur.pool=shuffle(words.map((w,i)=>({w,i})));run.cur.line=[];
+    renderOrder();$('eOrder').hidden=false;$('eCheck').disabled=true;
+  }
+  $('ePeekBody').innerHTML=blocksHTML(u);$('ePeek').open=false;
+}
+function renderOrder(){
+  const c=run.cur;
+  $('eLine').innerHTML=c.line.map((x,j)=>`<button type="button" class="chip" data-l="${j}" lang="it"${c.done?' disabled':''}>${esc(x.w)}</button>`).join('');
+  $('ePool').innerHTML=c.pool.map((x,j)=>`<button type="button" class="chip" data-p="${j}" lang="it"${c.done?' disabled':''}>${esc(x.w)}</button>`).join('');
+  $('eCheck').disabled=c.pool.length>0;
+}
+$('eOrder').addEventListener('click',e=>{
+  const c=run&&run.cur;if(!c||c.done)return;
+  const b=e.target.closest('.chip');if(!b)return;
+  if(b.dataset.p!==undefined){c.line.push(c.pool.splice(Number(b.dataset.p),1)[0])}
+  else{c.pool.push(c.line.splice(Number(b.dataset.l),1)[0])}
+  renderOrder();
+});
+$('eOpts').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)choose(Number(b.dataset.i))});
+$('eForm').addEventListener('submit',e=>{e.preventDefault();check()});
+$('eTable').addEventListener('submit',e=>{e.preventDefault();check()});
+$('eTable').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&e.target.id.startsWith('vt')){const i=Number(e.target.id.slice(2));if(i<5){e.preventDefault();$('vt'+(i+1)).focus()}else{e.preventDefault();check()}}});
+$('eCheck').addEventListener('click',check);
+$('eNext').addEventListener('click',()=>{run.pos++;nextItem()});
+$('eOvr').addEventListener('click',()=>{
+  const c=run.cur;if(!c||!c.done||c.ok)return;
+  c.ok=true;
+  if(c.first){run.firstOk++;run.missed=run.missed.filter(m=>!(m.uid===c.uid&&m.idx===c.idx));}
+  if(c.requeued){const k=run.q.lastIndexOf(c.requeued);if(k>run.pos)run.q.splice(k,1)}
+  record(c.uid,c.idx,true);undoMiss(c.uid,c.idx);
+  $('eVerdict').textContent='Counted as right.';$('eVerdict').className='verdict ok';$('eOvr').hidden=true;
+  $('eCount').textContent=`${run.pos+1} / ${run.q.length}`;
+});
+function undoMiss(uid,idx){
+  const d={...uDoc(uid)};d.items={...(d.items||{})};const c=d.items[idx];
+  if(c&&c[1]>0){d.items[idx]=[c[0],c[1]-1];S.units.set(uid,d);save('units/'+uid,d)}
+  const t=today(),dd=S.days.get(t);if(dd&&dd.n>0){const n={...dd};n.n--;S.days.set(t,n);save('days/'+t,n)}
+}
+function choose(i){
+  const c=run.cur;if(c.done)return;
+  const pick=c.opts[i],ok=norm(pick)===norm(answers(c.it)[0]);
+  for(const b of $('eOpts').querySelectorAll('button')){
+    const j=Number(b.dataset.i);b.disabled=true;
+    if(norm(c.opts[j])===norm(answers(c.it)[0]))b.classList.add('right');else if(j===i)b.classList.add('wrong');
+  }
+  if(c.kind==='c')$('ePrompt').innerHTML=gapHTML(c.it.s,answers(c.it)[0],'ok');
+  result(ok?'ok':'no');
+}
+function check(){
+  const c=run&&run.cur;if(!c||c.done)return;
+  const it=c.it,k=c.kind;
+  if(k==='w'||k==='t'){
+    const v=$('eIn').value;const r=judge(v,answers(it));
+    if(r==='empty'){$('eIn').focus();return}
+    $('eIn').disabled=true;
+    if(k==='w')$('ePrompt').innerHTML=gapHTML(it.s,r==='no'?v.trim():answers(it)[0],r==='no'?'no':'ok');
+    result(r,v);
+  }else if(k==='f'){
+    const vals=it.f.map((_,i)=>$('vt'+i).value);
+    if(vals.every(v=>!v.trim())){$('vt0').focus();return}
+    let all='ok';
+    it.f.forEach((f,i)=>{
+      const r=judge(vals[i],[f]),inp=$('vt'+i);inp.disabled=true;
+      inp.classList.add(r==='no'||r==='empty'?'no':'ok');
+      if(r==='no'||r==='empty'){all='no';$('vf'+i).textContent=f}
+      else if(r==='accent'){if(all==='ok')all='accent';$('vf'+i).textContent=f}
+    });
+    result(all);
+  }else if(k==='o'){
+    if(c.pool.length)return;
+    const said=c.line.map(x=>x.w).join(' ');
+    const r=judge(said,[it.s,...(it.alt||[])]);
+    c.done=true;renderOrder();
+    $('eLine').classList.add(r==='no'?'no':'ok');
+    result(r==='accent'?'ok':r);
+  }
+}
+function result(r,typed){
+  const c=run.cur;c.done=true;
+  const ok=r==='ok'||r==='accent';c.ok=ok;
+  record(c.uid,c.idx,ok);
+  if(c.first){if(ok)run.firstOk++;else run.missed.push({uid:c.uid,idx:c.idx})}
+  if(!ok){
+    const t=run.tries[c.uid+'-'+c.idx]=(run.tries[c.uid+'-'+c.idx]||0)+1;
+    if(t<=2){const again={uid:c.uid,idx:c.idx,first:false};run.q.push(again);c.requeued=again}
+  }
+  const it=c.it;
+  $('eVerdict').textContent=ok?(r==='accent'?'Right, but watch the accent.':['Right!','Yes!','Exactly.','Bravo!'][Math.floor(Math.random()*4)]):'Not quite.';
+  $('eVerdict').className='verdict '+(ok?'ok':'no');
+  const full=fullSentence(it);
+  let sol='';
+  if(c.kind==='f')sol=ok&&r!=='accent'?'':`<span>${it.f.map((f,i)=>`${['io','tu','lui/lei','noi','voi','loro'][i]} <b lang="it">${esc(f)}</b>`).join(' · ')}</span>`;
+  else if(c.kind==='o')sol=ok?`<span lang="it">${esc(it.s)}</span>`:`<span>Right order: <b lang="it">${esc(it.s)}</b></span>`;
+  else if(full)sol=`<span lang="it">${solHTML(it)}</span>`;
+  else sol=`<span>Answer: <b lang="it">${esc(answers(it)[0])}</b></span>`;
+  const spk=full&&canSpeak()?`<button type="button" class="say" data-say="${esc(full)}" aria-label="Listen">${SPK}</button>`:'';
+  $('eSol').innerHTML=sol+spk;$('eSol').hidden=!(sol||spk);
+  $('eWhy').innerHTML=it.w?md(it.w):'';$('eWhy').hidden=!it.w;
+  $('eEn').textContent=it.en&&c.kind!=='o'?'“'+it.en+'”':'';$('eEn').hidden=!(it.en&&c.kind!=='o');
+  $('eFb').hidden=false;$('eCheck').hidden=true;$('eNext').hidden=false;
+  $('eOvr').hidden=ok||!(c.kind==='w'||c.kind==='t'||c.kind==='f');
+  $('eCount').textContent=`${run.pos+1} / ${run.q.length}`;
+  $('eNext').focus({preventScroll:true});
+  $('eFb').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function finishRun(){
+  const pct=Math.round(run.firstOk/run.total*100);
+  if(run.mode==='unit')finishUnit(run.u.id,pct);
+  $('dK').textContent=run.mode==='unit'?`Unit ${unitNo(run.u)} · ${run.u.t}`:'Mixed review';
+  $('dScore').textContent=pct+'%';
+  const st=run.mode==='unit'?unitStats(run.u):null;
+  $('dText').textContent=`${run.firstOk} of ${run.total} right the first time.`+(st?(pct>=90?' Rule mastered.':pct>=70?' Good. Another round will make it stick.':' Read the rule again and give it another round.'):'');
+  const ms=run.missed.map(m=>{const it=UMAP.get(m.uid).items[m.idx];
+    return `<li lang="it">${solHTML(it)}${it.en?`<br><span class="mute" lang="en">${esc(it.en)}</span>`:''}</li>`});
+  $('dMiss').innerHTML=ms.join('');$('dMissH').hidden=!ms.length;
+  const nx=upNext();
+  $('dNext').hidden=!nx||(run.mode==='unit'&&nx.u===run.u);
+  if(nx){$('dNext').textContent=`Next: ${nx.u.t}`;$('dNext').dataset.u=nx.u.id}
+  $('dAgain').textContent=run.mode==='unit'?'Practise again':'Another review';
+  show('vDone');
+}
+$('dNext').addEventListener('click',()=>openUnit($('dNext').dataset.u));
+let resetArm=0;
+$('resetBtn').addEventListener('click',()=>{
+  if(!resetArm){resetArm=setTimeout(()=>{resetArm=0;$('resetBtn').textContent='Reset my progress'},4000);$('resetBtn').textContent='Tap again to delete all your scores';return}
+  clearTimeout(resetArm);resetArm=0;
+  try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(LS))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(e){}
+  S.units.clear();S.days.clear();S.settings={typeAll:false,covered:[]};
+  $('resetBtn').textContent='Progress reset';renderHome();
+});
+$('dAgain').addEventListener('click',()=>{if(run&&run.mode==='unit')startUnit(run.u);else startReview()});
+document.addEventListener('keydown',e=>{
+  if(view!=='vEx'||!run||!run.cur)return;
+  if(e.target.closest&&e.target.closest('input'))return;
+  const c=run.cur;
+  if(!c.done&&(c.kind==='c'||c.kind==='q')&&/^[1-4]$/.test(e.key)){const i=Number(e.key)-1;if(i<c.opts.length){e.preventDefault();choose(i)}}
+  else if(c.done&&e.key==='Enter'&&document.activeElement!==$('eNext')&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();$('eNext').click()}
+});
+
+/* ---------- loading ---------- */
+function onErr(e){warn('Couldn’t load your progress ('+((e&&e.code)||'error')+'). Reopen the page later.')}
+(async()=>{
+  if(LOCAL){$('site').hidden=false;loadLocal();S.got=true;show('vHome');renderHome();return}
+  if(window.claude&&typeof window.claude.use==='function')window.claude.use('tts').then(t=>{tts=t||null;if(view==='vLearn')renderLearn()}).catch(()=>{});
+  if(!(window.claude&&typeof window.claude.use==='function')){$('loadText').textContent='Open this page on claude.ai to save your progress.';S.got=true;show('vHome');renderHome();return}
+  const timer=setTimeout(()=>{if(!S.got){S.got=true;warn('Your saved progress can’t be reached yet. You can practise; results will save once it connects.');renderHome()}},10000);
+  try{db=await window.claude.use('db')}catch(e){db=null}
+  if(!db){clearTimeout(timer);S.got=true;warn('Progress can’t be saved in this view. Open the page on claude.ai while signed in.');renderHome();return}
+  let gotU=false,gotS=false;
+  const ready=()=>{if(gotU&&gotS&&!S.got){S.got=true;clearTimeout(timer)}schedule()};
+  db.collection('units').onSnapshot(s=>{for(const ch of s.docChanges()){if(ch.type==='removed')S.units.delete(ch.doc.id);else if(!(run&&S.units.has(ch.doc.id)&&ch.doc.metadata.fromCache))S.units.set(ch.doc.id,{...ch.doc.data()})}if(!s.metadata.fromCache)gotU=true;ready()},e=>{gotU=true;onErr(e);ready()});
+  db.doc('meta/settings').onSnapshot(s=>{if(s.exists){const d=s.data();S.settings={typeAll:!!d.typeAll,covered:Array.isArray(d.covered)?d.covered:[]}}if(!s.metadata.fromCache)gotS=true;ready()},e=>{gotS=true;onErr(e);ready()});
+  db.collection('days').where('date','>=',addDays(today(),-30)).onSnapshot(s=>{for(const ch of s.docChanges()){if(ch.type==='removed')S.days.delete(ch.doc.id);else S.days.set(ch.doc.id,{...ch.doc.data()})}schedule()},onErr);
+})();
+}
+</script>
+</body>
+</html>
