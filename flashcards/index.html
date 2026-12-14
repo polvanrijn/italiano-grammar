@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italiano flashcards</title>
+<meta name="description" content="Italian vocabulary flashcards by topic, A1 to B1, with spaced repetition. Progress stays in your browser.">
+<style>
+@font-face{font-family:"Source Sans 3";src:url("../fonts/SourceSans3.woff") format("woff");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../fonts/SourceSans3-Italic.woff") format("woff");font-weight:200 900;font-style:italic;font-display:swap}
+h1,h2,h3,.front,.big,.num b{letter-spacing:-.015em}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1615);--ink:light-dark(#13201f,#e6efee);--mute:light-dark(#566866,#9fb3b0);--line:light-dark(#dde6e5,#21403d);--teal:light-dark(#0d5c59,#0e4643);--soft:light-dark(#eaf4f3,#11302d);--red:light-dark(#cf2329,#ff6f6a);--yel:#ffc928;--card:light-dark(#ffffff,#122826);--grey:light-dark(#e3eaea,#28423f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:0;color:inherit;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+[hidden]{display:none!important}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<style>
+.hero{background:var(--teal);color:#fff;padding:20px 0 30px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap}
+.hero h1{font-size:clamp(36px,7vw,50px)}
+.sub{margin:4px 0 0;color:#cde5e2}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.13);border-radius:999px;padding:5px 13px;font-weight:600;font-size:15px}
+.pill b{color:var(--yel);margin-left:4px}
+.stage{margin-top:18px;background:var(--card);color:var(--ink);border-radius:22px;min-height:min(58vh,460px);display:flex;box-shadow:0 14px 34px rgba(0,0,0,.22);overflow:hidden}
+.pane{flex:1;display:flex;flex-direction:column;padding:22px 20px 20px}
+.kicker{margin:0;color:var(--mute);font-weight:600}
+.big{font-size:clamp(32px,6vw,46px);margin:6px 0 12px}
+.go{background:var(--red);color:#fff;font-weight:700;font-size:18px;padding:10px 28px;align-self:flex-start}
+.go:hover{filter:brightness(1.07)}
+.note{background:var(--soft);border-left:5px solid var(--yel);border-radius:10px;padding:10px 14px;margin:4px 0 18px;max-width:62ch}
+.note b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.spacer{flex:1}
+.small{font-size:14px;margin:12px 0 0}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);font-weight:600}
+.bar{height:6px;background:var(--grey);border-radius:6px;margin:8px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.face{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:18px 0;cursor:pointer}
+.ask{margin:0;color:var(--mute);font-weight:600}
+.front{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:600;font-size:clamp(34px,8vw,56px);line-height:1.08;margin:8px 0 0;overflow-wrap:break-word}
+.back{margin-top:18px;padding-top:16px;border-top:2px dashed var(--line)}
+.ans{font-size:clamp(24px,5vw,32px);font-weight:700;margin:0;color:var(--teal)}
+:root[data-theme=dark] .ans{color:#7fd3cd}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ans{color:#7fd3cd}}
+.cnote{margin:6px auto 0;color:var(--mute);max-width:52ch}
+.act{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.act .go{flex:1;align-self:auto}
+.say{width:48px;height:48px;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;flex:none}
+.say svg{width:22px;height:22px}
+.say.on{border-color:var(--yel);background:var(--soft)}
+.say.on svg{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,520px);background:#13201f;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:9;margin:0}
+.grades{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grades button{font-weight:700;font-size:17px;line-height:1.1;padding:8px 4px;color:#fff}
+.grades small{display:block;font-weight:400;font-size:13px;opacity:.9;margin-top:2px}
+.g0{background:var(--red)}.g1{background:var(--teal)}.g2{background:var(--yel);color:#13201f!important}
+.stop{font-size:14px;color:var(--mute);min-height:32px;padding:0 4px;text-decoration:underline}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.ctl .lab{font-weight:600;color:var(--mute);font-size:14px;width:100%}
+.seg{display:inline-flex;background:var(--grey);border-radius:12px;padding:3px;gap:2px}
+.seg button{min-height:40px;padding:4px 13px;font-weight:700;font-size:15px;border-radius:10px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.tog{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;min-height:44px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--teal)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media(max-width:440px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts button{border:2px solid var(--line);padding:9px 12px;font-weight:600;font-size:17px;text-align:left;display:flex;gap:10px;align-items:center;min-height:50px;overflow-wrap:anywhere}
+.opts button span{font-size:13px;color:var(--mute);flex:none}
+.opts button.right{border-color:var(--teal);background:var(--teal);color:#fff}
+.opts button.wrong{border-color:var(--red);background:var(--red);color:#fff}
+.opts button.right span,.opts button.wrong span{color:#fff}
+.typebox{display:flex;gap:8px;margin-bottom:10px}
+.typebox input{flex:1;font:inherit;font-size:18px;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.typebox .go{align-self:auto;padding:10px 18px}
+.verdict{margin:0 0 6px;font-weight:700;font-size:18px}
+.verdict.ok{color:var(--teal)}.verdict.bad{color:var(--red)}
+:root[data-theme=dark] .verdict.ok{color:#7fd3cd}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .verdict.ok{color:#7fd3cd}}
+.cont{flex:1;display:flex;gap:10px;align-items:center}
+.cont .go{flex:1;align-self:auto}
+.ovr{border:2px solid var(--line);padding:8px 14px;font-weight:600}
+.w{cursor:pointer;border-radius:5px;padding:0 1px;text-decoration:underline dotted 1.5px;text-decoration-color:var(--line);text-underline-offset:4px}
+.w:hover{background:var(--soft)}.w.on{background:var(--yel);color:#13201f;text-decoration:none}
+.gloss{display:flex;gap:6px;align-items:center;background:var(--soft);border-radius:12px;padding:6px 6px 6px 14px;margin:0 0 10px;font-size:16px}
+.gloss span{flex:1}.gloss b{font-weight:700}
+.gx{min-height:36px;min-width:36px;font-size:22px;line-height:1;color:var(--mute)}
+.link{min-height:36px;padding:2px 6px;font-weight:600;font-size:15px;color:var(--teal);text-decoration:underline}
+:root[data-theme=dark] .link{color:#7fd3cd}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .link{color:#7fd3cd}}
+.full{margin:10px auto 0;font-weight:600;font-size:18px;max-width:52ch}
+.tr{margin:4px auto 0;color:var(--mute);max-width:52ch}
+.opts button b{font-weight:600}
+.og{display:block;font-weight:400;font-size:14px;opacity:.9;margin-top:2px}
+</style>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Italiano flashcards</h1>
+      <p class="sub" id="sub">Italian words by topic, A1 to B1 · spaced repetition</p>
+    </div>
+    <div class="pills" aria-live="polite">
+      <span class="pill">Due<b id="pDue">–</b></span>
+      <span class="pill">New today<b id="pNew">–</b></span>
+      <span class="pill">Learned<b id="pLearned">–</b></span>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="pane" id="vLoad">
+      <p class="kicker">Loading</p>
+      <h2 class="big" id="loadTitle">Fetching your cards…</h2>
+      <p class="mute" id="loadText">Your progress is saved in this browser, on this device.</p>
+    </div>
+
+    <div class="pane" id="vStart" hidden>
+      <p class="kicker" id="startChunk"></p>
+      <h2 class="big" id="startTitle"></h2>
+      <p class="note" id="note" hidden><b id="noteHead"></b><span id="noteText"></span></p>
+      <div class="ctl">
+        <span class="lab">Answer style</span>
+        <div class="seg" id="modeSeg" role="group" aria-label="Answer style"><button data-m="flip" aria-pressed="true">Flip</button><button data-m="choice" aria-pressed="false">Choose</button><button data-m="type" aria-pressed="false">Type</button><button data-m="mix" aria-pressed="false">Mix</button></div>
+        <label class="tog" id="autoWrap" hidden><input type="checkbox" id="autoSay"> Read Italian aloud</label>
+        <p class="mute" id="silentTip" hidden style="margin:6px 0 0;font-size:15px">No sound? On an iPhone, turn off silent mode.</p>
+      </div>
+      <p class="mute small" id="modeHint"></p>
+      <div class="spacer"></div>
+      <button class="go" id="startBtn">Start session</button>
+      <p class="mute small" id="startHint"></p>
+    </div>
+
+    <div class="pane" id="vCard" hidden>
+      <div class="meta"><span id="cChunk"></span><span id="cCount"></span></div>
+      <div class="bar"><i id="cBar"></i></div>
+      <div class="face" id="face">
+        <p class="ask" id="cAsk"></p>
+        <p class="front" id="cFront"></p>
+        <div class="back" id="cBack" hidden>
+          <p class="verdict" id="verdict" hidden></p>
+          <p class="ans" id="cAns"></p>
+          <p class="cnote" id="cNote"></p>
+          <p class="full" id="cFull" lang="it" hidden></p>
+          <button class="link" id="trBtn" hidden>Translate the sentence</button>
+          <p class="tr" id="cTr" hidden></p>
+        </div>
+      </div>
+      <div class="gloss" id="gloss" hidden><span id="glossTxt" aria-live="polite"></span><button class="link" id="glossAsk" hidden>Ask Claude</button><button class="gx" id="glossX" aria-label="Close">×</button></div>
+      <div class="opts" id="opts" hidden></div>
+      <form class="typebox" id="typeBox" hidden><input id="typeIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="it" aria-label="Your answer"><button class="go" type="submit">Check</button></form>
+      <div class="act">
+        <button class="say" id="say" hidden aria-label="Hear it in Italian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+        <button class="go" id="show">Show answer</button>
+        <div class="grades" id="grades" hidden>
+          <button class="g0" data-g="0">Again<small>later today</small></button>
+          <button class="g1" data-g="1">Good<small id="gGood"></small></button>
+          <button class="g2" data-g="2">Easy<small id="gEasy"></small></button>
+        </div>
+        <div class="cont" id="cont" hidden><button class="go" id="contBtn">Continue</button><button class="ovr" id="ovrBtn" hidden>I was right</button></div>
+      </div>
+      <button class="stop" id="stop">End session</button>
+    </div>
+
+    <div class="pane" id="vDone" hidden>
+      <p class="kicker">Session finished</p>
+      <h2 class="big">Fatto!</h2>
+      <p id="doneText"></p>
+      <div class="spacer"></div>
+      <button class="go" id="backBtn">Back to overview</button>
+    </div>
+  </div>
+</div>
+</header>
+
+<section class="prog">
+<style>
+.prog{padding:34px 0 10px}
+.prog h2{font-size:clamp(30px,5vw,40px)}
+.lead{margin:4px 0 20px;color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:28px}
+.num{border-top:4px solid var(--line);padding-top:8px}
+.num b{display:block;font-family:"Source Sans 3",system-ui,sans-serif;font-size:44px;line-height:1}
+.num span{color:var(--mute);font-size:15px}
+.num.hot{border-color:var(--teal)}.num.hot b{color:var(--teal)}
+:root[data-theme=dark] .num.hot b{color:#7fd3cd}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .num.hot b{color:#7fd3cd}}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.prog h3{font-size:26px;margin:0 0 12px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chunk{margin-bottom:12px}
+.chunk p{display:flex;justify-content:space-between;gap:10px;margin:0 0 4px;font-weight:600}
+.chunk p span{color:var(--mute);font-weight:400;font-size:14px;white-space:nowrap}
+.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--grey)}
+.stack i{display:block;height:100%}
+.cL{background:var(--teal)}.cG{background:var(--yel)}.cN{background:var(--grey)}
+:root[data-theme=dark] .cL{background:#3fb3aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cL{background:#3fb3aa}}
+.days{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:2px solid var(--line);margin-bottom:6px}
+.day{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.day i{display:block;width:100%;max-width:26px;background:var(--teal);border-radius:4px 4px 0 0;min-height:2px}
+.day.today i{background:var(--red)}
+.day em{font-style:normal;font-size:13px;color:var(--mute);line-height:1.2}
+.dlab{display:flex;gap:4px;margin-bottom:26px}
+.dlab span{flex:1;text-align:center;font-size:13px;color:var(--mute)}
+.trouble{list-style:none;padding:0;margin:0}
+.trouble li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.trouble b{font-weight:700}
+.trouble span{color:var(--mute);font-size:15px;text-align:right}
+</style>
+<div class="wrap">
+  <h2 id="progTitle">Your progress</h2>
+  <p class="lead" id="progLead">A word counts as learned once you've recalled it correctly four times, at growing intervals, including producing it in Italian.</p>
+  <div class="nums">
+    <div class="num hot"><b id="nLearned">–</b><span id="nLearnedSub">learned</span></div>
+    <div class="num"><b id="nLearning">–</b><span>in progress</span></div>
+    <div class="num"><b id="nNew">–</b><span>not started yet</span></div>
+    <div class="num"><b id="nStreak">–</b><span>day streak</span></div>
+    <div class="num"><b id="nAcc">–</b><span>right, last 7 days</span></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Last 14 days</h3>
+      <div class="days" id="days" role="img" aria-label="Cards reviewed per day over the last 14 days"></div>
+      <div class="dlab" id="dlab"></div>
+    </div>
+    <div>
+      <h3>Trouble words</h3>
+      <ul class="trouble" id="trouble"></ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="decks">
+<style>
+.decks{padding:30px 0 10px;background:var(--soft)}
+.decks h2{font-size:clamp(30px,5vw,40px)}
+.decks .lead{margin:4px 0 14px}
+.deck{background:var(--card);border-radius:14px;margin-bottom:10px;border:2px solid transparent}
+.deck.next{border-color:var(--yel)}
+.deck.skip{opacity:.72}
+.deck summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.deck summary::-webkit-details-marker{display:none}
+.deck summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px;border-radius:12px}
+.deck .dt{font-weight:700;font-size:17px}
+.deck .dn{color:var(--mute);font-size:14px;white-space:nowrap}
+.deck .stack{grid-column:1/-1}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.tag-next{background:var(--yel);color:#13201f}.tag-skip{background:var(--grey);color:var(--ink)}.tag-done{background:var(--teal);color:#fff}
+.dbody{padding:0 14px 14px}
+.dacts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dacts button{border:2px solid var(--line);padding:4px 14px;font-weight:600;font-size:15px}
+.dacts button.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.dbody .list li{padding:7px 0}
+</style>
+<div class="wrap">
+  <h2>Your decks</h2>
+  <p class="lead">New cards come from the top deck that isn't finished or skipped. Tap a deck to see its cards, move it to the front with “Learn next”, or skip it. Skipping only stops new cards: cards you've already started keep coming back, so no progress is lost.</p>
+  <div class="legend"><span><i class="cL"></i>Learned</span><span><i class="cG"></i>In progress</span><span><i class="cN"></i>Not started</span></div>
+  <div id="chunks"></div>
+</div>
+</section>
+
+<section class="words">
+<style>
+.words{padding:30px 0 20px}
+.words h2{font-size:clamp(30px,5vw,40px);margin-bottom:12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.tools input{flex:1 1 200px;font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:4px 14px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.list .it{font-weight:700}
+.list .en{color:var(--mute)}
+.st{font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st-learned{background:var(--teal);color:#fff}.st-learning{background:var(--yel);color:#13201f}.st-new,.st-skipped{background:var(--grey);color:var(--ink)}
+@media(max-width:560px){.list li{grid-template-columns:minmax(0,1fr) auto}.list .en{grid-column:1/-1;grid-row:2}}
+.more{margin-top:12px;border:2px solid var(--line);padding:6px 18px;font-weight:600}
+</style>
+<div class="wrap">
+  <h2>All words</h2>
+  <div class="tools">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="learned" aria-pressed="false">Learned</button>
+    <button class="chip" data-f="learning" aria-pressed="false">In progress</button>
+    <button class="chip" data-f="new" aria-pressed="false">Not started</button>
+    <input id="q" type="search" placeholder="Search Italian or English" aria-label="Search words">
+  </div>
+  <p class="mute" id="wCount"></p>
+  <ul class="list" id="list"></ul>
+  <button class="more" id="more" hidden>Show all</button>
+</div>
+</section>
+
+<footer class="foot">
+<style>
+.foot{padding:24px 0 48px}
+.foot .wrap{border-top:2px solid var(--line);padding-top:18px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.foot label{font-weight:600;display:flex;gap:10px;align-items:center}
+.foot input{width:84px;font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.foot p{margin:0;color:var(--mute);font-size:14px;max-width:60ch}
+.site{margin-top:18px;display:block!important}
+.site p{margin:0 0 8px!important}
+.site a{color:inherit;font-weight:700}
+.ghost{border:2px solid var(--line);font-weight:700;padding:8px 18px;border-radius:12px}
+.warn{background:var(--red);color:#fff;padding:10px 16px;text-align:center;font-weight:600}
+</style>
+<div class="wrap">
+  <label>New cards per day <input id="npd" type="number" min="1" max="100" inputmode="numeric"></label>
+  <p>Again shows the card later in this session. Good and Easy push it further out: 1, 2, 4, 8, 16, 32 days. Cards switch to English → Italian once you know them both ways.</p>
+</div>
+<div class="wrap site">
+  <p><a href="../">Grammar trainer →</a> Short rule recaps with exercises, in course order.</p>
+  <p>Your progress is saved in this browser only. Nothing is sent anywhere. Sound uses your device’s Italian voice: on an iPhone, turn off silent mode.</p>
+  <p>Skip a topic you already know, or pick what comes next, under “Your decks”.</p>
+  <button class="ghost" id="resetBtn" type="button">Reset my progress</button>
+</div>
+</footer>
+<div class="warn" id="warn" hidden role="alert"></div>
+
+<p class="toast" id="toast" role="status" hidden></p>
+<script>const DECKS=[{"id":"a101","title":"A1 · Greetings & goodbyes","order":1,"source":"core","cards":[{"id":"a101-01","k":"w","it":"ciao","en":"hi; bye (informal)"},{"id":"a101-02","k":"w","it":"buongiorno","en":"good morning; hello"},{"id":"a101-03","k":"w","it":"buonasera","en":"good evening"},{"id":"a101-04","k":"w","it":"buonanotte","en":"good night"},{"id":"a101-05","k":"w","it":"salve","en":"hello (neutral)"},{"id":"a101-06","k":"w","it":"arrivederci","en":"goodbye"},{"id":"a101-07","k":"w","it":"ArrivederLa","en":"goodbye (formal)"},{"id":"a101-08","k":"w","it":"a presto","en":"see you soon"},{"id":"a101-09","k":"w","it":"a domani","en":"see you tomorrow"},{"id":"a101-10","k":"w","it":"ci vediamo","en":"see you"},{"id":"a101-11","k":"w","it":"benvenuto/-a","en":"welcome"},{"id":"a101-12","k":"w","it":"Come stai?","en":"How are you? (informal)"},{"id":"a101-13","k":"w","it":"Come sta?","en":"How are you? (formal)"},{"id":"a101-14","k":"w","it":"Come va?","en":"How's it going?"},{"id":"a101-15","k":"w","it":"bene","en":"well, fine"},{"id":"a101-16","k":"w","it":"molto bene","en":"very well"},{"id":"a101-17","k":"w","it":"abbastanza bene","en":"quite well"},{"id":"a101-18","k":"w","it":"così così","en":"so-so"},{"id":"a101-19","k":"w","it":"non c'è male","en":"not bad"},{"id":"a101-20","k":"w","it":"E tu?","en":"And you? (informal)"},{"id":"a101-21","k":"w","it":"E Lei?","en":"And you? (formal)"},{"id":"a101-22","k":"w","it":"grazie","en":"thank you"},{"id":"a101-23","k":"w","it":"grazie mille","en":"thanks a lot"},{"id":"a101-24","k":"w","it":"prego","en":"you're welcome; please, go ahead"},{"id":"a101-25","k":"w","it":"per favore","en":"please"},{"id":"a101-26","k":"w","it":"scusa","en":"sorry; excuse me (informal)"},{"id":"a101-27","k":"w","it":"scusi","en":"excuse me (formal)"},{"id":"a101-28","k":"w","it":"mi dispiace","en":"I'm sorry"},{"id":"a101-29","k":"w","it":"piacere","en":"nice to meet you"},{"id":"a101-30","k":"w","it":"sì","en":"yes"},{"id":"a101-31","k":"w","it":"no","en":"no"},{"id":"a101-32","k":"w","it":"va bene","en":"OK, all right"},{"id":"a101-33","k":"w","it":"d'accordo","en":"agreed, OK"},{"id":"a101-34","k":"w","it":"certo","en":"of course"}]},{"id":"a102","title":"A1 · Introducing yourself","order":2,"source":"core","cards":[{"id":"a102-01","k":"w","it":"Come ti chiami?","en":"What's your name? (informal)"},{"id":"a102-02","k":"w","it":"Come si chiama?","en":"What's your name? (formal)"},{"id":"a102-03","k":"w","it":"mi chiamo","en":"my name is"},{"id":"a102-04","k":"w","it":"sono","en":"I am"},{"id":"a102-05","k":"w","it":"il nome","en":"first name"},{"id":"a102-06","k":"w","it":"il cognome","en":"surname"},{"id":"a102-07","k":"w","it":"Di dove sei?","en":"Where are you from?"},{"id":"a102-08","k":"w","it":"sono di","en":"I'm from (+ city)"},{"id":"a102-09","k":"w","it":"Dove abiti?","en":"Where do you live?"},{"id":"a102-10","k":"w","it":"abito a","en":"I live in (+ city)"},{"id":"a102-11","k":"w","it":"Quanti anni hai?","en":"How old are you?"},{"id":"a102-12","k":"w","it":"ho ... anni","en":"I'm ... years old"},{"id":"a102-13","k":"w","it":"Che lavoro fai?","en":"What do you do (for work)?"},{"id":"a102-14","k":"w","it":"il signore","en":"gentleman; Mr"},{"id":"a102-15","k":"w","it":"la signora","en":"lady; Mrs"},{"id":"a102-16","k":"w","it":"la signorina","en":"young lady; Miss"},{"id":"a102-17","k":"w","it":"l'amico","en":"friend (male)","note":"f: l'amica; pl: gli amici, le amiche"},{"id":"a102-18","k":"w","it":"il ragazzo","en":"boy; boyfriend"},{"id":"a102-19","k":"w","it":"la ragazza","en":"girl; girlfriend"},{"id":"a102-20","k":"w","it":"l'uomo","en":"man","note":"pl: gli uomini"},{"id":"a102-21","k":"w","it":"la donna","en":"woman"},{"id":"a102-22","k":"w","it":"il bambino","en":"child (boy)","note":"la bambina = girl"},{"id":"a102-23","k":"w","it":"la persona","en":"person"},{"id":"a102-24","k":"w","it":"la gente","en":"people","note":"singular in Italian: la gente è…"},{"id":"a102-25","k":"w","it":"questo è","en":"this is (introducing a man)"},{"id":"a102-26","k":"w","it":"questa è","en":"this is (introducing a woman)"},{"id":"a102-27","k":"w","it":"ti presento","en":"let me introduce (to you)"}]},{"id":"a103","title":"A1 · Understanding & asking","order":3,"source":"core","cards":[{"id":"a103-01","k":"w","it":"Come si dice ... in italiano?","en":"How do you say ... in Italian?"},{"id":"a103-02","k":"w","it":"Cosa significa?","en":"What does it mean?"},{"id":"a103-03","k":"w","it":"Non capisco.","en":"I don't understand."},{"id":"a103-04","k":"w","it":"Può ripetere, per favore?","en":"Could you repeat, please? (formal)"},{"id":"a103-05","k":"w","it":"Puoi ripetere?","en":"Can you repeat? (informal)"},{"id":"a103-06","k":"w","it":"più lentamente","en":"more slowly"},{"id":"a103-07","k":"w","it":"Come si scrive?","en":"How do you spell it?"},{"id":"a103-08","k":"w","it":"Non lo so.","en":"I don't know."},{"id":"a103-09","k":"w","it":"Ho una domanda.","en":"I have a question."},{"id":"a103-10","k":"w","it":"la domanda","en":"question"},{"id":"a103-11","k":"w","it":"la risposta","en":"answer"},{"id":"a103-12","k":"w","it":"la parola","en":"word"},{"id":"a103-13","k":"w","it":"la frase","en":"sentence"},{"id":"a103-14","k":"w","it":"la lingua","en":"language; tongue"},{"id":"a103-15","k":"w","it":"il corso","en":"course"},{"id":"a103-16","k":"w","it":"la lezione","en":"lesson"},{"id":"a103-17","k":"w","it":"l'insegnante","en":"teacher","note":"il/la insegnante (m and f)"},{"id":"a103-18","k":"w","it":"lo studente","en":"student (male)","note":"f: la studentessa"},{"id":"a103-19","k":"w","it":"il libro","en":"book"},{"id":"a103-20","k":"w","it":"il quaderno","en":"exercise book"},{"id":"a103-21","k":"w","it":"la penna","en":"pen"},{"id":"a103-22","k":"w","it":"la matita","en":"pencil"},{"id":"a103-23","k":"w","it":"il dizionario","en":"dictionary"},{"id":"a103-24","k":"w","it":"l'esercizio","en":"exercise","note":"m; pl: gli esercizi"},{"id":"a103-25","k":"w","it":"imparare","en":"to learn"},{"id":"a103-26","k":"w","it":"studiare","en":"to study"},{"id":"a103-27","k":"w","it":"parlare","en":"to speak"},{"id":"a103-28","k":"w","it":"capire","en":"to understand","note":"capisco, capisci…"},{"id":"a103-29","k":"w","it":"ascoltare","en":"to listen (to)"},{"id":"a103-30","k":"w","it":"ripetere","en":"to repeat"},{"id":"a103-31","k":"w","it":"spiegare","en":"to explain"}]},{"id":"a104","title":"A1 · Numbers 0–20","order":4,"source":"core","cards":[{"id":"a104-01","k":"w","it":"zero","en":"zero"},{"id":"a104-02","k":"w","it":"uno","en":"one"},{"id":"a104-03","k":"w","it":"due","en":"two"},{"id":"a104-04","k":"w","it":"tre","en":"three"},{"id":"a104-05","k":"w","it":"quattro","en":"four"},{"id":"a104-06","k":"w","it":"cinque","en":"five"},{"id":"a104-07","k":"w","it":"sei","en":"six"},{"id":"a104-08","k":"w","it":"sette","en":"seven"},{"id":"a104-09","k":"w","it":"otto","en":"eight"},{"id":"a104-10","k":"w","it":"nove","en":"nine"},{"id":"a104-11","k":"w","it":"dieci","en":"ten"},{"id":"a104-12","k":"w","it":"undici","en":"eleven"},{"id":"a104-13","k":"w","it":"dodici","en":"twelve"},{"id":"a104-14","k":"w","it":"tredici","en":"thirteen"},{"id":"a104-15","k":"w","it":"quattordici","en":"fourteen"},{"id":"a104-16","k":"w","it":"quindici","en":"fifteen"},{"id":"a104-17","k":"w","it":"sedici","en":"sixteen"},{"id":"a104-18","k":"w","it":"diciassette","en":"seventeen"},{"id":"a104-19","k":"w","it":"diciotto","en":"eighteen"},{"id":"a104-20","k":"w","it":"diciannove","en":"nineteen"},{"id":"a104-21","k":"w","it":"venti","en":"twenty"}]},{"id":"a105","title":"A1 · Countries & nationalities","order":5,"source":"core","cards":[{"id":"a105-01","k":"w","it":"il paese","en":"country; village"},{"id":"a105-02","k":"w","it":"la città","en":"city, town","note":"f; plural: le città"},{"id":"a105-03","k":"w","it":"straniero/-a","en":"foreign; foreigner"},{"id":"a105-04","k":"w","it":"la nazionalità","en":"nationality"},{"id":"a105-05","k":"w","it":"l'Italia","en":"Italy"},{"id":"a105-06","k":"w","it":"italiano/-a","en":"Italian"},{"id":"a105-07","k":"w","it":"la Germania","en":"Germany"},{"id":"a105-08","k":"w","it":"tedesco/-a","en":"German","note":"pl: tedeschi, tedesche"},{"id":"a105-09","k":"w","it":"l'Austria","en":"Austria"},{"id":"a105-10","k":"w","it":"austriaco/-a","en":"Austrian"},{"id":"a105-11","k":"w","it":"la Svizzera","en":"Switzerland"},{"id":"a105-12","k":"w","it":"svizzero/-a","en":"Swiss"},{"id":"a105-13","k":"w","it":"la Francia","en":"France"},{"id":"a105-14","k":"w","it":"francese","en":"French","note":"same for m and f"},{"id":"a105-15","k":"w","it":"la Spagna","en":"Spain"},{"id":"a105-16","k":"w","it":"spagnolo/-a","en":"Spanish"},{"id":"a105-17","k":"w","it":"l'Inghilterra","en":"England"},{"id":"a105-18","k":"w","it":"inglese","en":"English","note":"same for m and f"},{"id":"a105-19","k":"w","it":"gli Stati Uniti","en":"the United States"},{"id":"a105-20","k":"w","it":"americano/-a","en":"American"},{"id":"a105-21","k":"w","it":"i Paesi Bassi","en":"the Netherlands","note":"also: l'Olanda"},{"id":"a105-22","k":"w","it":"olandese","en":"Dutch"},{"id":"a105-23","k":"w","it":"la Polonia","en":"Poland"},{"id":"a105-24","k":"w","it":"polacco/-a","en":"Polish"},{"id":"a105-25","k":"w","it":"la Turchia","en":"Turkey"},{"id":"a105-26","k":"w","it":"turco/-a","en":"Turkish"},{"id":"a105-27","k":"w","it":"l'Europa","en":"Europe"},{"id":"a105-28","k":"w","it":"europeo/-a","en":"European"}]},{"id":"a106","title":"A1 · Question words","order":6,"source":"core","cards":[{"id":"a106-01","k":"w","it":"chi","en":"who"},{"id":"a106-02","k":"w","it":"che cosa","en":"what","note":"also: cosa, che"},{"id":"a106-03","k":"w","it":"come","en":"how"},{"id":"a106-04","k":"w","it":"dove","en":"where"},{"id":"a106-05","k":"w","it":"di dove","en":"where from"},{"id":"a106-06","k":"w","it":"quando","en":"when"},{"id":"a106-07","k":"w","it":"perché","en":"why; because"},{"id":"a106-08","k":"w","it":"quale","en":"which, what","note":"qual è (no apostrophe)"},{"id":"a106-09","k":"w","it":"quanto/-a","en":"how much"},{"id":"a106-10","k":"w","it":"quanti/-e","en":"how many"},{"id":"a106-11","k":"w","it":"a che ora","en":"at what time"}]},{"id":"a107","title":"A1 · Personal details","order":7,"source":"core","cards":[{"id":"a107-01","k":"w","it":"l'indirizzo","en":"address","note":"m"},{"id":"a107-02","k":"w","it":"la via","en":"street (in addresses)"},{"id":"a107-03","k":"w","it":"il numero","en":"number"},{"id":"a107-04","k":"w","it":"il numero di telefono","en":"phone number"},{"id":"a107-05","k":"w","it":"il cellulare","en":"mobile phone"},{"id":"a107-06","k":"w","it":"l'email","en":"email","note":"f: la mia email"},{"id":"a107-07","k":"w","it":"la chiocciola","en":"@ (at sign)"},{"id":"a107-08","k":"w","it":"il punto","en":"dot, point"},{"id":"a107-09","k":"w","it":"la data di nascita","en":"date of birth"},{"id":"a107-10","k":"w","it":"nato/-a","en":"born"},{"id":"a107-11","k":"w","it":"l'età","en":"age","note":"f"},{"id":"a107-12","k":"w","it":"sposato/-a","en":"married"},{"id":"a107-13","k":"w","it":"single","en":"single"},{"id":"a107-14","k":"w","it":"fidanzato/-a","en":"engaged; boyfriend, girlfriend"},{"id":"a107-15","k":"w","it":"separato/-a","en":"separated"},{"id":"a107-16","k":"w","it":"divorziato/-a","en":"divorced"},{"id":"a107-17","k":"w","it":"il figlio unico","en":"only child"},{"id":"a107-18","k":"w","it":"abitare","en":"to live (somewhere)"},{"id":"a107-19","k":"w","it":"vivere","en":"to live"},{"id":"a107-20","k":"w","it":"chiamarsi","en":"to be called"},{"id":"a107-21","k":"w","it":"venire","en":"to come","note":"vengo, vieni, viene…"}]},{"id":"a108","title":"A1 · Key verbs 1","order":8,"source":"core","cards":[{"id":"a108-01","k":"w","it":"essere","en":"to be","note":"sono, sei, è, siamo, siete, sono"},{"id":"a108-02","k":"w","it":"avere","en":"to have","note":"ho, hai, ha, abbiamo, avete, hanno"},{"id":"a108-03","k":"w","it":"fare","en":"to do, to make","note":"faccio, fai, fa…"},{"id":"a108-04","k":"w","it":"andare","en":"to go","note":"vado, vai, va…"},{"id":"a108-05","k":"w","it":"stare","en":"to stay; to be (feeling)","note":"sto, stai, sta…"},{"id":"a108-06","k":"w","it":"dire","en":"to say, to tell","note":"dico, dici, dice…"},{"id":"a108-07","k":"w","it":"sapere","en":"to know (a fact)","note":"so, sai, sa…"},{"id":"a108-08","k":"w","it":"conoscere","en":"to know (a person, place)"},{"id":"a108-09","k":"w","it":"potere","en":"can, to be able to","note":"posso, puoi, può…"},{"id":"a108-10","k":"w","it":"volere","en":"to want","note":"voglio, vuoi, vuole…"},{"id":"a108-11","k":"w","it":"dovere","en":"must, to have to","note":"devo, devi, deve…"},{"id":"a108-12","k":"w","it":"lavorare","en":"to work"},{"id":"a108-13","k":"w","it":"chiamare","en":"to call"},{"id":"a108-14","k":"w","it":"cercare","en":"to look for"},{"id":"a108-15","k":"w","it":"trovare","en":"to find"},{"id":"a108-16","k":"w","it":"aspettare","en":"to wait (for)"},{"id":"a108-17","k":"w","it":"prendere","en":"to take; to have (food, drink)"},{"id":"a108-18","k":"w","it":"mettere","en":"to put"},{"id":"a108-19","k":"w","it":"vedere","en":"to see"},{"id":"a108-20","k":"w","it":"sentire","en":"to hear; to feel"}]},{"id":"a109","title":"A1 · Jobs & workplaces","order":9,"source":"core","cards":[{"id":"a109-01","k":"w","it":"il lavoro","en":"work, job"},{"id":"a109-02","k":"w","it":"l'ufficio","en":"office","note":"m"},{"id":"a109-03","k":"w","it":"l'azienda","en":"company, firm","note":"f"},{"id":"a109-04","k":"w","it":"il/la collega","en":"colleague"},{"id":"a109-05","k":"w","it":"il capo","en":"boss"},{"id":"a109-06","k":"w","it":"il medico","en":"doctor"},{"id":"a109-07","k":"w","it":"l'infermiere","en":"nurse (male)","note":"f: l'infermiera"},{"id":"a109-08","k":"w","it":"l'ingegnere","en":"engineer","note":"m"},{"id":"a109-09","k":"w","it":"l'impiegato","en":"office worker, clerk","note":"f: l'impiegata"},{"id":"a109-10","k":"w","it":"il cameriere","en":"waiter","note":"f: la cameriera"},{"id":"a109-11","k":"w","it":"il cuoco","en":"cook","note":"f: la cuoca"},{"id":"a109-12","k":"w","it":"il commesso","en":"shop assistant","note":"f: la commessa"},{"id":"a109-13","k":"w","it":"l'avvocato","en":"lawyer","note":"m"},{"id":"a109-14","k":"w","it":"l'architetto","en":"architect","note":"m"},{"id":"a109-15","k":"w","it":"il/la giornalista","en":"journalist"},{"id":"a109-16","k":"w","it":"il/la dentista","en":"dentist"},{"id":"a109-17","k":"w","it":"l'operaio","en":"factory worker","note":"f: l'operaia"},{"id":"a109-18","k":"w","it":"il programmatore","en":"programmer","note":"f: la programmatrice"},{"id":"a109-19","k":"w","it":"il poliziotto","en":"police officer","note":"f: la poliziotta"},{"id":"a109-20","k":"w","it":"il/la pensionato/-a","en":"retired person"},{"id":"a109-21","k":"w","it":"in pensione","en":"retired"},{"id":"a109-22","k":"w","it":"disoccupato/-a","en":"unemployed"},{"id":"a109-23","k":"w","it":"la scuola","en":"school"},{"id":"a109-24","k":"w","it":"l'ospedale","en":"hospital","note":"m"},{"id":"a109-25","k":"w","it":"il negozio","en":"shop"},{"id":"a109-26","k":"w","it":"la fabbrica","en":"factory"},{"id":"a109-27","k":"w","it":"l'università","en":"university","note":"f"}]},{"id":"a110","title":"A1 · Family","order":10,"source":"core","cards":[{"id":"a110-01","k":"w","it":"la famiglia","en":"family"},{"id":"a110-02","k":"w","it":"i genitori","en":"parents"},{"id":"a110-03","k":"w","it":"il padre","en":"father"},{"id":"a110-04","k":"w","it":"il papà","en":"dad"},{"id":"a110-05","k":"w","it":"la madre","en":"mother"},{"id":"a110-06","k":"w","it":"la mamma","en":"mum"},{"id":"a110-07","k":"w","it":"il figlio","en":"son"},{"id":"a110-08","k":"w","it":"la figlia","en":"daughter"},{"id":"a110-09","k":"w","it":"i figli","en":"children (sons and daughters)"},{"id":"a110-10","k":"w","it":"il fratello","en":"brother"},{"id":"a110-11","k":"w","it":"la sorella","en":"sister"},{"id":"a110-12","k":"w","it":"il marito","en":"husband"},{"id":"a110-13","k":"w","it":"la moglie","en":"wife","note":"pl: le mogli"},{"id":"a110-14","k":"w","it":"il nonno","en":"grandfather"},{"id":"a110-15","k":"w","it":"la nonna","en":"grandmother"},{"id":"a110-16","k":"w","it":"i nonni","en":"grandparents"},{"id":"a110-17","k":"w","it":"il nipote","en":"grandson; nephew"},{"id":"a110-18","k":"w","it":"la nipote","en":"granddaughter; niece"},{"id":"a110-19","k":"w","it":"lo zio","en":"uncle"},{"id":"a110-20","k":"w","it":"la zia","en":"aunt"},{"id":"a110-21","k":"w","it":"il cugino","en":"cousin (male)","note":"f: la cugina"},{"id":"a110-22","k":"w","it":"il compagno","en":"partner (male)","note":"f: la compagna"},{"id":"a110-23","k":"w","it":"i parenti","en":"relatives"},{"id":"a110-24","k":"w","it":"il cane","en":"dog"},{"id":"a110-25","k":"w","it":"il gatto","en":"cat"},{"id":"a110-26","k":"w","it":"l'animale","en":"animal; pet","note":"m"}]},{"id":"a111","title":"A1 · Describing people","order":11,"source":"core","cards":[{"id":"a111-01","k":"w","it":"alto/-a","en":"tall; high"},{"id":"a111-02","k":"w","it":"basso/-a","en":"short (height)"},{"id":"a111-03","k":"w","it":"giovane","en":"young"},{"id":"a111-04","k":"w","it":"vecchio/-a","en":"old"},{"id":"a111-05","k":"w","it":"anziano/-a","en":"elderly"},{"id":"a111-06","k":"w","it":"bello/-a","en":"beautiful, handsome"},{"id":"a111-07","k":"w","it":"carino/-a","en":"pretty, cute; kind"},{"id":"a111-08","k":"w","it":"magro/-a","en":"slim, thin"},{"id":"a111-09","k":"w","it":"biondo/-a","en":"blond"},{"id":"a111-10","k":"w","it":"moro/-a","en":"dark-haired"},{"id":"a111-11","k":"w","it":"i capelli","en":"hair"},{"id":"a111-12","k":"w","it":"gli occhi","en":"eyes","note":"sing: l'occhio"},{"id":"a111-13","k":"w","it":"la barba","en":"beard"},{"id":"a111-14","k":"w","it":"gli occhiali","en":"glasses"},{"id":"a111-15","k":"w","it":"portare","en":"to wear; to bring"},{"id":"a111-16","k":"w","it":"simpatico/-a","en":"nice, likeable","note":"pl: simpatici, simpatiche"},{"id":"a111-17","k":"w","it":"antipatico/-a","en":"unpleasant"},{"id":"a111-18","k":"w","it":"gentile","en":"kind, polite"},{"id":"a111-19","k":"w","it":"allegro/-a","en":"cheerful"},{"id":"a111-20","k":"w","it":"timido/-a","en":"shy"},{"id":"a111-21","k":"w","it":"intelligente","en":"intelligent"},{"id":"a111-22","k":"w","it":"divertente","en":"funny, fun"},{"id":"a111-23","k":"w","it":"noioso/-a","en":"boring"},{"id":"a111-24","k":"w","it":"serio/-a","en":"serious"},{"id":"a111-25","k":"w","it":"sportivo/-a","en":"sporty"},{"id":"a111-26","k":"w","it":"pigro/-a","en":"lazy"},{"id":"a111-27","k":"w","it":"tranquillo/-a","en":"calm, quiet"}]},{"id":"a112","title":"A1 · Numbers 21 and up","order":12,"source":"core","cards":[{"id":"a112-01","k":"w","it":"ventuno","en":"twenty-one"},{"id":"a112-02","k":"w","it":"ventotto","en":"twenty-eight"},{"id":"a112-03","k":"w","it":"trenta","en":"thirty"},{"id":"a112-04","k":"w","it":"quaranta","en":"forty"},{"id":"a112-05","k":"w","it":"cinquanta","en":"fifty"},{"id":"a112-06","k":"w","it":"sessanta","en":"sixty"},{"id":"a112-07","k":"w","it":"settanta","en":"seventy"},{"id":"a112-08","k":"w","it":"ottanta","en":"eighty"},{"id":"a112-09","k":"w","it":"novanta","en":"ninety"},{"id":"a112-10","k":"w","it":"cento","en":"one hundred"},{"id":"a112-11","k":"w","it":"duecento","en":"two hundred"},{"id":"a112-12","k":"w","it":"mille","en":"one thousand"},{"id":"a112-13","k":"w","it":"duemila","en":"two thousand","note":"mille → mila"},{"id":"a112-14","k":"w","it":"un milione","en":"a million"},{"id":"a112-15","k":"w","it":"primo/-a","en":"first"},{"id":"a112-16","k":"w","it":"secondo/-a","en":"second"},{"id":"a112-17","k":"w","it":"terzo/-a","en":"third"},{"id":"a112-18","k":"w","it":"ultimo/-a","en":"last"},{"id":"a112-19","k":"w","it":"la metà","en":"half","note":"f"}]},{"id":"a113","title":"A1 · Days & parts of the day","order":13,"source":"core","cards":[{"id":"a113-01","k":"w","it":"il giorno","en":"day"},{"id":"a113-02","k":"w","it":"la settimana","en":"week"},{"id":"a113-03","k":"w","it":"il mese","en":"month"},{"id":"a113-04","k":"w","it":"l'anno","en":"year","note":"m"},{"id":"a113-05","k":"w","it":"lunedì","en":"Monday","note":"days have no capital letter"},{"id":"a113-06","k":"w","it":"martedì","en":"Tuesday"},{"id":"a113-07","k":"w","it":"mercoledì","en":"Wednesday"},{"id":"a113-08","k":"w","it":"giovedì","en":"Thursday"},{"id":"a113-09","k":"w","it":"venerdì","en":"Friday"},{"id":"a113-10","k":"w","it":"sabato","en":"Saturday"},{"id":"a113-11","k":"w","it":"domenica","en":"Sunday"},{"id":"a113-12","k":"w","it":"il fine settimana","en":"weekend","note":"also: il weekend"},{"id":"a113-13","k":"w","it":"oggi","en":"today"},{"id":"a113-14","k":"w","it":"domani","en":"tomorrow"},{"id":"a113-15","k":"w","it":"ieri","en":"yesterday"},{"id":"a113-16","k":"w","it":"dopodomani","en":"the day after tomorrow"},{"id":"a113-17","k":"w","it":"la mattina","en":"morning"},{"id":"a113-18","k":"w","it":"il pomeriggio","en":"afternoon"},{"id":"a113-19","k":"w","it":"la sera","en":"evening"},{"id":"a113-20","k":"w","it":"la notte","en":"night"},{"id":"a113-21","k":"w","it":"adesso","en":"now","note":"also: ora"},{"id":"a113-22","k":"w","it":"presto","en":"early; soon"},{"id":"a113-23","k":"w","it":"tardi","en":"late"},{"id":"a113-24","k":"w","it":"il lunedì","en":"on Mondays"}]},{"id":"a114","title":"A1 · Months, seasons & dates","order":14,"source":"core","cards":[{"id":"a114-01","k":"w","it":"gennaio","en":"January","note":"months have no capital letter"},{"id":"a114-02","k":"w","it":"febbraio","en":"February"},{"id":"a114-03","k":"w","it":"marzo","en":"March"},{"id":"a114-04","k":"w","it":"aprile","en":"April"},{"id":"a114-05","k":"w","it":"maggio","en":"May"},{"id":"a114-06","k":"w","it":"giugno","en":"June"},{"id":"a114-07","k":"w","it":"luglio","en":"July"},{"id":"a114-08","k":"w","it":"agosto","en":"August"},{"id":"a114-09","k":"w","it":"settembre","en":"September"},{"id":"a114-10","k":"w","it":"ottobre","en":"October"},{"id":"a114-11","k":"w","it":"novembre","en":"November"},{"id":"a114-12","k":"w","it":"dicembre","en":"December"},{"id":"a114-13","k":"w","it":"la stagione","en":"season"},{"id":"a114-14","k":"w","it":"la primavera","en":"spring"},{"id":"a114-15","k":"w","it":"l'estate","en":"summer","note":"f"},{"id":"a114-16","k":"w","it":"l'autunno","en":"autumn","note":"m"},{"id":"a114-17","k":"w","it":"l'inverno","en":"winter","note":"m"},{"id":"a114-18","k":"w","it":"il compleanno","en":"birthday"},{"id":"a114-19","k":"w","it":"la data","en":"date"},{"id":"a114-20","k":"w","it":"Che giorno è oggi?","en":"What's the date today?"},{"id":"a114-21","k":"w","it":"il primo maggio","en":"the first of May"},{"id":"a114-22","k":"w","it":"a gennaio","en":"in January","note":"also: in gennaio"}]},{"id":"a115","title":"A1 · Telling the time","order":15,"source":"core","cards":[{"id":"a115-01","k":"w","it":"l'ora","en":"hour; time","note":"f"},{"id":"a115-02","k":"w","it":"il minuto","en":"minute"},{"id":"a115-03","k":"w","it":"Che ore sono?","en":"What time is it?"},{"id":"a115-04","k":"w","it":"Sono le tre.","en":"It's three o'clock."},{"id":"a115-05","k":"w","it":"È l'una.","en":"It's one o'clock."},{"id":"a115-06","k":"w","it":"È mezzogiorno.","en":"It's midday."},{"id":"a115-07","k":"w","it":"È mezzanotte.","en":"It's midnight."},{"id":"a115-08","k":"w","it":"e un quarto","en":"quarter past"},{"id":"a115-09","k":"w","it":"e mezza","en":"half past"},{"id":"a115-10","k":"w","it":"meno un quarto","en":"quarter to"},{"id":"a115-11","k":"w","it":"alle otto","en":"at eight"},{"id":"a115-12","k":"w","it":"dalle nove alle cinque","en":"from nine to five"},{"id":"a115-13","k":"w","it":"in punto","en":"sharp, on the dot"},{"id":"a115-14","k":"w","it":"l'orologio","en":"clock; watch","note":"m"},{"id":"a115-15","k":"w","it":"in ritardo","en":"late, delayed"},{"id":"a115-16","k":"w","it":"in anticipo","en":"early"}]},{"id":"a116","title":"A1 · Little words","order":16,"source":"core","cards":[{"id":"a116-01","k":"w","it":"e","en":"and","note":"ed before a vowel: ed è"},{"id":"a116-02","k":"w","it":"o","en":"or"},{"id":"a116-03","k":"w","it":"ma","en":"but"},{"id":"a116-04","k":"w","it":"anche","en":"also, too"},{"id":"a116-05","k":"w","it":"perché","en":"because"},{"id":"a116-06","k":"w","it":"quindi","en":"so, therefore"},{"id":"a116-07","k":"w","it":"allora","en":"then; so, well"},{"id":"a116-08","k":"w","it":"poi","en":"then, afterwards"},{"id":"a116-09","k":"w","it":"dopo","en":"after, later"},{"id":"a116-10","k":"w","it":"prima","en":"before; first"},{"id":"a116-11","k":"w","it":"già","en":"already"},{"id":"a116-12","k":"w","it":"ancora","en":"still; again"},{"id":"a116-13","k":"w","it":"non ... ancora","en":"not yet"},{"id":"a116-14","k":"w","it":"solo","en":"only"},{"id":"a116-15","k":"w","it":"molto","en":"very; a lot"},{"id":"a116-16","k":"w","it":"poco","en":"little, not much"},{"id":"a116-17","k":"w","it":"troppo","en":"too; too much"},{"id":"a116-18","k":"w","it":"insieme","en":"together"},{"id":"a116-19","k":"w","it":"forse","en":"maybe"},{"id":"a116-20","k":"w","it":"davvero","en":"really"},{"id":"a116-21","k":"w","it":"quasi","en":"almost"},{"id":"a116-22","k":"w","it":"tutto","en":"everything; all"},{"id":"a116-23","k":"w","it":"niente","en":"nothing"},{"id":"a116-24","k":"w","it":"qualcosa","en":"something"},{"id":"a116-25","k":"w","it":"qualcuno","en":"someone"},{"id":"a116-26","k":"w","it":"nessuno","en":"nobody"},{"id":"a116-27","k":"w","it":"sempre","en":"always"},{"id":"a116-28","k":"w","it":"spesso","en":"often"},{"id":"a116-29","k":"w","it":"qualche volta","en":"sometimes"},{"id":"a116-30","k":"w","it":"mai","en":"never","note":"non ... mai"},{"id":"a116-31","k":"w","it":"di solito","en":"usually"},{"id":"a116-32","k":"w","it":"ogni","en":"every","note":"ogni giorno = every day"}]},{"id":"a117","title":"A1 · My day","order":17,"source":"core","cards":[{"id":"a117-01","k":"w","it":"svegliarsi","en":"to wake up"},{"id":"a117-02","k":"w","it":"alzarsi","en":"to get up"},{"id":"a117-03","k":"w","it":"lavarsi","en":"to wash (yourself)"},{"id":"a117-04","k":"w","it":"vestirsi","en":"to get dressed"},{"id":"a117-05","k":"w","it":"fare colazione","en":"to have breakfast"},{"id":"a117-06","k":"w","it":"la colazione","en":"breakfast"},{"id":"a117-07","k":"w","it":"il pranzo","en":"lunch"},{"id":"a117-08","k":"w","it":"la cena","en":"dinner"},{"id":"a117-09","k":"w","it":"pranzare","en":"to have lunch"},{"id":"a117-10","k":"w","it":"cenare","en":"to have dinner"},{"id":"a117-11","k":"w","it":"andare al lavoro","en":"to go to work"},{"id":"a117-12","k":"w","it":"tornare a casa","en":"to come back home"},{"id":"a117-13","k":"w","it":"uscire","en":"to go out","note":"esco, esci, esce…"},{"id":"a117-14","k":"w","it":"cominciare","en":"to start, to begin"},{"id":"a117-15","k":"w","it":"finire","en":"to finish","note":"finisco, finisci…"},{"id":"a117-16","k":"w","it":"riposarsi","en":"to rest"},{"id":"a117-17","k":"w","it":"la doccia","en":"shower"},{"id":"a117-18","k":"w","it":"fare la doccia","en":"to have a shower"},{"id":"a117-19","k":"w","it":"lavarsi i denti","en":"to brush your teeth"},{"id":"a117-20","k":"w","it":"andare a letto","en":"to go to bed"},{"id":"a117-21","k":"w","it":"dormire","en":"to sleep"}]},{"id":"a118","title":"A1 · Free time & hobbies","order":18,"source":"core","cards":[{"id":"a118-01","k":"w","it":"il tempo libero","en":"free time"},{"id":"a118-02","k":"w","it":"leggere","en":"to read"},{"id":"a118-03","k":"w","it":"guardare la TV","en":"to watch TV"},{"id":"a118-04","k":"w","it":"ascoltare la musica","en":"to listen to music"},{"id":"a118-05","k":"w","it":"suonare la chitarra","en":"to play the guitar","note":"suonare = play an instrument"},{"id":"a118-06","k":"w","it":"giocare a calcio","en":"to play football","note":"giocare = play a game or sport"},{"id":"a118-07","k":"w","it":"fare sport","en":"to do sport"},{"id":"a118-08","k":"w","it":"nuotare","en":"to swim"},{"id":"a118-09","k":"w","it":"correre","en":"to run"},{"id":"a118-10","k":"w","it":"andare in bicicletta","en":"to cycle"},{"id":"a118-11","k":"w","it":"fare una passeggiata","en":"to go for a walk"},{"id":"a118-12","k":"w","it":"cucinare","en":"to cook"},{"id":"a118-13","k":"w","it":"viaggiare","en":"to travel"},{"id":"a118-14","k":"w","it":"ballare","en":"to dance"},{"id":"a118-15","k":"w","it":"cantare","en":"to sing"},{"id":"a118-16","k":"w","it":"fare foto","en":"to take photos"},{"id":"a118-17","k":"w","it":"il cinema","en":"cinema","note":"m; pl: i cinema"},{"id":"a118-18","k":"w","it":"il teatro","en":"theatre"},{"id":"a118-19","k":"w","it":"il concerto","en":"concert"},{"id":"a118-20","k":"w","it":"il museo","en":"museum"},{"id":"a118-21","k":"w","it":"la mostra","en":"exhibition"},{"id":"a118-22","k":"w","it":"la festa","en":"party; holiday"},{"id":"a118-23","k":"w","it":"il film","en":"film","note":"pl: i film"},{"id":"a118-24","k":"w","it":"la musica","en":"music"},{"id":"a118-25","k":"w","it":"la canzone","en":"song"},{"id":"a118-26","k":"w","it":"uscire con gli amici","en":"to go out with friends"}]},{"id":"a119","title":"A1 · Likes & opinions","order":19,"source":"core","cards":[{"id":"a119-01","k":"w","it":"mi piace","en":"I like (one thing / doing)"},{"id":"a119-02","k":"w","it":"mi piacciono","en":"I like (several things)"},{"id":"a119-03","k":"w","it":"non mi piace","en":"I don't like"},{"id":"a119-04","k":"w","it":"Ti piace?","en":"Do you like it?"},{"id":"a119-05","k":"w","it":"preferire","en":"to prefer","note":"preferisco, preferisci…"},{"id":"a119-06","k":"w","it":"amare","en":"to love"},{"id":"a119-07","k":"w","it":"odiare","en":"to hate"},{"id":"a119-08","k":"w","it":"Che bello!","en":"How nice!"},{"id":"a119-09","k":"w","it":"Che peccato!","en":"What a pity!"},{"id":"a119-10","k":"w","it":"fantastico/-a","en":"fantastic"},{"id":"a119-11","k":"w","it":"interessante","en":"interesting"},{"id":"a119-12","k":"w","it":"perfetto","en":"perfect"},{"id":"a119-13","k":"w","it":"secondo me","en":"in my opinion"},{"id":"a119-14","k":"w","it":"penso di sì","en":"I think so"},{"id":"a119-15","k":"w","it":"penso di no","en":"I don't think so"},{"id":"a119-16","k":"w","it":"anche a me","en":"me too (I like it too)"},{"id":"a119-17","k":"w","it":"neanche a me","en":"me neither"},{"id":"a119-18","k":"w","it":"volentieri","en":"gladly, with pleasure"},{"id":"a119-19","k":"w","it":"ho voglia di","en":"I feel like (doing)"}]},{"id":"a120","title":"A1 · At the bar","order":20,"source":"core","cards":[{"id":"a120-01","k":"w","it":"il bar","en":"café, bar"},{"id":"a120-02","k":"w","it":"il caffè","en":"coffee (espresso)","note":"pl: i caffè"},{"id":"a120-03","k":"w","it":"il cappuccino","en":"cappuccino"},{"id":"a120-04","k":"w","it":"il latte","en":"milk"},{"id":"a120-05","k":"w","it":"il tè","en":"tea"},{"id":"a120-06","k":"w","it":"l'acqua","en":"water","note":"f"},{"id":"a120-07","k":"w","it":"l'acqua frizzante","en":"sparkling water"},{"id":"a120-08","k":"w","it":"l'acqua naturale","en":"still water"},{"id":"a120-09","k":"w","it":"il succo di frutta","en":"fruit juice"},{"id":"a120-10","k":"w","it":"la spremuta","en":"freshly squeezed juice"},{"id":"a120-11","k":"w","it":"la birra","en":"beer"},{"id":"a120-12","k":"w","it":"il vino","en":"wine"},{"id":"a120-13","k":"w","it":"il bicchiere","en":"glass"},{"id":"a120-14","k":"w","it":"la tazza","en":"cup"},{"id":"a120-15","k":"w","it":"il cornetto","en":"croissant"},{"id":"a120-16","k":"w","it":"il panino","en":"sandwich; bread roll"},{"id":"a120-17","k":"w","it":"lo zucchero","en":"sugar"},{"id":"a120-18","k":"w","it":"vorrei","en":"I would like"},{"id":"a120-19","k":"w","it":"prendo","en":"I'll have"},{"id":"a120-20","k":"w","it":"Quant'è?","en":"How much is it?"},{"id":"a120-21","k":"w","it":"il conto","en":"bill"},{"id":"a120-22","k":"w","it":"lo scontrino","en":"receipt"}]},{"id":"a121","title":"A1 · Food basics","order":21,"source":"core","cards":[{"id":"a121-01","k":"w","it":"il cibo","en":"food"},{"id":"a121-02","k":"w","it":"il pane","en":"bread"},{"id":"a121-03","k":"w","it":"la pasta","en":"pasta"},{"id":"a121-04","k":"w","it":"il riso","en":"rice"},{"id":"a121-05","k":"w","it":"la pizza","en":"pizza"},{"id":"a121-06","k":"w","it":"il formaggio","en":"cheese"},{"id":"a121-07","k":"w","it":"il prosciutto","en":"ham"},{"id":"a121-08","k":"w","it":"la carne","en":"meat"},{"id":"a121-09","k":"w","it":"il pollo","en":"chicken"},{"id":"a121-10","k":"w","it":"il pesce","en":"fish"},{"id":"a121-11","k":"w","it":"l'uovo","en":"egg","note":"pl: le uova"},{"id":"a121-12","k":"w","it":"il burro","en":"butter"},{"id":"a121-13","k":"w","it":"l'olio","en":"oil","note":"m"},{"id":"a121-14","k":"w","it":"il sale","en":"salt"},{"id":"a121-15","k":"w","it":"il pepe","en":"pepper"},{"id":"a121-16","k":"w","it":"il dolce","en":"dessert, sweet"},{"id":"a121-17","k":"w","it":"la torta","en":"cake"},{"id":"a121-18","k":"w","it":"il gelato","en":"ice cream"},{"id":"a121-19","k":"w","it":"il biscotto","en":"biscuit"},{"id":"a121-20","k":"w","it":"il cioccolato","en":"chocolate"},{"id":"a121-21","k":"w","it":"la marmellata","en":"jam"},{"id":"a121-22","k":"w","it":"lo yogurt","en":"yoghurt"}]},{"id":"a122","title":"A1 · Fruit & vegetables","order":22,"source":"core","cards":[{"id":"a122-01","k":"w","it":"la frutta","en":"fruit"},{"id":"a122-02","k":"w","it":"la verdura","en":"vegetables"},{"id":"a122-03","k":"w","it":"l'insalata","en":"salad; lettuce","note":"f"},{"id":"a122-04","k":"w","it":"il pomodoro","en":"tomato"},{"id":"a122-05","k":"w","it":"la patata","en":"potato"},{"id":"a122-06","k":"w","it":"la cipolla","en":"onion"},{"id":"a122-07","k":"w","it":"l'aglio","en":"garlic","note":"m"},{"id":"a122-08","k":"w","it":"la carota","en":"carrot"},{"id":"a122-09","k":"w","it":"i fagioli","en":"beans"},{"id":"a122-10","k":"w","it":"i piselli","en":"peas"},{"id":"a122-11","k":"w","it":"la mela","en":"apple"},{"id":"a122-12","k":"w","it":"la pera","en":"pear"},{"id":"a122-13","k":"w","it":"la banana","en":"banana"},{"id":"a122-14","k":"w","it":"l'arancia","en":"orange","note":"f"},{"id":"a122-15","k":"w","it":"il limone","en":"lemon"},{"id":"a122-16","k":"w","it":"l'uva","en":"grapes","note":"f, singular in Italian"},{"id":"a122-17","k":"w","it":"la fragola","en":"strawberry"},{"id":"a122-18","k":"w","it":"la pesca","en":"peach"}]},{"id":"a123","title":"A1 · At the restaurant","order":23,"source":"core","cards":[{"id":"a123-01","k":"w","it":"il ristorante","en":"restaurant"},{"id":"a123-02","k":"w","it":"la trattoria","en":"simple family restaurant"},{"id":"a123-03","k":"w","it":"il menù","en":"menu","note":"pl: i menù"},{"id":"a123-04","k":"w","it":"prenotare","en":"to book"},{"id":"a123-05","k":"w","it":"il tavolo","en":"table"},{"id":"a123-06","k":"w","it":"un tavolo per due","en":"a table for two"},{"id":"a123-07","k":"w","it":"l'antipasto","en":"starter","note":"m"},{"id":"a123-08","k":"w","it":"il primo","en":"first course (pasta, soup)"},{"id":"a123-09","k":"w","it":"il secondo","en":"main course (meat, fish)"},{"id":"a123-10","k":"w","it":"il contorno","en":"side dish"},{"id":"a123-11","k":"w","it":"la bottiglia","en":"bottle"},{"id":"a123-12","k":"w","it":"il piatto","en":"plate; dish"},{"id":"a123-13","k":"w","it":"il coltello","en":"knife"},{"id":"a123-14","k":"w","it":"la forchetta","en":"fork"},{"id":"a123-15","k":"w","it":"il cucchiaio","en":"spoon"},{"id":"a123-16","k":"w","it":"il tovagliolo","en":"napkin"},{"id":"a123-17","k":"w","it":"Buon appetito!","en":"Enjoy your meal!"},{"id":"a123-18","k":"w","it":"Salute!","en":"Cheers!; Bless you!"},{"id":"a123-19","k":"w","it":"Il conto, per favore.","en":"The bill, please."},{"id":"a123-20","k":"w","it":"mangiare","en":"to eat"},{"id":"a123-21","k":"w","it":"bere","en":"to drink","note":"bevo, bevi, beve…"},{"id":"a123-22","k":"w","it":"avere fame","en":"to be hungry"},{"id":"a123-23","k":"w","it":"avere sete","en":"to be thirsty"},{"id":"a123-24","k":"w","it":"buono/-a","en":"good; tasty"},{"id":"a123-25","k":"w","it":"caldo/-a","en":"hot, warm"},{"id":"a123-26","k":"w","it":"freddo/-a","en":"cold"},{"id":"a123-27","k":"w","it":"vegetariano/-a","en":"vegetarian"},{"id":"a123-28","k":"w","it":"con","en":"with"},{"id":"a123-29","k":"w","it":"senza","en":"without"}]},{"id":"a124","title":"A1 · Shops & money","order":24,"source":"core","cards":[{"id":"a124-01","k":"w","it":"il supermercato","en":"supermarket"},{"id":"a124-02","k":"w","it":"il mercato","en":"market"},{"id":"a124-03","k":"w","it":"la panetteria","en":"bakery"},{"id":"a124-04","k":"w","it":"la macelleria","en":"butcher's"},{"id":"a124-05","k":"w","it":"la farmacia","en":"pharmacy"},{"id":"a124-06","k":"w","it":"la libreria","en":"bookshop"},{"id":"a124-07","k":"w","it":"l'edicola","en":"newsstand","note":"f"},{"id":"a124-08","k":"w","it":"fare la spesa","en":"to do the food shopping"},{"id":"a124-09","k":"w","it":"fare spese","en":"to go shopping"},{"id":"a124-10","k":"w","it":"comprare","en":"to buy"},{"id":"a124-11","k":"w","it":"pagare","en":"to pay"},{"id":"a124-12","k":"w","it":"costare","en":"to cost"},{"id":"a124-13","k":"w","it":"Quanto costa?","en":"How much does it cost?"},{"id":"a124-14","k":"w","it":"Quanto costano?","en":"How much do they cost?"},{"id":"a124-15","k":"w","it":"l'euro","en":"euro","note":"m; pl: gli euro"},{"id":"a124-16","k":"w","it":"il centesimo","en":"cent"},{"id":"a124-17","k":"w","it":"i soldi","en":"money"},{"id":"a124-18","k":"w","it":"la carta di credito","en":"credit card"},{"id":"a124-19","k":"w","it":"in contanti","en":"in cash"},{"id":"a124-20","k":"w","it":"il prezzo","en":"price"},{"id":"a124-21","k":"w","it":"caro/-a","en":"expensive; dear"},{"id":"a124-22","k":"w","it":"economico/-a","en":"cheap"},{"id":"a124-23","k":"w","it":"lo sconto","en":"discount"},{"id":"a124-24","k":"w","it":"aperto/-a","en":"open"},{"id":"a124-25","k":"w","it":"chiuso/-a","en":"closed"},{"id":"a124-26","k":"w","it":"la cassa","en":"till, checkout"},{"id":"a124-27","k":"w","it":"la borsa","en":"bag; handbag"}]},{"id":"a125","title":"A1 · Quantities","order":25,"source":"core","cards":[{"id":"a125-01","k":"w","it":"un chilo","en":"a kilo"},{"id":"a125-02","k":"w","it":"mezzo chilo","en":"half a kilo"},{"id":"a125-03","k":"w","it":"un etto","en":"100 grams"},{"id":"a125-04","k":"w","it":"un litro","en":"a litre"},{"id":"a125-05","k":"w","it":"un pacco","en":"a packet"},{"id":"a125-06","k":"w","it":"una scatola","en":"a box; a tin"},{"id":"a125-07","k":"w","it":"un pezzo","en":"a piece"},{"id":"a125-08","k":"w","it":"una fetta","en":"a slice"},{"id":"a125-09","k":"w","it":"un po' di","en":"a bit of"},{"id":"a125-10","k":"w","it":"abbastanza","en":"enough; quite"},{"id":"a125-11","k":"w","it":"Basta così.","en":"That's all, thanks."},{"id":"a125-12","k":"w","it":"Altro?","en":"Anything else?"},{"id":"a125-13","k":"w","it":"tanto/-a","en":"a lot of, so much"},{"id":"a125-14","k":"w","it":"tutto/-a","en":"all, whole"}]},{"id":"a126","title":"A1 · Clothes & colours","order":26,"source":"core","cards":[{"id":"a126-01","k":"w","it":"i vestiti","en":"clothes"},{"id":"a126-02","k":"w","it":"la maglietta","en":"T-shirt"},{"id":"a126-03","k":"w","it":"la camicia","en":"shirt","note":"pl: le camicie"},{"id":"a126-04","k":"w","it":"il maglione","en":"jumper"},{"id":"a126-05","k":"w","it":"i pantaloni","en":"trousers"},{"id":"a126-06","k":"w","it":"i jeans","en":"jeans"},{"id":"a126-07","k":"w","it":"la gonna","en":"skirt"},{"id":"a126-08","k":"w","it":"il vestito","en":"dress; suit"},{"id":"a126-09","k":"w","it":"la giacca","en":"jacket"},{"id":"a126-10","k":"w","it":"il cappotto","en":"coat"},{"id":"a126-11","k":"w","it":"le scarpe","en":"shoes"},{"id":"a126-12","k":"w","it":"il cappello","en":"hat"},{"id":"a126-13","k":"w","it":"la taglia","en":"size (clothes)"},{"id":"a126-14","k":"w","it":"provare","en":"to try; to try on"},{"id":"a126-15","k":"w","it":"il colore","en":"colour"},{"id":"a126-16","k":"w","it":"bianco/-a","en":"white","note":"pl: bianchi, bianche"},{"id":"a126-17","k":"w","it":"nero/-a","en":"black"},{"id":"a126-18","k":"w","it":"rosso/-a","en":"red"},{"id":"a126-19","k":"w","it":"giallo/-a","en":"yellow"},{"id":"a126-20","k":"w","it":"verde","en":"green"},{"id":"a126-21","k":"w","it":"blu","en":"blue","note":"never changes"},{"id":"a126-22","k":"w","it":"azzurro/-a","en":"light blue"},{"id":"a126-23","k":"w","it":"grigio/-a","en":"grey"},{"id":"a126-24","k":"w","it":"marrone","en":"brown"},{"id":"a126-25","k":"w","it":"rosa","en":"pink","note":"never changes"},{"id":"a126-26","k":"w","it":"arancione","en":"orange (colour)"},{"id":"a126-27","k":"w","it":"viola","en":"purple","note":"never changes"}]},{"id":"a127","title":"A1 · Key verbs 2","order":27,"source":"core","cards":[{"id":"a127-01","k":"w","it":"dare","en":"to give","note":"do, dai, dà…"},{"id":"a127-02","k":"w","it":"aprire","en":"to open"},{"id":"a127-03","k":"w","it":"chiudere","en":"to close"},{"id":"a127-04","k":"w","it":"entrare","en":"to go in, to enter"},{"id":"a127-05","k":"w","it":"tornare","en":"to come back"},{"id":"a127-06","k":"w","it":"restare","en":"to stay"},{"id":"a127-07","k":"w","it":"aiutare","en":"to help"},{"id":"a127-08","k":"w","it":"chiedere","en":"to ask"},{"id":"a127-09","k":"w","it":"rispondere","en":"to answer, to reply"},{"id":"a127-10","k":"w","it":"pensare","en":"to think"},{"id":"a127-11","k":"w","it":"credere","en":"to believe"},{"id":"a127-12","k":"w","it":"ricordare","en":"to remember"},{"id":"a127-13","k":"w","it":"dimenticare","en":"to forget"},{"id":"a127-14","k":"w","it":"scrivere","en":"to write"},{"id":"a127-15","k":"w","it":"guardare","en":"to look at, to watch"},{"id":"a127-16","k":"w","it":"usare","en":"to use"},{"id":"a127-17","k":"w","it":"cambiare","en":"to change"},{"id":"a127-18","k":"w","it":"incontrare","en":"to meet"},{"id":"a127-19","k":"w","it":"telefonare","en":"to phone","note":"telefonare a qualcuno"},{"id":"a127-20","k":"w","it":"mandare","en":"to send"},{"id":"a127-21","k":"w","it":"ricevere","en":"to receive"},{"id":"a127-22","k":"w","it":"vendere","en":"to sell"},{"id":"a127-23","k":"w","it":"perdere","en":"to lose; to miss"},{"id":"a127-24","k":"w","it":"partire","en":"to leave, to depart"},{"id":"a127-25","k":"w","it":"arrivare","en":"to arrive"}]},{"id":"a128","title":"A1 · Home & rooms","order":28,"source":"core","cards":[{"id":"a128-01","k":"w","it":"la casa","en":"house; home"},{"id":"a128-02","k":"w","it":"l'appartamento","en":"flat, apartment","note":"m"},{"id":"a128-03","k":"w","it":"il piano","en":"floor, storey"},{"id":"a128-04","k":"w","it":"al primo piano","en":"on the first floor"},{"id":"a128-05","k":"w","it":"la stanza","en":"room"},{"id":"a128-06","k":"w","it":"la camera da letto","en":"bedroom"},{"id":"a128-07","k":"w","it":"il soggiorno","en":"living room"},{"id":"a128-08","k":"w","it":"la cucina","en":"kitchen; cooking"},{"id":"a128-09","k":"w","it":"il bagno","en":"bathroom; bath"},{"id":"a128-10","k":"w","it":"il balcone","en":"balcony"},{"id":"a128-11","k":"w","it":"il giardino","en":"garden"},{"id":"a128-12","k":"w","it":"le scale","en":"stairs"},{"id":"a128-13","k":"w","it":"l'ascensore","en":"lift","note":"m"},{"id":"a128-14","k":"w","it":"la porta","en":"door"},{"id":"a128-15","k":"w","it":"la finestra","en":"window"},{"id":"a128-16","k":"w","it":"la parete","en":"wall (inside)","note":"f"},{"id":"a128-17","k":"w","it":"la chiave","en":"key","note":"f"},{"id":"a128-18","k":"w","it":"l'affitto","en":"rent","note":"m"},{"id":"a128-19","k":"w","it":"il vicino","en":"neighbour (male)","note":"f: la vicina"},{"id":"a128-20","k":"w","it":"in città","en":"in town"},{"id":"a128-21","k":"w","it":"in campagna","en":"in the countryside"}]},{"id":"a129","title":"A1 · Furniture & things at home","order":29,"source":"core","cards":[{"id":"a129-01","k":"w","it":"il mobile","en":"piece of furniture"},{"id":"a129-02","k":"w","it":"la sedia","en":"chair"},{"id":"a129-03","k":"w","it":"il divano","en":"sofa"},{"id":"a129-04","k":"w","it":"il letto","en":"bed"},{"id":"a129-05","k":"w","it":"l'armadio","en":"wardrobe","note":"m"},{"id":"a129-06","k":"w","it":"la lampada","en":"lamp"},{"id":"a129-07","k":"w","it":"lo scaffale","en":"shelf"},{"id":"a129-08","k":"w","it":"il frigorifero","en":"fridge","note":"also: il frigo"},{"id":"a129-09","k":"w","it":"il forno","en":"oven"},{"id":"a129-10","k":"w","it":"la lavatrice","en":"washing machine"},{"id":"a129-11","k":"w","it":"il lavandino","en":"sink, washbasin"},{"id":"a129-12","k":"w","it":"la televisione","en":"television"},{"id":"a129-13","k":"w","it":"il computer","en":"computer"},{"id":"a129-14","k":"w","it":"il telefono","en":"telephone"},{"id":"a129-15","k":"w","it":"lo specchio","en":"mirror"},{"id":"a129-16","k":"w","it":"il quadro","en":"picture, painting"},{"id":"a129-17","k":"w","it":"il tappeto","en":"rug, carpet"},{"id":"a129-18","k":"w","it":"la pianta","en":"plant"},{"id":"a129-19","k":"w","it":"la luce","en":"light","note":"f"}]},{"id":"a130","title":"A1 · Places in town","order":30,"source":"core","cards":[{"id":"a130-01","k":"w","it":"il centro","en":"centre"},{"id":"a130-02","k":"w","it":"la piazza","en":"square"},{"id":"a130-03","k":"w","it":"la strada","en":"road, street"},{"id":"a130-04","k":"w","it":"la chiesa","en":"church"},{"id":"a130-05","k":"w","it":"il duomo","en":"cathedral"},{"id":"a130-06","k":"w","it":"il parco","en":"park"},{"id":"a130-07","k":"w","it":"la stazione","en":"station"},{"id":"a130-08","k":"w","it":"la fermata","en":"stop (bus, tram)"},{"id":"a130-09","k":"w","it":"l'aeroporto","en":"airport","note":"m"},{"id":"a130-10","k":"w","it":"la banca","en":"bank"},{"id":"a130-11","k":"w","it":"la posta","en":"post office; mail"},{"id":"a130-12","k":"w","it":"l'albergo","en":"hotel","note":"m; pl: gli alberghi; also: l'hotel"},{"id":"a130-13","k":"w","it":"il ponte","en":"bridge"},{"id":"a130-14","k":"w","it":"il palazzo","en":"building; palace"},{"id":"a130-15","k":"w","it":"la biblioteca","en":"library"},{"id":"a130-16","k":"w","it":"l'ufficio turistico","en":"tourist office","note":"m"},{"id":"a130-17","k":"w","it":"il parcheggio","en":"car park"},{"id":"a130-18","k":"w","it":"il semaforo","en":"traffic lights"},{"id":"a130-19","k":"w","it":"l'incrocio","en":"crossroads","note":"m"}]},{"id":"a131","title":"A1 · Directions & where things are","order":31,"source":"core","cards":[{"id":"a131-01","k":"w","it":"Dov'è...?","en":"Where is...?"},{"id":"a131-02","k":"w","it":"C'è...?","en":"Is there...?"},{"id":"a131-03","k":"w","it":"ci sono","en":"there are"},{"id":"a131-04","k":"w","it":"qui","en":"here","note":"also: qua"},{"id":"a131-05","k":"w","it":"lì","en":"there","note":"also: là"},{"id":"a131-06","k":"w","it":"vicino a","en":"near (to)"},{"id":"a131-07","k":"w","it":"lontano da","en":"far from"},{"id":"a131-08","k":"w","it":"a destra","en":"on the right; to the right"},{"id":"a131-09","k":"w","it":"a sinistra","en":"on the left; to the left"},{"id":"a131-10","k":"w","it":"dritto","en":"straight on"},{"id":"a131-11","k":"w","it":"girare","en":"to turn"},{"id":"a131-12","k":"w","it":"attraversare","en":"to cross"},{"id":"a131-13","k":"w","it":"davanti a","en":"in front of"},{"id":"a131-14","k":"w","it":"dietro","en":"behind"},{"id":"a131-15","k":"w","it":"accanto a","en":"next to"},{"id":"a131-16","k":"w","it":"di fronte a","en":"opposite"},{"id":"a131-17","k":"w","it":"tra","en":"between","note":"also: fra"},{"id":"a131-18","k":"w","it":"sopra","en":"on top of, above"},{"id":"a131-19","k":"w","it":"sotto","en":"under, below"},{"id":"a131-20","k":"w","it":"dentro","en":"inside"},{"id":"a131-21","k":"w","it":"fuori","en":"outside"},{"id":"a131-22","k":"w","it":"a piedi","en":"on foot"}]},{"id":"a132","title":"A1 · Transport","order":32,"source":"core","cards":[{"id":"a132-01","k":"w","it":"il treno","en":"train"},{"id":"a132-02","k":"w","it":"l'autobus","en":"bus","note":"m; pl: gli autobus"},{"id":"a132-03","k":"w","it":"il tram","en":"tram"},{"id":"a132-04","k":"w","it":"la metropolitana","en":"underground, metro","note":"also: la metro"},{"id":"a132-05","k":"w","it":"la macchina","en":"car","note":"also: l'auto (f)"},{"id":"a132-06","k":"w","it":"la bicicletta","en":"bicycle","note":"also: la bici"},{"id":"a132-07","k":"w","it":"la moto","en":"motorbike","note":"f; pl: le moto"},{"id":"a132-08","k":"w","it":"l'aereo","en":"plane","note":"m"},{"id":"a132-09","k":"w","it":"il traghetto","en":"ferry"},{"id":"a132-10","k":"w","it":"il taxi","en":"taxi"},{"id":"a132-11","k":"w","it":"in treno","en":"by train","note":"in macchina, in aereo…"},{"id":"a132-12","k":"w","it":"il biglietto","en":"ticket"},{"id":"a132-13","k":"w","it":"l'orario","en":"timetable; opening hours","note":"m"},{"id":"a132-14","k":"w","it":"il binario","en":"platform"},{"id":"a132-15","k":"w","it":"la partenza","en":"departure"},{"id":"a132-16","k":"w","it":"l'arrivo","en":"arrival","note":"m"},{"id":"a132-17","k":"w","it":"andata e ritorno","en":"return (ticket)"},{"id":"a132-18","k":"w","it":"solo andata","en":"single (ticket)"},{"id":"a132-19","k":"w","it":"guidare","en":"to drive"},{"id":"a132-20","k":"w","it":"il viaggio","en":"journey, trip"},{"id":"a132-21","k":"w","it":"la valigia","en":"suitcase","note":"pl: le valigie"},{"id":"a132-22","k":"w","it":"il passaporto","en":"passport"},{"id":"a132-23","k":"w","it":"la carta d'identità","en":"ID card"}]},{"id":"a133","title":"A1 · Holidays & hotel","order":33,"source":"core","cards":[{"id":"a133-01","k":"w","it":"le vacanze","en":"holidays"},{"id":"a133-02","k":"w","it":"andare in vacanza","en":"to go on holiday"},{"id":"a133-03","k":"w","it":"il mare","en":"sea; seaside"},{"id":"a133-04","k":"w","it":"la spiaggia","en":"beach","note":"pl: le spiagge"},{"id":"a133-05","k":"w","it":"la montagna","en":"mountain(s)"},{"id":"a133-06","k":"w","it":"il lago","en":"lake","note":"pl: i laghi"},{"id":"a133-07","k":"w","it":"la camera singola","en":"single room"},{"id":"a133-08","k":"w","it":"la camera doppia","en":"double room"},{"id":"a133-09","k":"w","it":"la prenotazione","en":"booking"},{"id":"a133-10","k":"w","it":"la colazione inclusa","en":"breakfast included"},{"id":"a133-11","k":"w","it":"il/la turista","en":"tourist"},{"id":"a133-12","k":"w","it":"visitare","en":"to visit (a place)"},{"id":"a133-13","k":"w","it":"la cartolina","en":"postcard"},{"id":"a133-14","k":"w","it":"il ricordo","en":"souvenir; memory"}]},{"id":"a134","title":"A1 · Weather","order":34,"source":"core","cards":[{"id":"a134-01","k":"w","it":"il tempo","en":"weather; time"},{"id":"a134-02","k":"w","it":"Che tempo fa?","en":"What's the weather like?"},{"id":"a134-03","k":"w","it":"Fa bel tempo.","en":"The weather is nice."},{"id":"a134-04","k":"w","it":"Fa brutto tempo.","en":"The weather is bad."},{"id":"a134-05","k":"w","it":"Fa caldo.","en":"It's hot."},{"id":"a134-06","k":"w","it":"Fa freddo.","en":"It's cold."},{"id":"a134-07","k":"w","it":"C'è il sole.","en":"It's sunny."},{"id":"a134-08","k":"w","it":"Piove.","en":"It's raining."},{"id":"a134-09","k":"w","it":"la pioggia","en":"rain"},{"id":"a134-10","k":"w","it":"Nevica.","en":"It's snowing."},{"id":"a134-11","k":"w","it":"la neve","en":"snow"},{"id":"a134-12","k":"w","it":"il vento","en":"wind"},{"id":"a134-13","k":"w","it":"la nuvola","en":"cloud"},{"id":"a134-14","k":"w","it":"nuvoloso/-a","en":"cloudy"},{"id":"a134-15","k":"w","it":"sereno/-a","en":"clear (sky)"},{"id":"a134-16","k":"w","it":"il temporale","en":"thunderstorm"},{"id":"a134-17","k":"w","it":"la temperatura","en":"temperature"},{"id":"a134-18","k":"w","it":"i gradi","en":"degrees"},{"id":"a134-19","k":"w","it":"l'ombrello","en":"umbrella","note":"m"}]},{"id":"a135","title":"A1 · The body","order":35,"source":"core","cards":[{"id":"a135-01","k":"w","it":"il corpo","en":"body"},{"id":"a135-02","k":"w","it":"la testa","en":"head"},{"id":"a135-03","k":"w","it":"il naso","en":"nose"},{"id":"a135-04","k":"w","it":"la bocca","en":"mouth"},{"id":"a135-05","k":"w","it":"l'orecchio","en":"ear","note":"m; pl: le orecchie"},{"id":"a135-06","k":"w","it":"i denti","en":"teeth","note":"sing: il dente"},{"id":"a135-07","k":"w","it":"il collo","en":"neck"},{"id":"a135-08","k":"w","it":"la schiena","en":"back"},{"id":"a135-09","k":"w","it":"il braccio","en":"arm","note":"pl: le braccia"},{"id":"a135-10","k":"w","it":"la mano","en":"hand","note":"f; pl: le mani"},{"id":"a135-11","k":"w","it":"il dito","en":"finger","note":"pl: le dita"},{"id":"a135-12","k":"w","it":"la gamba","en":"leg"},{"id":"a135-13","k":"w","it":"il piede","en":"foot"},{"id":"a135-14","k":"w","it":"la pancia","en":"belly, tummy"},{"id":"a135-15","k":"w","it":"lo stomaco","en":"stomach"},{"id":"a135-16","k":"w","it":"il cuore","en":"heart"}]},{"id":"a136","title":"A1 · Feeling ill","order":36,"source":"core","cards":[{"id":"a136-01","k":"w","it":"Come ti senti?","en":"How do you feel?"},{"id":"a136-02","k":"w","it":"mi sento male","en":"I feel ill"},{"id":"a136-03","k":"w","it":"ho mal di testa","en":"I have a headache"},{"id":"a136-04","k":"w","it":"ho mal di pancia","en":"I have a stomach ache"},{"id":"a136-05","k":"w","it":"ho mal di gola","en":"I have a sore throat"},{"id":"a136-06","k":"w","it":"mi fa male","en":"it hurts (me)","note":"mi fa male la gamba"},{"id":"a136-07","k":"w","it":"la febbre","en":"fever, temperature"},{"id":"a136-08","k":"w","it":"il raffreddore","en":"cold (illness)"},{"id":"a136-09","k":"w","it":"la tosse","en":"cough"},{"id":"a136-10","k":"w","it":"l'influenza","en":"flu","note":"f"},{"id":"a136-11","k":"w","it":"il dottore","en":"doctor","note":"f: la dottoressa"},{"id":"a136-12","k":"w","it":"la medicina","en":"medicine"},{"id":"a136-13","k":"w","it":"la ricetta","en":"prescription; recipe"},{"id":"a136-14","k":"w","it":"malato/-a","en":"ill, sick"},{"id":"a136-15","k":"w","it":"stanco/-a","en":"tired","note":"pl: stanchi, stanche"},{"id":"a136-16","k":"w","it":"Buona guarigione!","en":"Get well soon!"}]},{"id":"a137","title":"A1 · Feelings & opposites","order":37,"source":"core","cards":[{"id":"a137-01","k":"w","it":"felice","en":"happy"},{"id":"a137-02","k":"w","it":"contento/-a","en":"glad, pleased"},{"id":"a137-03","k":"w","it":"triste","en":"sad"},{"id":"a137-04","k":"w","it":"arrabbiato/-a","en":"angry"},{"id":"a137-05","k":"w","it":"preoccupato/-a","en":"worried"},{"id":"a137-06","k":"w","it":"nervoso/-a","en":"nervous; irritable"},{"id":"a137-07","k":"w","it":"innamorato/-a","en":"in love"},{"id":"a137-08","k":"w","it":"avere paura","en":"to be afraid"},{"id":"a137-09","k":"w","it":"cattivo/-a","en":"bad; nasty"},{"id":"a137-10","k":"w","it":"grande","en":"big, large"},{"id":"a137-11","k":"w","it":"piccolo/-a","en":"small"},{"id":"a137-12","k":"w","it":"nuovo/-a","en":"new"},{"id":"a137-13","k":"w","it":"facile","en":"easy"},{"id":"a137-14","k":"w","it":"difficile","en":"difficult"},{"id":"a137-15","k":"w","it":"lungo/-a","en":"long"},{"id":"a137-16","k":"w","it":"corto/-a","en":"short (length)"},{"id":"a137-17","k":"w","it":"pieno/-a","en":"full"},{"id":"a137-18","k":"w","it":"vuoto/-a","en":"empty"},{"id":"a137-19","k":"w","it":"giusto/-a","en":"right, correct"},{"id":"a137-20","k":"w","it":"sbagliato/-a","en":"wrong"},{"id":"a137-21","k":"w","it":"vero/-a","en":"true"},{"id":"a137-22","k":"w","it":"falso/-a","en":"false"},{"id":"a137-23","k":"w","it":"veloce","en":"fast"},{"id":"a137-24","k":"w","it":"lento/-a","en":"slow"},{"id":"a137-25","k":"w","it":"libero/-a","en":"free; vacant"},{"id":"a137-26","k":"w","it":"occupato/-a","en":"busy; taken"},{"id":"a137-27","k":"w","it":"pronto/-a","en":"ready"},{"id":"a137-28","k":"w","it":"importante","en":"important"}]},{"id":"a138","title":"A1 · Key verbs 3","order":38,"source":"core","cards":[{"id":"a138-01","k":"w","it":"giocare","en":"to play (games, sport)"},{"id":"a138-02","k":"w","it":"suonare","en":"to play (music); to ring"},{"id":"a138-03","k":"w","it":"camminare","en":"to walk"},{"id":"a138-04","k":"w","it":"salire","en":"to go up; to get on"},{"id":"a138-05","k":"w","it":"scendere","en":"to go down; to get off"},{"id":"a138-06","k":"w","it":"sedersi","en":"to sit down"},{"id":"a138-07","k":"w","it":"divertirsi","en":"to have fun"},{"id":"a138-08","k":"w","it":"pulire","en":"to clean","note":"pulisco, pulisci…"},{"id":"a138-09","k":"w","it":"lavare","en":"to wash"},{"id":"a138-10","k":"w","it":"preparare","en":"to prepare"},{"id":"a138-11","k":"w","it":"regalare","en":"to give (as a present)"},{"id":"a138-12","k":"w","it":"festeggiare","en":"to celebrate"},{"id":"a138-13","k":"w","it":"insegnare","en":"to teach"},{"id":"a138-14","k":"w","it":"sperare","en":"to hope"},{"id":"a138-15","k":"w","it":"servire","en":"to be needed; to serve"},{"id":"a138-16","k":"w","it":"piovere","en":"to rain"},{"id":"a138-17","k":"w","it":"nevicare","en":"to snow"}]},{"id":"a201","title":"A2 · Celebrations & holidays","order":39,"source":"core","cards":[{"id":"a201-01","k":"w","it":"il Natale","en":"Christmas"},{"id":"a201-02","k":"w","it":"Buon Natale!","en":"Merry Christmas!"},{"id":"a201-03","k":"w","it":"la vigilia di Natale","en":"Christmas Eve"},{"id":"a201-04","k":"w","it":"Capodanno","en":"New Year's Day"},{"id":"a201-05","k":"w","it":"Buon anno!","en":"Happy New Year!"},{"id":"a201-06","k":"w","it":"la Pasqua","en":"Easter"},{"id":"a201-07","k":"w","it":"Buona Pasqua!","en":"Happy Easter!"},{"id":"a201-08","k":"w","it":"Ferragosto","en":"15 August holiday"},{"id":"a201-09","k":"w","it":"Carnevale","en":"carnival"},{"id":"a201-10","k":"w","it":"il regalo","en":"present, gift"},{"id":"a201-11","k":"w","it":"Tanti auguri!","en":"Best wishes!; Happy birthday!"},{"id":"a201-12","k":"w","it":"Buon compleanno!","en":"Happy birthday!"},{"id":"a201-13","k":"w","it":"la festa di compleanno","en":"birthday party"},{"id":"a201-14","k":"w","it":"gli invitati","en":"guests"},{"id":"a201-15","k":"w","it":"invitare","en":"to invite"},{"id":"a201-16","k":"w","it":"l'invito","en":"invitation","note":"m"},{"id":"a201-17","k":"w","it":"il matrimonio","en":"wedding; marriage"},{"id":"a201-18","k":"w","it":"gli sposi","en":"bride and groom"},{"id":"a201-19","k":"w","it":"sposarsi","en":"to get married"},{"id":"a201-20","k":"w","it":"il brindisi","en":"toast (drink)"},{"id":"a201-21","k":"w","it":"le candeline","en":"birthday candles"},{"id":"a201-22","k":"w","it":"festeggiare il compleanno","en":"to celebrate your birthday"},{"id":"a201-23","k":"w","it":"il giorno festivo","en":"public holiday"},{"id":"a201-24","k":"w","it":"fare gli auguri","en":"to wish someone well"},{"id":"a201-25","k":"w","it":"Congratulazioni!","en":"Congratulations!"}]},{"id":"a202","title":"A2 · Friends & social life","order":40,"source":"core","cards":[{"id":"a202-01","k":"w","it":"l'amicizia","en":"friendship","note":"f"},{"id":"a202-02","k":"w","it":"il/la conoscente","en":"acquaintance"},{"id":"a202-03","k":"w","it":"conoscersi","en":"to get to know each other"},{"id":"a202-04","k":"w","it":"incontrarsi","en":"to meet (each other)"},{"id":"a202-05","k":"w","it":"l'appuntamento","en":"appointment; date","note":"m"},{"id":"a202-06","k":"w","it":"darsi appuntamento","en":"to arrange to meet"},{"id":"a202-07","k":"w","it":"uscire insieme","en":"to go out together"},{"id":"a202-08","k":"w","it":"stare insieme","en":"to be together (as a couple)"},{"id":"a202-09","k":"w","it":"lasciarsi","en":"to split up"},{"id":"a202-10","k":"w","it":"innamorarsi","en":"to fall in love"},{"id":"a202-11","k":"w","it":"il rapporto","en":"relationship"},{"id":"a202-12","k":"w","it":"andare d'accordo","en":"to get on well"},{"id":"a202-13","k":"w","it":"litigare","en":"to argue"},{"id":"a202-14","k":"w","it":"fare pace","en":"to make up"},{"id":"a202-15","k":"w","it":"la fiducia","en":"trust"},{"id":"a202-16","k":"w","it":"fidarsi di","en":"to trust"},{"id":"a202-17","k":"w","it":"il messaggio","en":"message"},{"id":"a202-18","k":"w","it":"Che fai stasera?","en":"What are you doing tonight?"},{"id":"a202-19","k":"w","it":"Hai tempo?","en":"Do you have time?"},{"id":"a202-20","k":"w","it":"Ti va di...?","en":"Do you fancy...?"},{"id":"a202-21","k":"w","it":"Perché no?","en":"Why not?"},{"id":"a202-22","k":"w","it":"Purtroppo non posso.","en":"Unfortunately I can't."},{"id":"a202-23","k":"w","it":"un'altra volta","en":"another time"},{"id":"a202-24","k":"w","it":"passare a prendere","en":"to pick someone up"},{"id":"a202-25","k":"w","it":"Ci sentiamo!","en":"Talk soon!"}]},{"id":"a203","title":"A2 · Housework & household","order":41,"source":"core","cards":[{"id":"a203-01","k":"w","it":"le faccende di casa","en":"housework"},{"id":"a203-02","k":"w","it":"pulire la casa","en":"to clean the house"},{"id":"a203-03","k":"w","it":"lavare i piatti","en":"to do the dishes"},{"id":"a203-04","k":"w","it":"la lavastoviglie","en":"dishwasher"},{"id":"a203-05","k":"w","it":"passare l'aspirapolvere","en":"to vacuum"},{"id":"a203-06","k":"w","it":"l'aspirapolvere","en":"vacuum cleaner","note":"m"},{"id":"a203-07","k":"w","it":"stirare","en":"to iron"},{"id":"a203-08","k":"w","it":"il ferro da stiro","en":"iron (for clothes)"},{"id":"a203-09","k":"w","it":"fare il bucato","en":"to do the laundry"},{"id":"a203-10","k":"w","it":"stendere i panni","en":"to hang out the washing"},{"id":"a203-11","k":"w","it":"riordinare","en":"to tidy up"},{"id":"a203-12","k":"w","it":"buttare la spazzatura","en":"to take out the rubbish"},{"id":"a203-13","k":"w","it":"la spazzatura","en":"rubbish","note":"also: l'immondizia"},{"id":"a203-14","k":"w","it":"il cestino","en":"bin"},{"id":"a203-15","k":"w","it":"fare il letto","en":"to make the bed"},{"id":"a203-16","k":"w","it":"apparecchiare la tavola","en":"to set the table"},{"id":"a203-17","k":"w","it":"sparecchiare","en":"to clear the table"},{"id":"a203-18","k":"w","it":"annaffiare le piante","en":"to water the plants"},{"id":"a203-19","k":"w","it":"il detersivo","en":"detergent"},{"id":"a203-20","k":"w","it":"la scopa","en":"broom"},{"id":"a203-21","k":"w","it":"sporco/-a","en":"dirty"},{"id":"a203-22","k":"w","it":"pulito/-a","en":"clean"},{"id":"a203-23","k":"w","it":"in ordine","en":"tidy"},{"id":"a203-24","k":"w","it":"in disordine","en":"messy"}]},{"id":"a204","title":"A2 · Cooking","order":42,"source":"core","cards":[{"id":"a204-01","k":"w","it":"gli ingredienti","en":"ingredients"},{"id":"a204-02","k":"w","it":"tagliare","en":"to cut"},{"id":"a204-03","k":"w","it":"cuocere","en":"to cook (heat)","note":"cuocio, cuoci…"},{"id":"a204-04","k":"w","it":"bollire","en":"to boil"},{"id":"a204-05","k":"w","it":"friggere","en":"to fry"},{"id":"a204-06","k":"w","it":"arrostire","en":"to roast"},{"id":"a204-07","k":"w","it":"mescolare","en":"to stir, to mix"},{"id":"a204-08","k":"w","it":"aggiungere","en":"to add"},{"id":"a204-09","k":"w","it":"versare","en":"to pour"},{"id":"a204-10","k":"w","it":"assaggiare","en":"to taste"},{"id":"a204-11","k":"w","it":"scaldare","en":"to heat up"},{"id":"a204-12","k":"w","it":"la pentola","en":"pot"},{"id":"a204-13","k":"w","it":"la padella","en":"frying pan"},{"id":"a204-14","k":"w","it":"il coperchio","en":"lid"},{"id":"a204-15","k":"w","it":"il fuoco","en":"heat (on the stove); fire"},{"id":"a204-16","k":"w","it":"il forno a microonde","en":"microwave"},{"id":"a204-17","k":"w","it":"cotto/-a","en":"cooked"},{"id":"a204-18","k":"w","it":"crudo/-a","en":"raw"},{"id":"a204-19","k":"w","it":"fresco/-a","en":"fresh; cool"},{"id":"a204-20","k":"w","it":"piccante","en":"spicy, hot"},{"id":"a204-21","k":"w","it":"salato/-a","en":"salty; savoury"},{"id":"a204-22","k":"w","it":"dolce","en":"sweet"},{"id":"a204-23","k":"w","it":"amaro/-a","en":"bitter"},{"id":"a204-24","k":"w","it":"al dente","en":"firm to the bite"},{"id":"a204-25","k":"w","it":"una ricetta della nonna","en":"grandma's recipe"}]},{"id":"a205","title":"A2 · More food & drink","order":43,"source":"core","cards":[{"id":"a205-01","k":"w","it":"la colazione salata","en":"savoury breakfast"},{"id":"a205-02","k":"w","it":"il prosciutto crudo","en":"cured ham"},{"id":"a205-03","k":"w","it":"il prosciutto cotto","en":"cooked ham"},{"id":"a205-04","k":"w","it":"il salame","en":"salami"},{"id":"a205-05","k":"w","it":"la mozzarella","en":"mozzarella"},{"id":"a205-06","k":"w","it":"il tonno","en":"tuna"},{"id":"a205-07","k":"w","it":"i gamberi","en":"prawns"},{"id":"a205-08","k":"w","it":"la bistecca","en":"steak"},{"id":"a205-09","k":"w","it":"il manzo","en":"beef"},{"id":"a205-10","k":"w","it":"l'agnello","en":"lamb","note":"m"},{"id":"a205-11","k":"w","it":"le zucchine","en":"courgettes"},{"id":"a205-12","k":"w","it":"le melanzane","en":"aubergines"},{"id":"a205-13","k":"w","it":"i peperoni","en":"peppers"},{"id":"a205-14","k":"w","it":"i funghi","en":"mushrooms"},{"id":"a205-15","k":"w","it":"gli spinaci","en":"spinach"},{"id":"a205-16","k":"w","it":"il basilico","en":"basil"},{"id":"a205-17","k":"w","it":"il prezzemolo","en":"parsley"},{"id":"a205-18","k":"w","it":"l'aceto","en":"vinegar","note":"m"},{"id":"a205-19","k":"w","it":"la farina","en":"flour"},{"id":"a205-20","k":"w","it":"le noci","en":"walnuts"},{"id":"a205-21","k":"w","it":"la panna","en":"cream"},{"id":"a205-22","k":"w","it":"la minestra","en":"soup"},{"id":"a205-23","k":"w","it":"la zuppa","en":"(thick) soup"},{"id":"a205-24","k":"w","it":"il pesce fritto","en":"fried fish"},{"id":"a205-25","k":"w","it":"la pasticceria","en":"cake shop"},{"id":"a205-26","k":"w","it":"il digestivo","en":"after-dinner liqueur"}]},{"id":"a206","title":"A2 · Clothes & accessories","order":44,"source":"core","cards":[{"id":"a206-01","k":"w","it":"il negozio di abbigliamento","en":"clothes shop"},{"id":"a206-02","k":"w","it":"la moda","en":"fashion"},{"id":"a206-03","k":"w","it":"elegante","en":"elegant, smart"},{"id":"a206-04","k":"w","it":"la cintura","en":"belt"},{"id":"a206-05","k":"w","it":"la cravatta","en":"tie"},{"id":"a206-06","k":"w","it":"la sciarpa","en":"scarf"},{"id":"a206-07","k":"w","it":"i guanti","en":"gloves"},{"id":"a206-08","k":"w","it":"le calze","en":"socks; tights"},{"id":"a206-09","k":"w","it":"gli stivali","en":"boots"},{"id":"a206-10","k":"w","it":"le scarpe da ginnastica","en":"trainers"},{"id":"a206-11","k":"w","it":"il costume da bagno","en":"swimsuit"},{"id":"a206-12","k":"w","it":"il pigiama","en":"pyjamas","note":"m"},{"id":"a206-13","k":"w","it":"gli orecchini","en":"earrings"},{"id":"a206-14","k":"w","it":"la collana","en":"necklace"},{"id":"a206-15","k":"w","it":"l'anello","en":"ring","note":"m"},{"id":"a206-16","k":"w","it":"di cotone","en":"(made of) cotton"},{"id":"a206-17","k":"w","it":"di lana","en":"(made of) wool"},{"id":"a206-18","k":"w","it":"di pelle","en":"(made of) leather"},{"id":"a206-19","k":"w","it":"a righe","en":"striped"},{"id":"a206-20","k":"w","it":"a quadri","en":"checked"},{"id":"a206-21","k":"w","it":"stretto/-a","en":"tight"},{"id":"a206-22","k":"w","it":"largo/-a","en":"loose, wide"},{"id":"a206-23","k":"w","it":"Che taglia porta?","en":"What size are you? (formal)"},{"id":"a206-24","k":"w","it":"il numero","en":"shoe size; number"},{"id":"a206-25","k":"w","it":"Mi sta bene?","en":"Does it suit me?"}]},{"id":"a207","title":"A2 · Sport & fitness","order":45,"source":"core","cards":[{"id":"a207-01","k":"w","it":"lo sport","en":"sport","note":"pl: gli sport"},{"id":"a207-02","k":"w","it":"la palestra","en":"gym"},{"id":"a207-03","k":"w","it":"allenarsi","en":"to train, to work out"},{"id":"a207-04","k":"w","it":"l'allenamento","en":"training","note":"m"},{"id":"a207-05","k":"w","it":"la squadra","en":"team"},{"id":"a207-06","k":"w","it":"la partita","en":"match, game"},{"id":"a207-07","k":"w","it":"vincere","en":"to win"},{"id":"a207-08","k":"w","it":"pareggiare","en":"to draw"},{"id":"a207-09","k":"w","it":"il calcio","en":"football"},{"id":"a207-10","k":"w","it":"la pallavolo","en":"volleyball"},{"id":"a207-11","k":"w","it":"il tennis","en":"tennis"},{"id":"a207-12","k":"w","it":"il nuoto","en":"swimming"},{"id":"a207-13","k":"w","it":"lo sci","en":"skiing"},{"id":"a207-14","k":"w","it":"sciare","en":"to ski"},{"id":"a207-15","k":"w","it":"il ciclismo","en":"cycling"},{"id":"a207-16","k":"w","it":"la corsa","en":"running; race"},{"id":"a207-17","k":"w","it":"lo stadio","en":"stadium"},{"id":"a207-18","k":"w","it":"il campo","en":"pitch, field"},{"id":"a207-19","k":"w","it":"la piscina","en":"swimming pool"},{"id":"a207-20","k":"w","it":"il tifoso","en":"fan (sport)","note":"f: la tifosa"},{"id":"a207-21","k":"w","it":"il giocatore","en":"player","note":"f: la giocatrice"},{"id":"a207-22","k":"w","it":"fare yoga","en":"to do yoga"},{"id":"a207-23","k":"w","it":"in forma","en":"fit, in shape"}]},{"id":"a208","title":"A2 · Culture & entertainment","order":46,"source":"core","cards":[{"id":"a208-01","k":"w","it":"lo spettacolo","en":"show"},{"id":"a208-02","k":"w","it":"il biglietto d'ingresso","en":"admission ticket"},{"id":"a208-03","k":"w","it":"la mostra d'arte","en":"art exhibition"},{"id":"a208-04","k":"w","it":"il pittore","en":"painter","note":"f: la pittrice"},{"id":"a208-05","k":"w","it":"lo scrittore","en":"writer","note":"f: la scrittrice"},{"id":"a208-06","k":"w","it":"il romanzo","en":"novel"},{"id":"a208-07","k":"w","it":"la poesia","en":"poem; poetry"},{"id":"a208-08","k":"w","it":"il cantante","en":"singer (male)","note":"f: la cantante"},{"id":"a208-09","k":"w","it":"il gruppo","en":"band; group"},{"id":"a208-10","k":"w","it":"il palcoscenico","en":"stage"},{"id":"a208-11","k":"w","it":"la commedia","en":"comedy"},{"id":"a208-12","k":"w","it":"il giallo","en":"crime novel, thriller"},{"id":"a208-13","k":"w","it":"l'attore","en":"actor","note":"f: l'attrice"},{"id":"a208-14","k":"w","it":"il regista","en":"director (film)"},{"id":"a208-15","k":"w","it":"la trama","en":"plot"},{"id":"a208-16","k":"w","it":"la serie TV","en":"TV series"},{"id":"a208-17","k":"w","it":"il programma","en":"programme","note":"m"},{"id":"a208-18","k":"w","it":"la radio","en":"radio","note":"f; pl: le radio"},{"id":"a208-19","k":"w","it":"il giornale","en":"newspaper"},{"id":"a208-20","k":"w","it":"la rivista","en":"magazine"},{"id":"a208-21","k":"w","it":"annoiarsi","en":"to get bored"}]},{"id":"a209","title":"A2 · Airport & booking","order":47,"source":"core","cards":[{"id":"a209-01","k":"w","it":"il volo","en":"flight"},{"id":"a209-02","k":"w","it":"il check-in","en":"check-in"},{"id":"a209-03","k":"w","it":"la carta d'imbarco","en":"boarding pass"},{"id":"a209-04","k":"w","it":"l'uscita","en":"gate; exit","note":"f"},{"id":"a209-05","k":"w","it":"il bagaglio","en":"luggage"},{"id":"a209-06","k":"w","it":"il bagaglio a mano","en":"hand luggage"},{"id":"a209-07","k":"w","it":"il ritardo","en":"delay"},{"id":"a209-08","k":"w","it":"cancellato/-a","en":"cancelled"},{"id":"a209-09","k":"w","it":"atterrare","en":"to land"},{"id":"a209-10","k":"w","it":"decollare","en":"to take off"},{"id":"a209-11","k":"w","it":"prenotare online","en":"to book online"},{"id":"a209-12","k":"w","it":"la conferma","en":"confirmation"},{"id":"a209-13","k":"w","it":"disponibile","en":"available"},{"id":"a209-14","k":"w","it":"la camera con vista","en":"room with a view"},{"id":"a209-15","k":"w","it":"la mezza pensione","en":"half board"},{"id":"a209-16","k":"w","it":"la pensione completa","en":"full board"},{"id":"a209-17","k":"w","it":"il campeggio","en":"campsite; camping"},{"id":"a209-18","k":"w","it":"l'ostello","en":"hostel","note":"m"},{"id":"a209-19","k":"w","it":"l'agriturismo","en":"farm stay","note":"m"},{"id":"a209-20","k":"w","it":"la reception","en":"reception"},{"id":"a209-21","k":"w","it":"lasciare la camera","en":"to check out"},{"id":"a209-22","k":"w","it":"fare le valigie","en":"to pack"}]},{"id":"a210","title":"A2 · Travel problems & services","order":48,"source":"core","cards":[{"id":"a210-01","k":"w","it":"il problema","en":"problem","note":"m"},{"id":"a210-02","k":"w","it":"perdere il treno","en":"to miss the train"},{"id":"a210-03","k":"w","it":"lo sciopero","en":"strike"},{"id":"a210-04","k":"w","it":"il guasto","en":"breakdown, fault"},{"id":"a210-05","k":"w","it":"non funziona","en":"it doesn't work"},{"id":"a210-06","k":"w","it":"la polizia","en":"police"},{"id":"a210-07","k":"w","it":"il pronto soccorso","en":"A&E, emergency room"},{"id":"a210-08","k":"w","it":"Aiuto!","en":"Help!"},{"id":"a210-09","k":"w","it":"rubare","en":"to steal"},{"id":"a210-10","k":"w","it":"il portafoglio","en":"wallet"},{"id":"a210-11","k":"w","it":"smarrito/-a","en":"lost"},{"id":"a210-12","k":"w","it":"l'oggetto smarrito","en":"lost item","note":"m"},{"id":"a210-13","k":"w","it":"la denuncia","en":"(police) report"},{"id":"a210-14","k":"w","it":"il distributore di benzina","en":"petrol station"},{"id":"a210-15","k":"w","it":"la benzina","en":"petrol"},{"id":"a210-16","k":"w","it":"il pieno","en":"full tank"},{"id":"a210-17","k":"w","it":"la gomma a terra","en":"flat tyre"},{"id":"a210-18","k":"w","it":"il noleggio","en":"rental"},{"id":"a210-19","k":"w","it":"noleggiare una macchina","en":"to rent a car"},{"id":"a210-20","k":"w","it":"l'assicurazione","en":"insurance","note":"f"},{"id":"a210-21","k":"w","it":"il cambio","en":"exchange (money); gear"},{"id":"a210-22","k":"w","it":"il bancomat","en":"cash machine; debit card"}]},{"id":"a211","title":"A2 · Bank & post office","order":49,"source":"core","cards":[{"id":"a211-01","k":"w","it":"il conto corrente","en":"current account"},{"id":"a211-02","k":"w","it":"aprire un conto","en":"to open an account"},{"id":"a211-03","k":"w","it":"prelevare","en":"to withdraw (money)"},{"id":"a211-04","k":"w","it":"versare","en":"to deposit (money)"},{"id":"a211-05","k":"w","it":"il bonifico","en":"bank transfer"},{"id":"a211-06","k":"w","it":"la ricevuta","en":"receipt"},{"id":"a211-07","k":"w","it":"la firma","en":"signature"},{"id":"a211-08","k":"w","it":"firmare","en":"to sign"},{"id":"a211-09","k":"w","it":"il modulo","en":"form"},{"id":"a211-10","k":"w","it":"compilare","en":"to fill in"},{"id":"a211-11","k":"w","it":"il francobollo","en":"stamp"},{"id":"a211-12","k":"w","it":"la lettera","en":"letter"},{"id":"a211-13","k":"w","it":"il pacco","en":"parcel"},{"id":"a211-14","k":"w","it":"la busta","en":"envelope"},{"id":"a211-15","k":"w","it":"spedire","en":"to send, to post","note":"spedisco, spedisci…"},{"id":"a211-16","k":"w","it":"il destinatario","en":"recipient"},{"id":"a211-17","k":"w","it":"il mittente","en":"sender"},{"id":"a211-18","k":"w","it":"la cassetta delle lettere","en":"letterbox"},{"id":"a211-19","k":"w","it":"fare la fila","en":"to queue"},{"id":"a211-20","k":"w","it":"lo sportello","en":"counter, window"}]},{"id":"a212","title":"A2 · At the doctor's","order":50,"source":"core","cards":[{"id":"a212-01","k":"w","it":"il medico di famiglia","en":"GP, family doctor"},{"id":"a212-02","k":"w","it":"la visita","en":"(medical) examination; visit"},{"id":"a212-03","k":"w","it":"fissare un appuntamento","en":"to make an appointment"},{"id":"a212-04","k":"w","it":"la sala d'attesa","en":"waiting room"},{"id":"a212-05","k":"w","it":"il sintomo","en":"symptom"},{"id":"a212-06","k":"w","it":"misurare la febbre","en":"to take someone's temperature"},{"id":"a212-07","k":"w","it":"la pressione","en":"blood pressure"},{"id":"a212-08","k":"w","it":"l'analisi del sangue","en":"blood test","note":"f"},{"id":"a212-09","k":"w","it":"la pastiglia","en":"tablet, pill"},{"id":"a212-10","k":"w","it":"lo sciroppo","en":"syrup"},{"id":"a212-11","k":"w","it":"la crema","en":"cream"},{"id":"a212-12","k":"w","it":"prendere una medicina","en":"to take a medicine"},{"id":"a212-13","k":"w","it":"tre volte al giorno","en":"three times a day"},{"id":"a212-14","k":"w","it":"farsi male","en":"to hurt yourself"},{"id":"a212-15","k":"w","it":"rompersi una gamba","en":"to break a leg"},{"id":"a212-16","k":"w","it":"la ferita","en":"wound"},{"id":"a212-17","k":"w","it":"il cerotto","en":"plaster"},{"id":"a212-18","k":"w","it":"l'allergia","en":"allergy","note":"f"},{"id":"a212-19","k":"w","it":"allergico/-a a","en":"allergic to"},{"id":"a212-20","k":"w","it":"il certificato medico","en":"sick note"},{"id":"a212-21","k":"w","it":"guarire","en":"to get better","note":"guarisco, guarisci…"},{"id":"a212-22","k":"w","it":"Mi gira la testa.","en":"I feel dizzy."},{"id":"a212-23","k":"w","it":"vomitare","en":"to be sick"}]},{"id":"a213","title":"A2 · Appearance & the face","order":51,"source":"core","cards":[{"id":"a213-01","k":"w","it":"la faccia","en":"face","note":"also: il viso"},{"id":"a213-02","k":"w","it":"la fronte","en":"forehead"},{"id":"a213-03","k":"w","it":"la guancia","en":"cheek"},{"id":"a213-04","k":"w","it":"il labbro","en":"lip","note":"pl: le labbra"},{"id":"a213-05","k":"w","it":"la pelle","en":"skin"},{"id":"a213-06","k":"w","it":"i baffi","en":"moustache"},{"id":"a213-07","k":"w","it":"i capelli lunghi","en":"long hair"},{"id":"a213-08","k":"w","it":"i capelli corti","en":"short hair"},{"id":"a213-09","k":"w","it":"i capelli ricci","en":"curly hair"},{"id":"a213-10","k":"w","it":"i capelli lisci","en":"straight hair"},{"id":"a213-11","k":"w","it":"calvo/-a","en":"bald"},{"id":"a213-12","k":"w","it":"di media statura","en":"of average height"},{"id":"a213-13","k":"w","it":"assomigliare a","en":"to look like"},{"id":"a213-14","k":"w","it":"sembrare","en":"to seem"},{"id":"a213-15","k":"w","it":"truccarsi","en":"to put on make-up"},{"id":"a213-16","k":"w","it":"pettinarsi","en":"to comb your hair"},{"id":"a213-17","k":"w","it":"farsi la barba","en":"to shave"},{"id":"a213-18","k":"w","it":"il ginocchio","en":"knee","note":"pl: le ginocchia"},{"id":"a213-19","k":"w","it":"la spalla","en":"shoulder"},{"id":"a213-20","k":"w","it":"il petto","en":"chest"},{"id":"a213-21","k":"w","it":"l'unghia","en":"nail","note":"f; pl: le unghie"}]},{"id":"a214","title":"A2 · Animals","order":52,"source":"core","cards":[{"id":"a214-01","k":"w","it":"il cavallo","en":"horse"},{"id":"a214-02","k":"w","it":"la mucca","en":"cow"},{"id":"a214-03","k":"w","it":"il maiale","en":"pig; pork"},{"id":"a214-04","k":"w","it":"la pecora","en":"sheep"},{"id":"a214-05","k":"w","it":"la capra","en":"goat"},{"id":"a214-06","k":"w","it":"la gallina","en":"hen"},{"id":"a214-07","k":"w","it":"l'uccello","en":"bird","note":"m"},{"id":"a214-08","k":"w","it":"il topo","en":"mouse"},{"id":"a214-09","k":"w","it":"il coniglio","en":"rabbit"},{"id":"a214-10","k":"w","it":"il criceto","en":"hamster"},{"id":"a214-11","k":"w","it":"la tartaruga","en":"tortoise; turtle"},{"id":"a214-12","k":"w","it":"il serpente","en":"snake"},{"id":"a214-13","k":"w","it":"la farfalla","en":"butterfly"},{"id":"a214-14","k":"w","it":"la mosca","en":"fly"},{"id":"a214-15","k":"w","it":"la zanzara","en":"mosquito"},{"id":"a214-16","k":"w","it":"l'ape","en":"bee","note":"f"},{"id":"a214-17","k":"w","it":"il ragno","en":"spider"},{"id":"a214-18","k":"w","it":"il leone","en":"lion"},{"id":"a214-19","k":"w","it":"l'orso","en":"bear","note":"m"},{"id":"a214-20","k":"w","it":"la volpe","en":"fox"},{"id":"a214-21","k":"w","it":"il lupo","en":"wolf"},{"id":"a214-22","k":"w","it":"l'elefante","en":"elephant","note":"m"},{"id":"a214-23","k":"w","it":"la scimmia","en":"monkey"},{"id":"a214-24","k":"w","it":"dare da mangiare a","en":"to feed"},{"id":"a214-25","k":"w","it":"portare a spasso il cane","en":"to walk the dog"}]},{"id":"a215","title":"A2 · Nature & landscape","order":53,"source":"core","cards":[{"id":"a215-01","k":"w","it":"la natura","en":"nature"},{"id":"a215-02","k":"w","it":"il paesaggio","en":"landscape"},{"id":"a215-03","k":"w","it":"la collina","en":"hill"},{"id":"a215-04","k":"w","it":"la valle","en":"valley"},{"id":"a215-05","k":"w","it":"il bosco","en":"wood"},{"id":"a215-06","k":"w","it":"la foresta","en":"forest"},{"id":"a215-07","k":"w","it":"il fiume","en":"river"},{"id":"a215-08","k":"w","it":"la costa","en":"coast"},{"id":"a215-09","k":"w","it":"l'isola","en":"island","note":"f"},{"id":"a215-10","k":"w","it":"il cielo","en":"sky"},{"id":"a215-11","k":"w","it":"la terra","en":"earth; ground; land"},{"id":"a215-12","k":"w","it":"il sole","en":"sun"},{"id":"a215-13","k":"w","it":"la luna","en":"moon"},{"id":"a215-14","k":"w","it":"la stella","en":"star"},{"id":"a215-15","k":"w","it":"l'albero","en":"tree","note":"m"},{"id":"a215-16","k":"w","it":"il fiore","en":"flower"},{"id":"a215-17","k":"w","it":"l'erba","en":"grass","note":"f"},{"id":"a215-18","k":"w","it":"la pietra","en":"stone"},{"id":"a215-19","k":"w","it":"il sentiero","en":"path, trail"},{"id":"a215-20","k":"w","it":"la cima","en":"summit"},{"id":"a215-21","k":"w","it":"il prato","en":"meadow"},{"id":"a215-22","k":"w","it":"il tramonto","en":"sunset"},{"id":"a215-23","k":"w","it":"l'alba","en":"sunrise, dawn","note":"f"},{"id":"a215-24","k":"w","it":"fare un'escursione","en":"to go on a hike"}]},{"id":"a216","title":"A2 · Weather & seasons","order":54,"source":"core","cards":[{"id":"a216-01","k":"w","it":"le previsioni del tempo","en":"weather forecast"},{"id":"a216-02","k":"w","it":"il clima","en":"climate","note":"m"},{"id":"a216-03","k":"w","it":"umido/-a","en":"humid, damp"},{"id":"a216-04","k":"w","it":"secco/-a","en":"dry"},{"id":"a216-05","k":"w","it":"la nebbia","en":"fog"},{"id":"a216-06","k":"w","it":"C'è nebbia.","en":"It's foggy."},{"id":"a216-07","k":"w","it":"grandina","en":"it's hailing"},{"id":"a216-08","k":"w","it":"il fulmine","en":"lightning"},{"id":"a216-09","k":"w","it":"il tuono","en":"thunder"},{"id":"a216-10","k":"w","it":"l'arcobaleno","en":"rainbow","note":"m"},{"id":"a216-11","k":"w","it":"la tempesta","en":"storm"},{"id":"a216-12","k":"w","it":"il ghiaccio","en":"ice"},{"id":"a216-13","k":"w","it":"gelare","en":"to freeze"},{"id":"a216-14","k":"w","it":"sopra zero","en":"above zero"},{"id":"a216-15","k":"w","it":"sotto zero","en":"below zero"},{"id":"a216-16","k":"w","it":"mite","en":"mild"},{"id":"a216-17","k":"w","it":"afoso/-a","en":"muggy, sultry"},{"id":"a216-18","k":"w","it":"il caldo","en":"the heat"},{"id":"a216-19","k":"w","it":"il freddo","en":"the cold"},{"id":"a216-20","k":"w","it":"coperto/-a","en":"overcast"},{"id":"a216-21","k":"w","it":"migliorare","en":"to improve"},{"id":"a216-22","k":"w","it":"peggiorare","en":"to get worse"}]},{"id":"a217","title":"A2 · School & education","order":55,"source":"core","cards":[{"id":"a217-01","k":"w","it":"la scuola elementare","en":"primary school"},{"id":"a217-02","k":"w","it":"la scuola media","en":"lower secondary school"},{"id":"a217-03","k":"w","it":"il liceo","en":"upper secondary school"},{"id":"a217-04","k":"w","it":"l'asilo","en":"nursery, kindergarten","note":"m"},{"id":"a217-05","k":"w","it":"la classe","en":"class; classroom"},{"id":"a217-06","k":"w","it":"la materia","en":"(school) subject"},{"id":"a217-07","k":"w","it":"la matematica","en":"maths"},{"id":"a217-08","k":"w","it":"la storia","en":"history; story"},{"id":"a217-09","k":"w","it":"la geografia","en":"geography"},{"id":"a217-10","k":"w","it":"le scienze","en":"science"},{"id":"a217-11","k":"w","it":"l'educazione fisica","en":"PE","note":"f"},{"id":"a217-12","k":"w","it":"il compito","en":"homework; task"},{"id":"a217-13","k":"w","it":"l'esame","en":"exam","note":"m"},{"id":"a217-14","k":"w","it":"il voto","en":"mark, grade"},{"id":"a217-15","k":"w","it":"la pagella","en":"school report"},{"id":"a217-16","k":"w","it":"promosso/-a","en":"passed (a year/exam)"},{"id":"a217-17","k":"w","it":"bocciato/-a","en":"failed"},{"id":"a217-18","k":"w","it":"fare un esame","en":"to take an exam"},{"id":"a217-19","k":"w","it":"superare un esame","en":"to pass an exam"},{"id":"a217-20","k":"w","it":"la lavagna","en":"board (blackboard)"},{"id":"a217-21","k":"w","it":"la gomma","en":"rubber, eraser"},{"id":"a217-22","k":"w","it":"lo zaino","en":"backpack"},{"id":"a217-23","k":"w","it":"il professore","en":"teacher (secondary)","note":"f: la professoressa"},{"id":"a217-24","k":"w","it":"la maestra","en":"primary teacher (female)","note":"m: il maestro"},{"id":"a217-25","k":"w","it":"la mensa","en":"canteen"}]},{"id":"a218","title":"A2 · Work & the office","order":56,"source":"core","cards":[{"id":"a218-01","k":"w","it":"la riunione","en":"meeting"},{"id":"a218-02","k":"w","it":"il progetto","en":"project"},{"id":"a218-03","k":"w","it":"la scrivania","en":"desk"},{"id":"a218-04","k":"w","it":"la stampante","en":"printer"},{"id":"a218-05","k":"w","it":"stampare","en":"to print"},{"id":"a218-06","k":"w","it":"la fotocopia","en":"photocopy"},{"id":"a218-07","k":"w","it":"il documento","en":"document"},{"id":"a218-08","k":"w","it":"la scadenza","en":"deadline"},{"id":"a218-09","k":"w","it":"lo stipendio","en":"salary"},{"id":"a218-10","k":"w","it":"il contratto","en":"contract"},{"id":"a218-11","k":"w","it":"le ferie","en":"(paid) holidays, leave"},{"id":"a218-12","k":"w","it":"fare straordinari","en":"to work overtime"},{"id":"a218-13","k":"w","it":"il turno","en":"shift"},{"id":"a218-14","k":"w","it":"a tempo pieno","en":"full-time"},{"id":"a218-15","k":"w","it":"part-time","en":"part-time"},{"id":"a218-16","k":"w","it":"il cliente","en":"customer, client","note":"f: la cliente"},{"id":"a218-17","k":"w","it":"il direttore","en":"director, manager","note":"f: la direttrice"},{"id":"a218-18","k":"w","it":"il dipendente","en":"employee","note":"f: la dipendente"},{"id":"a218-19","k":"w","it":"assumere","en":"to hire"},{"id":"a218-20","k":"w","it":"licenziare","en":"to fire"},{"id":"a218-21","k":"w","it":"lavorare da casa","en":"to work from home"},{"id":"a218-22","k":"w","it":"la pausa pranzo","en":"lunch break"}]},{"id":"a219","title":"A2 · Phone & technology","order":57,"source":"core","cards":[{"id":"a219-01","k":"w","it":"lo smartphone","en":"smartphone"},{"id":"a219-02","k":"w","it":"il caricabatterie","en":"charger"},{"id":"a219-03","k":"w","it":"la batteria","en":"battery"},{"id":"a219-04","k":"w","it":"lo schermo","en":"screen"},{"id":"a219-05","k":"w","it":"la tastiera","en":"keyboard"},{"id":"a219-06","k":"w","it":"il mouse","en":"mouse (computer)"},{"id":"a219-07","k":"w","it":"il portatile","en":"laptop"},{"id":"a219-08","k":"w","it":"il sito","en":"website"},{"id":"a219-09","k":"w","it":"la password","en":"password"},{"id":"a219-10","k":"w","it":"il wifi","en":"wifi"},{"id":"a219-11","k":"w","it":"scaricare","en":"to download"},{"id":"a219-12","k":"w","it":"caricare","en":"to upload; to charge"},{"id":"a219-13","k":"w","it":"cliccare","en":"to click"},{"id":"a219-14","k":"w","it":"cercare su internet","en":"to search the internet"},{"id":"a219-15","k":"w","it":"l'app","en":"app","note":"f"},{"id":"a219-16","k":"w","it":"le cuffie","en":"headphones"},{"id":"a219-17","k":"w","it":"accendere","en":"to switch on"},{"id":"a219-18","k":"w","it":"spegnere","en":"to switch off"},{"id":"a219-19","k":"w","it":"salvare","en":"to save"},{"id":"a219-20","k":"w","it":"cancellare","en":"to delete"},{"id":"a219-21","k":"w","it":"la rete","en":"network; internet"},{"id":"a219-22","k":"w","it":"la foto","en":"photo","note":"f; pl: le foto"},{"id":"a219-23","k":"w","it":"il video","en":"video","note":"pl: i video"}]},{"id":"a220","title":"A2 · Calls, messages & letters","order":58,"source":"core","cards":[{"id":"a220-01","k":"w","it":"Pronto?","en":"Hello? (on the phone)"},{"id":"a220-02","k":"w","it":"Chi parla?","en":"Who's speaking?"},{"id":"a220-03","k":"w","it":"Sono io.","en":"It's me."},{"id":"a220-04","k":"w","it":"Un attimo, per favore.","en":"One moment, please."},{"id":"a220-05","k":"w","it":"richiamare","en":"to call back"},{"id":"a220-06","k":"w","it":"la segreteria telefonica","en":"voicemail"},{"id":"a220-07","k":"w","it":"lasciare un messaggio","en":"to leave a message"},{"id":"a220-08","k":"w","it":"non c'è","en":"he/she isn't here"},{"id":"a220-09","k":"w","it":"il numero sbagliato","en":"wrong number"},{"id":"a220-10","k":"w","it":"la chiamata","en":"call"},{"id":"a220-11","k":"w","it":"mandare un messaggio","en":"to send a message"},{"id":"a220-12","k":"w","it":"rispondere al telefono","en":"to answer the phone"},{"id":"a220-13","k":"w","it":"Caro / Cara","en":"Dear (letter)"},{"id":"a220-14","k":"w","it":"Gentile signora","en":"Dear Madam"},{"id":"a220-15","k":"w","it":"Cari saluti","en":"Best wishes"},{"id":"a220-16","k":"w","it":"Un abbraccio","en":"Hugs"},{"id":"a220-17","k":"w","it":"Cordiali saluti","en":"Kind regards"},{"id":"a220-18","k":"w","it":"in allegato","en":"attached"},{"id":"a220-19","k":"w","it":"Spero di sentirti presto.","en":"Hope to hear from you soon."}]},{"id":"a221","title":"A2 · Character & emotions","order":59,"source":"core","cards":[{"id":"a221-01","k":"w","it":"generoso/-a","en":"generous"},{"id":"a221-02","k":"w","it":"egoista","en":"selfish","note":"same for m and f"},{"id":"a221-03","k":"w","it":"onesto/-a","en":"honest"},{"id":"a221-04","k":"w","it":"sincero/-a","en":"sincere"},{"id":"a221-05","k":"w","it":"paziente","en":"patient"},{"id":"a221-06","k":"w","it":"impaziente","en":"impatient"},{"id":"a221-07","k":"w","it":"curioso/-a","en":"curious"},{"id":"a221-08","k":"w","it":"coraggioso/-a","en":"brave"},{"id":"a221-09","k":"w","it":"ordinato/-a","en":"tidy, organised"},{"id":"a221-10","k":"w","it":"disordinato/-a","en":"messy"},{"id":"a221-11","k":"w","it":"socievole","en":"sociable"},{"id":"a221-12","k":"w","it":"estroverso/-a","en":"outgoing"},{"id":"a221-13","k":"w","it":"introverso/-a","en":"introverted"},{"id":"a221-14","k":"w","it":"spiritoso/-a","en":"witty"},{"id":"a221-15","k":"w","it":"testardo/-a","en":"stubborn"},{"id":"a221-16","k":"w","it":"geloso/-a","en":"jealous"},{"id":"a221-17","k":"w","it":"deluso/-a","en":"disappointed"},{"id":"a221-18","k":"w","it":"sorpreso/-a","en":"surprised"},{"id":"a221-19","k":"w","it":"emozionato/-a","en":"excited; moved"},{"id":"a221-20","k":"w","it":"orgoglioso/-a","en":"proud"},{"id":"a221-21","k":"w","it":"la gioia","en":"joy"},{"id":"a221-22","k":"w","it":"la tristezza","en":"sadness"},{"id":"a221-23","k":"w","it":"la rabbia","en":"anger"},{"id":"a221-24","k":"w","it":"la paura","en":"fear"},{"id":"a221-25","k":"w","it":"avere ragione","en":"to be right"},{"id":"a221-26","k":"w","it":"avere torto","en":"to be wrong"}]},{"id":"a222","title":"A2 · Past & future time","order":60,"source":"core","cards":[{"id":"a222-01","k":"w","it":"ieri sera","en":"last night"},{"id":"a222-02","k":"w","it":"l'altro ieri","en":"the day before yesterday"},{"id":"a222-03","k":"w","it":"la settimana scorsa","en":"last week"},{"id":"a222-04","k":"w","it":"il mese scorso","en":"last month"},{"id":"a222-05","k":"w","it":"l'anno scorso","en":"last year"},{"id":"a222-06","k":"w","it":"due giorni fa","en":"two days ago"},{"id":"a222-07","k":"w","it":"tempo fa","en":"a while ago"},{"id":"a222-08","k":"w","it":"da","en":"since; for (time)","note":"abito qui da tre anni"},{"id":"a222-09","k":"w","it":"la prossima settimana","en":"next week"},{"id":"a222-10","k":"w","it":"il mese prossimo","en":"next month"},{"id":"a222-11","k":"w","it":"fra due giorni","en":"in two days' time","note":"also: tra"},{"id":"a222-12","k":"w","it":"più tardi","en":"later"},{"id":"a222-13","k":"w","it":"subito","en":"immediately"},{"id":"a222-14","k":"w","it":"appena","en":"just; as soon as"},{"id":"a222-15","k":"w","it":"finalmente","en":"finally"},{"id":"a222-16","k":"w","it":"prima di","en":"before (doing)"},{"id":"a222-17","k":"w","it":"dopo che","en":"after"},{"id":"a222-18","k":"w","it":"mentre","en":"while"},{"id":"a222-19","k":"w","it":"durante","en":"during"},{"id":"a222-20","k":"w","it":"una volta","en":"once"},{"id":"a222-21","k":"w","it":"di nuovo","en":"again"},{"id":"a222-22","k":"w","it":"ormai","en":"by now"},{"id":"a222-23","k":"w","it":"nel frattempo","en":"in the meantime"},{"id":"a222-24","k":"w","it":"all'inizio","en":"at the beginning"},{"id":"a222-25","k":"w","it":"alla fine","en":"at the end"}]},{"id":"a223","title":"A2 · Linking words","order":61,"source":"core","cards":[{"id":"a223-01","k":"w","it":"però","en":"but, however"},{"id":"a223-02","k":"w","it":"invece","en":"instead; on the other hand"},{"id":"a223-03","k":"w","it":"oppure","en":"or (else)"},{"id":"a223-04","k":"w","it":"anzi","en":"on the contrary; actually"},{"id":"a223-05","k":"w","it":"infatti","en":"in fact, indeed"},{"id":"a223-06","k":"w","it":"così","en":"so, like this"},{"id":"a223-07","k":"w","it":"siccome","en":"since, as"},{"id":"a223-08","k":"w","it":"se","en":"if"},{"id":"a223-09","k":"w","it":"comunque","en":"anyway"},{"id":"a223-10","k":"w","it":"cioè","en":"that is, I mean"},{"id":"a223-11","k":"w","it":"per esempio","en":"for example"},{"id":"a223-12","k":"w","it":"prima di tutto","en":"first of all"},{"id":"a223-13","k":"w","it":"inoltre","en":"moreover"},{"id":"a223-14","k":"w","it":"per questo","en":"that's why"},{"id":"a223-15","k":"w","it":"anche se","en":"even though"},{"id":"a223-16","k":"w","it":"neanche","en":"not even; neither"},{"id":"a223-17","k":"w","it":"sia ... sia","en":"both ... and"},{"id":"a223-18","k":"w","it":"né ... né","en":"neither ... nor"}]},{"id":"a224","title":"A2 · Key verbs A2 (1)","order":62,"source":"core","cards":[{"id":"a224-01","k":"w","it":"accompagnare","en":"to accompany"},{"id":"a224-02","k":"w","it":"accorgersi","en":"to notice"},{"id":"a224-03","k":"w","it":"annullare","en":"to cancel"},{"id":"a224-04","k":"w","it":"appendere","en":"to hang (up)"},{"id":"a224-05","k":"w","it":"bastare","en":"to be enough"},{"id":"a224-06","k":"w","it":"bussare","en":"to knock"},{"id":"a224-07","k":"w","it":"cadere","en":"to fall"},{"id":"a224-08","k":"w","it":"correggere","en":"to correct"},{"id":"a224-09","k":"w","it":"crescere","en":"to grow (up)"},{"id":"a224-10","k":"w","it":"decidere","en":"to decide"},{"id":"a224-11","k":"w","it":"dipendere da","en":"to depend on"},{"id":"a224-12","k":"w","it":"discutere","en":"to discuss; to argue"},{"id":"a224-13","k":"w","it":"diventare","en":"to become"},{"id":"a224-14","k":"w","it":"funzionare","en":"to work (machine)"},{"id":"a224-15","k":"w","it":"guadagnare","en":"to earn"},{"id":"a224-16","k":"w","it":"immaginare","en":"to imagine"},{"id":"a224-17","k":"w","it":"indossare","en":"to wear"},{"id":"a224-18","k":"w","it":"lasciare","en":"to leave; to let"},{"id":"a224-19","k":"w","it":"morire","en":"to die"},{"id":"a224-20","k":"w","it":"nascere","en":"to be born"},{"id":"a224-21","k":"w","it":"nascondere","en":"to hide"},{"id":"a224-22","k":"w","it":"offrire","en":"to offer; to treat (pay for)"},{"id":"a224-23","k":"w","it":"ordinare","en":"to order"},{"id":"a224-24","k":"w","it":"organizzare","en":"to organise"},{"id":"a224-25","k":"w","it":"piangere","en":"to cry"}]},{"id":"a225","title":"A2 · Key verbs A2 (2)","order":63,"source":"core","cards":[{"id":"a225-01","k":"w","it":"prestare","en":"to lend"},{"id":"a225-02","k":"w","it":"promettere","en":"to promise"},{"id":"a225-03","k":"w","it":"raccontare","en":"to tell (a story)"},{"id":"a225-04","k":"w","it":"ridere","en":"to laugh"},{"id":"a225-05","k":"w","it":"riempire","en":"to fill"},{"id":"a225-06","k":"w","it":"ringraziare","en":"to thank"},{"id":"a225-07","k":"w","it":"riparare","en":"to repair"},{"id":"a225-08","k":"w","it":"risparmiare","en":"to save (money)"},{"id":"a225-09","k":"w","it":"riuscire a","en":"to manage to"},{"id":"a225-10","k":"w","it":"salutare","en":"to greet; to say goodbye"},{"id":"a225-11","k":"w","it":"scegliere","en":"to choose","note":"scelgo, scegli…"},{"id":"a225-12","k":"w","it":"scherzare","en":"to joke"},{"id":"a225-13","k":"w","it":"seguire","en":"to follow"},{"id":"a225-14","k":"w","it":"smettere di","en":"to stop (doing)"},{"id":"a225-15","k":"w","it":"sorridere","en":"to smile"},{"id":"a225-16","k":"w","it":"spendere","en":"to spend (money)"},{"id":"a225-17","k":"w","it":"spostare","en":"to move (something)"},{"id":"a225-18","k":"w","it":"succedere","en":"to happen"},{"id":"a225-19","k":"w","it":"svolgere","en":"to carry out"},{"id":"a225-20","k":"w","it":"tenere","en":"to hold; to keep","note":"tengo, tieni…"},{"id":"a225-21","k":"w","it":"tirare","en":"to pull"},{"id":"a225-22","k":"w","it":"spingere","en":"to push"},{"id":"a225-23","k":"w","it":"toccare","en":"to touch"},{"id":"a225-24","k":"w","it":"traslocare","en":"to move house"}]},{"id":"a226","title":"A2 · Useful adjectives A2","order":64,"source":"core","cards":[{"id":"a226-01","k":"w","it":"famoso/-a","en":"famous"},{"id":"a226-02","k":"w","it":"tipico/-a","en":"typical"},{"id":"a226-03","k":"w","it":"pericoloso/-a","en":"dangerous"},{"id":"a226-04","k":"w","it":"sicuro/-a","en":"safe; sure"},{"id":"a226-05","k":"w","it":"comodo/-a","en":"comfortable; convenient"},{"id":"a226-06","k":"w","it":"scomodo/-a","en":"uncomfortable"},{"id":"a226-07","k":"w","it":"rumoroso/-a","en":"noisy"},{"id":"a226-08","k":"w","it":"silenzioso/-a","en":"quiet, silent"},{"id":"a226-09","k":"w","it":"moderno/-a","en":"modern"},{"id":"a226-10","k":"w","it":"antico/-a","en":"ancient, antique"},{"id":"a226-11","k":"w","it":"pubblico/-a","en":"public"},{"id":"a226-12","k":"w","it":"privato/-a","en":"private"},{"id":"a226-13","k":"w","it":"pesante","en":"heavy"},{"id":"a226-14","k":"w","it":"leggero/-a","en":"light"},{"id":"a226-15","k":"w","it":"morbido/-a","en":"soft"},{"id":"a226-16","k":"w","it":"duro/-a","en":"hard"},{"id":"a226-17","k":"w","it":"profondo/-a","en":"deep"},{"id":"a226-18","k":"w","it":"gratis","en":"free (of charge)"},{"id":"a226-19","k":"w","it":"utile","en":"useful"},{"id":"a226-20","k":"w","it":"inutile","en":"useless"},{"id":"a226-21","k":"w","it":"necessario/-a","en":"necessary"},{"id":"a226-22","k":"w","it":"strano/-a","en":"strange"},{"id":"a226-23","k":"w","it":"diverso/-a","en":"different"},{"id":"a226-24","k":"w","it":"uguale","en":"the same, equal"}]},{"id":"b101","title":"B1 · Work & career","order":65,"source":"core","cards":[{"id":"b101-01","k":"w","it":"la carriera","en":"career"},{"id":"b101-02","k":"w","it":"la professione","en":"profession"},{"id":"b101-03","k":"w","it":"il mestiere","en":"trade, craft"},{"id":"b101-04","k":"w","it":"il posto di lavoro","en":"job, position; workplace"},{"id":"b101-05","k":"w","it":"cercare lavoro","en":"to look for work"},{"id":"b101-06","k":"w","it":"il colloquio di lavoro","en":"job interview"},{"id":"b101-07","k":"w","it":"il curriculum","en":"CV"},{"id":"b101-08","k":"w","it":"la candidatura","en":"application"},{"id":"b101-09","k":"w","it":"candidarsi","en":"to apply"},{"id":"b101-10","k":"w","it":"l'annuncio di lavoro","en":"job advert","note":"m"},{"id":"b101-11","k":"w","it":"l'esperienza","en":"experience","note":"f"},{"id":"b101-12","k":"w","it":"la formazione","en":"training, education"},{"id":"b101-13","k":"w","it":"lo stage","en":"internship","note":"also: il tirocinio"},{"id":"b101-14","k":"w","it":"il datore di lavoro","en":"employer"},{"id":"b101-15","k":"w","it":"il lavoratore","en":"worker","note":"f: la lavoratrice"},{"id":"b101-16","k":"w","it":"il sindacato","en":"trade union"},{"id":"b101-17","k":"w","it":"la promozione","en":"promotion"},{"id":"b101-18","k":"w","it":"dare le dimissioni","en":"to resign"},{"id":"b101-19","k":"w","it":"il pensionamento","en":"retirement"},{"id":"b101-20","k":"w","it":"la disoccupazione","en":"unemployment"},{"id":"b101-21","k":"w","it":"la busta paga","en":"payslip"},{"id":"b101-22","k":"w","it":"le tasse","en":"taxes"},{"id":"b101-23","k":"w","it":"il settore","en":"sector"},{"id":"b101-24","k":"w","it":"lo sviluppo","en":"development"},{"id":"b101-25","k":"w","it":"la responsabilità","en":"responsibility","note":"f"}]},{"id":"b102","title":"B1 · Business & meetings","order":66,"source":"core","cards":[{"id":"b102-01","k":"w","it":"l'impresa","en":"business, enterprise","note":"f"},{"id":"b102-02","k":"w","it":"la ditta","en":"firm"},{"id":"b102-03","k":"w","it":"la sede","en":"headquarters"},{"id":"b102-04","k":"w","it":"la filiale","en":"branch"},{"id":"b102-05","k":"w","it":"il fatturato","en":"turnover"},{"id":"b102-06","k":"w","it":"il bilancio","en":"budget; balance sheet"},{"id":"b102-07","k":"w","it":"il preventivo","en":"quote, estimate"},{"id":"b102-08","k":"w","it":"la fattura","en":"invoice"},{"id":"b102-09","k":"w","it":"l'ordine del giorno","en":"agenda","note":"m"},{"id":"b102-10","k":"w","it":"il verbale","en":"minutes (of a meeting)"},{"id":"b102-11","k":"w","it":"la proposta","en":"proposal"},{"id":"b102-12","k":"w","it":"la trattativa","en":"negotiation"},{"id":"b102-13","k":"w","it":"l'accordo","en":"agreement","note":"m"},{"id":"b102-14","k":"w","it":"rimandare","en":"to postpone"},{"id":"b102-15","k":"w","it":"anticipare","en":"to bring forward"},{"id":"b102-16","k":"w","it":"il risultato","en":"result"},{"id":"b102-17","k":"w","it":"l'obiettivo","en":"goal, target","note":"m"},{"id":"b102-18","k":"w","it":"la strategia","en":"strategy"},{"id":"b102-19","k":"w","it":"la concorrenza","en":"competition"},{"id":"b102-20","k":"w","it":"il prodotto","en":"product"},{"id":"b102-21","k":"w","it":"il servizio clienti","en":"customer service"},{"id":"b102-22","k":"w","it":"il reclamo","en":"complaint"},{"id":"b102-23","k":"w","it":"lavorare in team","en":"to work in a team"}]},{"id":"b103","title":"B1 · Money & finance","order":67,"source":"core","cards":[{"id":"b103-01","k":"w","it":"il denaro","en":"money (formal)"},{"id":"b103-02","k":"w","it":"il reddito","en":"income"},{"id":"b103-03","k":"w","it":"le spese","en":"expenses"},{"id":"b103-04","k":"w","it":"i risparmi","en":"savings"},{"id":"b103-05","k":"w","it":"il prestito","en":"loan"},{"id":"b103-06","k":"w","it":"il mutuo","en":"mortgage"},{"id":"b103-07","k":"w","it":"il debito","en":"debt"},{"id":"b103-08","k":"w","it":"il tasso d'interesse","en":"interest rate"},{"id":"b103-09","k":"w","it":"investire","en":"to invest"},{"id":"b103-10","k":"w","it":"la banca online","en":"online banking"},{"id":"b103-11","k":"w","it":"la carta prepagata","en":"prepaid card"},{"id":"b103-12","k":"w","it":"la bolletta","en":"bill (utilities)"},{"id":"b103-13","k":"w","it":"l'abbonamento","en":"subscription; season ticket","note":"m"},{"id":"b103-14","k":"w","it":"il costo della vita","en":"cost of living"},{"id":"b103-15","k":"w","it":"aumentare","en":"to rise, to increase"},{"id":"b103-16","k":"w","it":"diminuire","en":"to fall, to decrease"},{"id":"b103-17","k":"w","it":"il prezzo pieno","en":"full price"},{"id":"b103-18","k":"w","it":"a rate","en":"in instalments"},{"id":"b103-19","k":"w","it":"permettersi","en":"to afford"},{"id":"b103-20","k":"w","it":"fare economia","en":"to economise"},{"id":"b103-21","k":"w","it":"lo scontrino fiscale","en":"official receipt"}]},{"id":"b104","title":"B1 · Housing & renting","order":68,"source":"core","cards":[{"id":"b104-01","k":"w","it":"l'agenzia immobiliare","en":"estate agency","note":"f"},{"id":"b104-02","k":"w","it":"affittare","en":"to rent (out)"},{"id":"b104-03","k":"w","it":"prendere in affitto","en":"to rent (as a tenant)"},{"id":"b104-04","k":"w","it":"il proprietario","en":"owner, landlord","note":"f: la proprietaria"},{"id":"b104-05","k":"w","it":"l'inquilino","en":"tenant","note":"m; f: l'inquilina"},{"id":"b104-06","k":"w","it":"il contratto d'affitto","en":"rental contract"},{"id":"b104-07","k":"w","it":"la caparra","en":"deposit"},{"id":"b104-08","k":"w","it":"le spese condominiali","en":"service charges"},{"id":"b104-09","k":"w","it":"il condominio","en":"block of flats; residents"},{"id":"b104-10","k":"w","it":"il riscaldamento","en":"heating"},{"id":"b104-11","k":"w","it":"le utenze","en":"utilities"},{"id":"b104-12","k":"w","it":"arredato/-a","en":"furnished"},{"id":"b104-13","k":"w","it":"il monolocale","en":"studio flat"},{"id":"b104-14","k":"w","it":"il bilocale","en":"two-room flat"},{"id":"b104-15","k":"w","it":"il trasloco","en":"move (house)"},{"id":"b104-16","k":"w","it":"la periferia","en":"outskirts, suburbs"},{"id":"b104-17","k":"w","it":"il quartiere","en":"neighbourhood"},{"id":"b104-18","k":"w","it":"l'arredamento","en":"furnishings","note":"m"},{"id":"b104-19","k":"w","it":"ristrutturare","en":"to renovate"},{"id":"b104-20","k":"w","it":"la cantina","en":"cellar"},{"id":"b104-21","k":"w","it":"il garage","en":"garage"},{"id":"b104-22","k":"w","it":"il tetto","en":"roof"},{"id":"b104-23","k":"w","it":"luminoso/-a","en":"bright, full of light"},{"id":"b104-24","k":"w","it":"spazioso/-a","en":"spacious"}]},{"id":"b105","title":"B1 · Health & lifestyle","order":69,"source":"core","cards":[{"id":"b105-01","k":"w","it":"la salute","en":"health"},{"id":"b105-02","k":"w","it":"lo stile di vita","en":"lifestyle"},{"id":"b105-03","k":"w","it":"sano/-a","en":"healthy"},{"id":"b105-04","k":"w","it":"la dieta equilibrata","en":"balanced diet"},{"id":"b105-05","k":"w","it":"fare movimento","en":"to exercise"},{"id":"b105-06","k":"w","it":"il peso","en":"weight"},{"id":"b105-07","k":"w","it":"lo stress","en":"stress"},{"id":"b105-08","k":"w","it":"stressato/-a","en":"stressed"},{"id":"b105-09","k":"w","it":"rilassarsi","en":"to relax"},{"id":"b105-10","k":"w","it":"il sonno","en":"sleep"},{"id":"b105-11","k":"w","it":"l'insonnia","en":"insomnia","note":"f"},{"id":"b105-12","k":"w","it":"fumare","en":"to smoke"},{"id":"b105-13","k":"w","it":"smettere di fumare","en":"to quit smoking"},{"id":"b105-14","k":"w","it":"la malattia","en":"illness, disease"},{"id":"b105-15","k":"w","it":"la cura","en":"treatment, cure"},{"id":"b105-16","k":"w","it":"curare","en":"to treat; to take care of"},{"id":"b105-17","k":"w","it":"il ricovero","en":"hospital admission"},{"id":"b105-18","k":"w","it":"l'operazione","en":"operation","note":"f"},{"id":"b105-19","k":"w","it":"il chirurgo","en":"surgeon"},{"id":"b105-20","k":"w","it":"il pediatra","en":"paediatrician"},{"id":"b105-21","k":"w","it":"la prevenzione","en":"prevention"},{"id":"b105-22","k":"w","it":"il vaccino","en":"vaccine"},{"id":"b105-23","k":"w","it":"l'assistenza sanitaria","en":"healthcare","note":"f"},{"id":"b105-24","k":"w","it":"la tessera sanitaria","en":"health insurance card"},{"id":"b105-25","k":"w","it":"il benessere","en":"well-being"}]},{"id":"b106","title":"B1 · Environment","order":70,"source":"core","cards":[{"id":"b106-01","k":"w","it":"l'ambiente","en":"environment","note":"m"},{"id":"b106-02","k":"w","it":"l'inquinamento","en":"pollution","note":"m"},{"id":"b106-03","k":"w","it":"inquinare","en":"to pollute"},{"id":"b106-04","k":"w","it":"il riscaldamento globale","en":"global warming"},{"id":"b106-05","k":"w","it":"il cambiamento climatico","en":"climate change"},{"id":"b106-06","k":"w","it":"la raccolta differenziata","en":"separate waste collection"},{"id":"b106-07","k":"w","it":"riciclare","en":"to recycle"},{"id":"b106-08","k":"w","it":"i rifiuti","en":"waste"},{"id":"b106-09","k":"w","it":"la plastica","en":"plastic"},{"id":"b106-10","k":"w","it":"l'energia rinnovabile","en":"renewable energy","note":"f"},{"id":"b106-11","k":"w","it":"l'energia solare","en":"solar energy","note":"f"},{"id":"b106-12","k":"w","it":"risparmiare energia","en":"to save energy"},{"id":"b106-13","k":"w","it":"le risorse naturali","en":"natural resources"},{"id":"b106-14","k":"w","it":"la sostenibilità","en":"sustainability","note":"f"},{"id":"b106-15","k":"w","it":"sostenibile","en":"sustainable"},{"id":"b106-16","k":"w","it":"l'emissione","en":"emission","note":"f"},{"id":"b106-17","k":"w","it":"il traffico","en":"traffic"},{"id":"b106-18","k":"w","it":"i mezzi pubblici","en":"public transport"},{"id":"b106-19","k":"w","it":"proteggere","en":"to protect"},{"id":"b106-20","k":"w","it":"la siccità","en":"drought","note":"f"},{"id":"b106-21","k":"w","it":"l'alluvione","en":"flood","note":"f"},{"id":"b106-22","k":"w","it":"la specie","en":"species","note":"f; pl: le specie"},{"id":"b106-23","k":"w","it":"l'estinzione","en":"extinction","note":"f"},{"id":"b106-24","k":"w","it":"ecologico/-a","en":"ecological"}]},{"id":"b107","title":"B1 · Society & community","order":71,"source":"core","cards":[{"id":"b107-01","k":"w","it":"la società","en":"society","note":"f"},{"id":"b107-02","k":"w","it":"il cittadino","en":"citizen","note":"f: la cittadina"},{"id":"b107-03","k":"w","it":"la comunità","en":"community","note":"f"},{"id":"b107-04","k":"w","it":"la popolazione","en":"population"},{"id":"b107-05","k":"w","it":"l'abitante","en":"inhabitant","note":"m/f"},{"id":"b107-06","k":"w","it":"il comune","en":"town council; municipality"},{"id":"b107-07","k":"w","it":"il sindaco","en":"mayor"},{"id":"b107-08","k":"w","it":"il volontariato","en":"volunteering"},{"id":"b107-09","k":"w","it":"il/la volontario/-a","en":"volunteer"},{"id":"b107-10","k":"w","it":"l'associazione","en":"association, club","note":"f"},{"id":"b107-11","k":"w","it":"la generazione","en":"generation"},{"id":"b107-12","k":"w","it":"gli anziani","en":"the elderly"},{"id":"b107-13","k":"w","it":"i giovani","en":"young people"},{"id":"b107-14","k":"w","it":"la povertà","en":"poverty","note":"f"},{"id":"b107-15","k":"w","it":"la ricchezza","en":"wealth"},{"id":"b107-16","k":"w","it":"la disuguaglianza","en":"inequality"},{"id":"b107-17","k":"w","it":"l'integrazione","en":"integration","note":"f"},{"id":"b107-18","k":"w","it":"l'immigrazione","en":"immigration","note":"f"},{"id":"b107-19","k":"w","it":"la tradizione","en":"tradition"},{"id":"b107-20","k":"w","it":"il pregiudizio","en":"prejudice"},{"id":"b107-21","k":"w","it":"il rispetto","en":"respect"},{"id":"b107-22","k":"w","it":"la solidarietà","en":"solidarity","note":"f"},{"id":"b107-23","k":"w","it":"le pari opportunità","en":"equal opportunities"},{"id":"b107-24","k":"w","it":"la sicurezza","en":"safety; security"}]},{"id":"b108","title":"B1 · Institutions & public life","order":72,"source":"core","cards":[{"id":"b108-01","k":"w","it":"lo Stato","en":"the State"},{"id":"b108-02","k":"w","it":"il governo","en":"government"},{"id":"b108-03","k":"w","it":"il parlamento","en":"parliament"},{"id":"b108-04","k":"w","it":"la legge","en":"law"},{"id":"b108-05","k":"w","it":"la costituzione","en":"constitution"},{"id":"b108-06","k":"w","it":"le elezioni","en":"elections"},{"id":"b108-07","k":"w","it":"votare","en":"to vote"},{"id":"b108-08","k":"w","it":"il voto","en":"vote"},{"id":"b108-09","k":"w","it":"il partito","en":"(political) party"},{"id":"b108-10","k":"w","it":"il ministro","en":"minister"},{"id":"b108-11","k":"w","it":"il presidente","en":"president"},{"id":"b108-12","k":"w","it":"la regione","en":"region"},{"id":"b108-13","k":"w","it":"la provincia","en":"province"},{"id":"b108-14","k":"w","it":"il diritto","en":"right; law (subject)"},{"id":"b108-15","k":"w","it":"il dovere","en":"duty"},{"id":"b108-16","k":"w","it":"la democrazia","en":"democracy"},{"id":"b108-17","k":"w","it":"la libertà","en":"freedom","note":"f"},{"id":"b108-18","k":"w","it":"la giustizia","en":"justice"},{"id":"b108-19","k":"w","it":"il tribunale","en":"court"},{"id":"b108-20","k":"w","it":"la burocrazia","en":"bureaucracy"},{"id":"b108-21","k":"w","it":"l'ufficio anagrafe","en":"registry office","note":"m"},{"id":"b108-22","k":"w","it":"il permesso","en":"permit; permission"},{"id":"b108-23","k":"w","it":"il documento d'identità","en":"identity document"},{"id":"b108-24","k":"w","it":"la questura","en":"police headquarters"}]},{"id":"b109","title":"B1 · Media & news","order":73,"source":"core","cards":[{"id":"b109-01","k":"w","it":"i media","en":"the media"},{"id":"b109-02","k":"w","it":"la notizia","en":"piece of news"},{"id":"b109-03","k":"w","it":"le notizie","en":"the news"},{"id":"b109-04","k":"w","it":"il telegiornale","en":"TV news","note":"also: il TG"},{"id":"b109-05","k":"w","it":"il quotidiano","en":"daily newspaper"},{"id":"b109-06","k":"w","it":"il settimanale","en":"weekly (magazine)"},{"id":"b109-07","k":"w","it":"l'articolo","en":"article","note":"m"},{"id":"b109-08","k":"w","it":"il titolo","en":"headline; title"},{"id":"b109-09","k":"w","it":"l'intervista","en":"interview","note":"f"},{"id":"b109-10","k":"w","it":"intervistare","en":"to interview"},{"id":"b109-11","k":"w","it":"la pubblicità","en":"advertising; advert","note":"f"},{"id":"b109-12","k":"w","it":"il canale","en":"channel"},{"id":"b109-13","k":"w","it":"la trasmissione","en":"broadcast, programme"},{"id":"b109-14","k":"w","it":"trasmettere","en":"to broadcast"},{"id":"b109-15","k":"w","it":"in diretta","en":"live"},{"id":"b109-16","k":"w","it":"i social","en":"social media"},{"id":"b109-17","k":"w","it":"pubblicare","en":"to publish; to post"},{"id":"b109-18","k":"w","it":"condividere","en":"to share"},{"id":"b109-19","k":"w","it":"il commento","en":"comment"},{"id":"b109-20","k":"w","it":"la fonte","en":"source"},{"id":"b109-21","k":"w","it":"le fake news","en":"fake news"},{"id":"b109-22","k":"w","it":"informarsi","en":"to keep informed"},{"id":"b109-23","k":"w","it":"l'opinione pubblica","en":"public opinion","note":"f"}]},{"id":"b110","title":"B1 · Internet & digital life","order":74,"source":"core","cards":[{"id":"b110-01","k":"w","it":"il dispositivo","en":"device"},{"id":"b110-02","k":"w","it":"il sistema operativo","en":"operating system"},{"id":"b110-03","k":"w","it":"il software","en":"software"},{"id":"b110-04","k":"w","it":"aggiornare","en":"to update"},{"id":"b110-05","k":"w","it":"l'aggiornamento","en":"update","note":"m"},{"id":"b110-06","k":"w","it":"il file","en":"file"},{"id":"b110-07","k":"w","it":"la cartella","en":"folder"},{"id":"b110-08","k":"w","it":"allegare","en":"to attach"},{"id":"b110-09","k":"w","it":"l'allegato","en":"attachment","note":"m"},{"id":"b110-10","k":"w","it":"il collegamento","en":"link; connection"},{"id":"b110-11","k":"w","it":"connettersi","en":"to connect"},{"id":"b110-12","k":"w","it":"il profilo","en":"profile"},{"id":"b110-13","k":"w","it":"iscriversi","en":"to sign up"},{"id":"b110-14","k":"w","it":"accedere","en":"to log in"},{"id":"b110-15","k":"w","it":"il nome utente","en":"username"},{"id":"b110-16","k":"w","it":"la privacy","en":"privacy"},{"id":"b110-17","k":"w","it":"i dati personali","en":"personal data"},{"id":"b110-18","k":"w","it":"il virus","en":"virus"},{"id":"b110-19","k":"w","it":"l'hacker","en":"hacker","note":"m"},{"id":"b110-20","k":"w","it":"il backup","en":"backup"},{"id":"b110-21","k":"w","it":"la chiavetta USB","en":"USB stick"},{"id":"b110-22","k":"w","it":"lo streaming","en":"streaming"},{"id":"b110-23","k":"w","it":"il videogioco","en":"video game"},{"id":"b110-24","k":"w","it":"la videochiamata","en":"video call"}]},{"id":"b111","title":"B1 · University & learning","order":75,"source":"core","cards":[{"id":"b111-01","k":"w","it":"la facoltà","en":"faculty","note":"f"},{"id":"b111-02","k":"w","it":"iscriversi all'università","en":"to enrol at university"},{"id":"b111-03","k":"w","it":"la laurea","en":"degree"},{"id":"b111-04","k":"w","it":"laurearsi","en":"to graduate"},{"id":"b111-05","k":"w","it":"la tesi","en":"thesis","note":"f; pl: le tesi"},{"id":"b111-06","k":"w","it":"il corso di laurea","en":"degree course"},{"id":"b111-07","k":"w","it":"la borsa di studio","en":"scholarship"},{"id":"b111-08","k":"w","it":"le tasse universitarie","en":"tuition fees"},{"id":"b111-09","k":"w","it":"il semestre","en":"semester"},{"id":"b111-10","k":"w","it":"l'aula","en":"lecture hall; classroom","note":"f"},{"id":"b111-11","k":"w","it":"il/la docente","en":"lecturer"},{"id":"b111-12","k":"w","it":"lo studente fuori sede","en":"student living away from home"},{"id":"b111-13","k":"w","it":"la ricerca","en":"research; search"},{"id":"b111-14","k":"w","it":"il dottorato","en":"PhD"},{"id":"b111-15","k":"w","it":"il master","en":"master's degree"},{"id":"b111-16","k":"w","it":"la conoscenza","en":"knowledge"},{"id":"b111-17","k":"w","it":"l'apprendimento","en":"learning","note":"m"},{"id":"b111-18","k":"w","it":"la competenza","en":"skill, competence"},{"id":"b111-19","k":"w","it":"approfondire","en":"to go into depth"},{"id":"b111-20","k":"w","it":"memorizzare","en":"to memorise"},{"id":"b111-21","k":"w","it":"ripassare","en":"to revise"}]},{"id":"b112","title":"B1 · Arts & culture","order":76,"source":"core","cards":[{"id":"b112-01","k":"w","it":"l'arte","en":"art","note":"f"},{"id":"b112-02","k":"w","it":"l'opera d'arte","en":"work of art","note":"f"},{"id":"b112-03","k":"w","it":"il capolavoro","en":"masterpiece"},{"id":"b112-04","k":"w","it":"la scultura","en":"sculpture"},{"id":"b112-05","k":"w","it":"l'architettura","en":"architecture","note":"f"},{"id":"b112-06","k":"w","it":"il patrimonio culturale","en":"cultural heritage"},{"id":"b112-07","k":"w","it":"il restauro","en":"restoration"},{"id":"b112-08","k":"w","it":"la galleria","en":"gallery"},{"id":"b112-09","k":"w","it":"l'opera","en":"opera","note":"f"},{"id":"b112-10","k":"w","it":"il balletto","en":"ballet"},{"id":"b112-11","k":"w","it":"la colonna sonora","en":"soundtrack"},{"id":"b112-12","k":"w","it":"il festival","en":"festival"},{"id":"b112-13","k":"w","it":"la recensione","en":"review"},{"id":"b112-14","k":"w","it":"il premio","en":"prize, award"},{"id":"b112-15","k":"w","it":"la letteratura","en":"literature"},{"id":"b112-16","k":"w","it":"il racconto","en":"short story"},{"id":"b112-17","k":"w","it":"l'autore","en":"author","note":"m; f: l'autrice"},{"id":"b112-18","k":"w","it":"il personaggio","en":"character (in a story)"},{"id":"b112-19","k":"w","it":"il protagonista","en":"main character"},{"id":"b112-20","k":"w","it":"ambientato/-a a","en":"set in"},{"id":"b112-21","k":"w","it":"la cultura popolare","en":"popular culture"},{"id":"b112-22","k":"w","it":"il dialetto","en":"dialect"},{"id":"b112-23","k":"w","it":"le usanze","en":"customs"}]},{"id":"b113","title":"B1 · Travel: complaints & rights","order":77,"source":"core","cards":[{"id":"b113-01","k":"w","it":"il disservizio","en":"poor service"},{"id":"b113-02","k":"w","it":"lamentarsi","en":"to complain"},{"id":"b113-03","k":"w","it":"fare reclamo","en":"to make a complaint"},{"id":"b113-04","k":"w","it":"il rimborso","en":"refund"},{"id":"b113-05","k":"w","it":"rimborsare","en":"to refund"},{"id":"b113-06","k":"w","it":"il risarcimento","en":"compensation"},{"id":"b113-07","k":"w","it":"lo smarrimento del bagaglio","en":"lost luggage"},{"id":"b113-08","k":"w","it":"la coincidenza","en":"connection (transport)"},{"id":"b113-09","k":"w","it":"perdere la coincidenza","en":"to miss a connection"},{"id":"b113-10","k":"w","it":"la cancellazione","en":"cancellation"},{"id":"b113-11","k":"w","it":"l'overbooking","en":"overbooking","note":"m"},{"id":"b113-12","k":"w","it":"l'assicurazione di viaggio","en":"travel insurance","note":"f"},{"id":"b113-13","k":"w","it":"il viaggio organizzato","en":"package tour"},{"id":"b113-14","k":"w","it":"la guida turistica","en":"tour guide; guidebook"},{"id":"b113-15","k":"w","it":"l'escursione","en":"excursion","note":"f"},{"id":"b113-16","k":"w","it":"il soggiorno","en":"stay"},{"id":"b113-17","k":"w","it":"la meta","en":"destination"},{"id":"b113-18","k":"w","it":"l'alta stagione","en":"high season","note":"f"},{"id":"b113-19","k":"w","it":"la bassa stagione","en":"low season"},{"id":"b113-20","k":"w","it":"all inclusive","en":"all-inclusive"},{"id":"b113-21","k":"w","it":"il visto","en":"visa"},{"id":"b113-22","k":"w","it":"la dogana","en":"customs"},{"id":"b113-23","k":"w","it":"dichiarare","en":"to declare"}]},{"id":"b114","title":"B1 · Feelings & relationships","order":78,"source":"core","cards":[{"id":"b114-01","k":"w","it":"il sentimento","en":"feeling"},{"id":"b114-02","k":"w","it":"provare","en":"to feel (an emotion)"},{"id":"b114-03","k":"w","it":"la nostalgia","en":"homesickness, nostalgia"},{"id":"b114-04","k":"w","it":"la solitudine","en":"loneliness"},{"id":"b114-05","k":"w","it":"sentirsi solo/-a","en":"to feel lonely"},{"id":"b114-06","k":"w","it":"l'ansia","en":"anxiety","note":"f"},{"id":"b114-07","k":"w","it":"la vergogna","en":"shame; embarrassment"},{"id":"b114-08","k":"w","it":"vergognarsi","en":"to be ashamed"},{"id":"b114-09","k":"w","it":"l'invidia","en":"envy","note":"f"},{"id":"b114-10","k":"w","it":"la gelosia","en":"jealousy"},{"id":"b114-11","k":"w","it":"la gratitudine","en":"gratitude"},{"id":"b114-12","k":"w","it":"l'affetto","en":"affection","note":"m"},{"id":"b114-13","k":"w","it":"volere bene a","en":"to love (family, friends)"},{"id":"b114-14","k":"w","it":"il legame","en":"bond"},{"id":"b114-15","k":"w","it":"la coppia","en":"couple"},{"id":"b114-16","k":"w","it":"il/la partner","en":"partner"},{"id":"b114-17","k":"w","it":"la convivenza","en":"living together"},{"id":"b114-18","k":"w","it":"convivere","en":"to live together"},{"id":"b114-19","k":"w","it":"il divorzio","en":"divorce"},{"id":"b114-20","k":"w","it":"la separazione","en":"separation"},{"id":"b114-21","k":"w","it":"crescere i figli","en":"to raise children"},{"id":"b114-22","k":"w","it":"sostenere","en":"to support"},{"id":"b114-23","k":"w","it":"il conflitto","en":"conflict"},{"id":"b114-24","k":"w","it":"chiedere scusa","en":"to apologise"},{"id":"b114-25","k":"w","it":"perdonare","en":"to forgive"}]},{"id":"b115","title":"B1 · Opinions & discussion","order":79,"source":"core","cards":[{"id":"b115-01","k":"w","it":"Penso che...","en":"I think that..."},{"id":"b115-02","k":"w","it":"Credo che...","en":"I believe that..."},{"id":"b115-03","k":"w","it":"Sono d'accordo.","en":"I agree."},{"id":"b115-04","k":"w","it":"Non sono d'accordo.","en":"I disagree."},{"id":"b115-05","k":"w","it":"Hai ragione.","en":"You're right."},{"id":"b115-06","k":"w","it":"Dipende.","en":"It depends."},{"id":"b115-07","k":"w","it":"Da un lato... dall'altro...","en":"On the one hand... on the other..."},{"id":"b115-08","k":"w","it":"il vantaggio","en":"advantage"},{"id":"b115-09","k":"w","it":"lo svantaggio","en":"disadvantage"},{"id":"b115-10","k":"w","it":"il punto di vista","en":"point of view"},{"id":"b115-11","k":"w","it":"l'argomento","en":"topic; argument","note":"m"},{"id":"b115-12","k":"w","it":"la discussione","en":"discussion"},{"id":"b115-13","k":"w","it":"convincere","en":"to convince"},{"id":"b115-14","k":"w","it":"sostenere che","en":"to argue that"},{"id":"b115-15","k":"w","it":"ammettere","en":"to admit"},{"id":"b115-16","k":"w","it":"proporre","en":"to propose"},{"id":"b115-17","k":"w","it":"la soluzione","en":"solution"},{"id":"b115-18","k":"w","it":"In effetti...","en":"Actually, indeed..."},{"id":"b115-19","k":"w","it":"Per quanto riguarda...","en":"As far as ... is concerned"},{"id":"b115-20","k":"w","it":"Mi sembra che...","en":"It seems to me that..."},{"id":"b115-21","k":"w","it":"Sono convinto/-a che...","en":"I'm convinced that..."},{"id":"b115-22","k":"w","it":"È vero, però...","en":"That's true, but..."},{"id":"b115-23","k":"w","it":"Non è detto.","en":"Not necessarily."}]},{"id":"b116","title":"B1 · Linking words B1","order":80,"source":"core","cards":[{"id":"b116-01","k":"w","it":"tuttavia","en":"however"},{"id":"b116-02","k":"w","it":"nonostante","en":"despite"},{"id":"b116-03","k":"w","it":"benché","en":"although"},{"id":"b116-04","k":"w","it":"sebbene","en":"although"},{"id":"b116-05","k":"w","it":"affinché","en":"so that"},{"id":"b116-06","k":"w","it":"purché","en":"provided that"},{"id":"b116-07","k":"w","it":"dunque","en":"so, therefore"},{"id":"b116-08","k":"w","it":"perciò","en":"that's why"},{"id":"b116-09","k":"w","it":"infine","en":"finally"},{"id":"b116-10","k":"w","it":"in conclusione","en":"in conclusion"},{"id":"b116-11","k":"w","it":"innanzitutto","en":"first of all"},{"id":"b116-12","k":"w","it":"in realtà","en":"in reality, actually"},{"id":"b116-13","k":"w","it":"ad esempio","en":"for example"},{"id":"b116-14","k":"w","it":"eppure","en":"and yet"},{"id":"b116-15","k":"w","it":"altrimenti","en":"otherwise"},{"id":"b116-16","k":"w","it":"appunto","en":"precisely"},{"id":"b116-17","k":"w","it":"a proposito","en":"by the way"},{"id":"b116-18","k":"w","it":"in ogni caso","en":"in any case"},{"id":"b116-19","k":"w","it":"di conseguenza","en":"as a result"},{"id":"b116-20","k":"w","it":"grazie a","en":"thanks to"},{"id":"b116-21","k":"w","it":"a causa di","en":"because of"},{"id":"b116-22","k":"w","it":"nel caso in cui","en":"in case"}]},{"id":"b117","title":"B1 · Abstract nouns","order":81,"source":"core","cards":[{"id":"b117-01","k":"w","it":"la possibilità","en":"possibility","note":"f"},{"id":"b117-02","k":"w","it":"la necessità","en":"need","note":"f"},{"id":"b117-03","k":"w","it":"la difficoltà","en":"difficulty","note":"f"},{"id":"b117-04","k":"w","it":"l'occasione","en":"opportunity","note":"f"},{"id":"b117-05","k":"w","it":"la scelta","en":"choice"},{"id":"b117-06","k":"w","it":"la decisione","en":"decision"},{"id":"b117-07","k":"w","it":"lo scopo","en":"aim, purpose"},{"id":"b117-08","k":"w","it":"il motivo","en":"reason"},{"id":"b117-09","k":"w","it":"la causa","en":"cause"},{"id":"b117-10","k":"w","it":"l'effetto","en":"effect","note":"m"},{"id":"b117-11","k":"w","it":"la conseguenza","en":"consequence"},{"id":"b117-12","k":"w","it":"il cambiamento","en":"change"},{"id":"b117-13","k":"w","it":"il miglioramento","en":"improvement"},{"id":"b117-14","k":"w","it":"il successo","en":"success"},{"id":"b117-15","k":"w","it":"il fallimento","en":"failure"},{"id":"b117-16","k":"w","it":"il rischio","en":"risk"},{"id":"b117-17","k":"w","it":"il dubbio","en":"doubt"},{"id":"b117-18","k":"w","it":"la verità","en":"truth","note":"f"},{"id":"b117-19","k":"w","it":"l'errore","en":"mistake","note":"m"},{"id":"b117-20","k":"w","it":"il desiderio","en":"wish, desire"},{"id":"b117-21","k":"w","it":"il sogno","en":"dream"},{"id":"b117-22","k":"w","it":"l'abitudine","en":"habit","note":"f"},{"id":"b117-23","k":"w","it":"la qualità","en":"quality","note":"f"},{"id":"b117-24","k":"w","it":"la quantità","en":"quantity","note":"f"}]},{"id":"b118","title":"B1 · Key verbs B1 (1)","order":82,"source":"core","cards":[{"id":"b118-01","k":"w","it":"affrontare","en":"to face, to tackle"},{"id":"b118-02","k":"w","it":"avvertire","en":"to warn; to notice"},{"id":"b118-03","k":"w","it":"chiarire","en":"to clarify"},{"id":"b118-04","k":"w","it":"confrontare","en":"to compare"},{"id":"b118-05","k":"w","it":"considerare","en":"to consider"},{"id":"b118-06","k":"w","it":"contare su","en":"to count on"},{"id":"b118-07","k":"w","it":"contribuire","en":"to contribute"},{"id":"b118-08","k":"w","it":"dimostrare","en":"to show, to prove"},{"id":"b118-09","k":"w","it":"distinguere","en":"to distinguish"},{"id":"b118-10","k":"w","it":"eliminare","en":"to eliminate"},{"id":"b118-11","k":"w","it":"esprimere","en":"to express"},{"id":"b118-12","k":"w","it":"evitare","en":"to avoid"},{"id":"b118-13","k":"w","it":"fingere","en":"to pretend"},{"id":"b118-14","k":"w","it":"garantire","en":"to guarantee"},{"id":"b118-15","k":"w","it":"impedire","en":"to prevent"},{"id":"b118-16","k":"w","it":"indicare","en":"to point out"},{"id":"b118-17","k":"w","it":"mantenere","en":"to keep; to support (financially)"},{"id":"b118-18","k":"w","it":"notare","en":"to notice"},{"id":"b118-19","k":"w","it":"ottenere","en":"to obtain"},{"id":"b118-20","k":"w","it":"permettere","en":"to allow"},{"id":"b118-21","k":"w","it":"prevedere","en":"to foresee"},{"id":"b118-22","k":"w","it":"raggiungere","en":"to reach"}]},{"id":"b119","title":"B1 · Key verbs B1 (2)","order":83,"source":"core","cards":[{"id":"b119-01","k":"w","it":"realizzare","en":"to carry out; to realise (a dream)"},{"id":"b119-02","k":"w","it":"rendersi conto","en":"to realise"},{"id":"b119-03","k":"w","it":"resistere","en":"to resist"},{"id":"b119-04","k":"w","it":"rinunciare a","en":"to give up"},{"id":"b119-05","k":"w","it":"risolvere","en":"to solve"},{"id":"b119-06","k":"w","it":"rispettare","en":"to respect"},{"id":"b119-07","k":"w","it":"scoprire","en":"to discover"},{"id":"b119-08","k":"w","it":"sopportare","en":"to bear, to stand"},{"id":"b119-09","k":"w","it":"sostituire","en":"to replace"},{"id":"b119-10","k":"w","it":"sottolineare","en":"to underline, to stress"},{"id":"b119-11","k":"w","it":"sviluppare","en":"to develop"},{"id":"b119-12","k":"w","it":"trascurare","en":"to neglect"},{"id":"b119-13","k":"w","it":"valutare","en":"to evaluate"},{"id":"b119-14","k":"w","it":"venire a sapere","en":"to find out"},{"id":"b119-15","k":"w","it":"fare a meno di","en":"to do without"},{"id":"b119-16","k":"w","it":"tenere conto di","en":"to take into account"},{"id":"b119-17","k":"w","it":"avere bisogno di","en":"to need"},{"id":"b119-18","k":"w","it":"fare finta di","en":"to pretend to"},{"id":"b119-19","k":"w","it":"mettersi d'accordo","en":"to come to an agreement"},{"id":"b119-20","k":"w","it":"farcela","en":"to manage, to make it"},{"id":"b119-21","k":"w","it":"andarsene","en":"to go away"},{"id":"b119-22","k":"w","it":"volerci","en":"to take (time)","note":"ci vogliono due ore"},{"id":"b119-23","k":"w","it":"metterci","en":"to take (someone) time","note":"ci metto un'ora"},{"id":"b119-24","k":"w","it":"cavarsela","en":"to get by"}]},{"id":"b120","title":"B1 · Everyday expressions","order":84,"source":"core","cards":[{"id":"b120-01","k":"w","it":"In bocca al lupo!","en":"Good luck!","note":"reply: Crepi!"},{"id":"b120-02","k":"w","it":"Che ne dici?","en":"What do you think?"},{"id":"b120-03","k":"w","it":"Non vedo l'ora!","en":"I can't wait!"},{"id":"b120-04","k":"w","it":"Ne vale la pena.","en":"It's worth it."},{"id":"b120-05","k":"w","it":"Non fa niente.","en":"It doesn't matter."},{"id":"b120-06","k":"w","it":"Meno male!","en":"Thank goodness!"},{"id":"b120-07","k":"w","it":"Magari!","en":"I wish!; If only!"},{"id":"b120-08","k":"w","it":"Boh!","en":"Who knows!"},{"id":"b120-09","k":"w","it":"Dai!","en":"Come on!"},{"id":"b120-10","k":"w","it":"Figurati!","en":"Don't mention it!"},{"id":"b120-11","k":"w","it":"Mi raccomando!","en":"Please make sure!"},{"id":"b120-12","k":"w","it":"Che ne so!","en":"How should I know!"},{"id":"b120-13","k":"w","it":"Ci mancherebbe!","en":"Not at all!; Of course!"},{"id":"b120-14","k":"w","it":"fare due chiacchiere","en":"to have a chat"},{"id":"b120-15","k":"w","it":"essere al verde","en":"to be broke"},{"id":"b120-16","k":"w","it":"costare un occhio della testa","en":"to cost an arm and a leg"},{"id":"b120-17","k":"w","it":"avere la testa tra le nuvole","en":"to have your head in the clouds"},{"id":"b120-18","k":"w","it":"prendere in giro","en":"to make fun of"},{"id":"b120-19","k":"w","it":"in fretta","en":"in a hurry"},{"id":"b120-20","k":"w","it":"di corsa","en":"in a rush"},{"id":"b120-21","k":"w","it":"a dire il vero","en":"to be honest"},{"id":"b120-22","k":"w","it":"per caso","en":"by chance"},{"id":"b120-23","k":"w","it":"sul serio","en":"seriously"},{"id":"b120-24","k":"w","it":"alla fine dei conti","en":"at the end of the day"},{"id":"b120-25","k":"w","it":"Pazienza!","en":"Oh well!"}]}];
+/* Stand-in for the claude.ai database: the word decks are built in, progress lives in this browser's localStorage. */
+(()=>{
+const NS='italiano-cards:';
+const decks=new Map(DECKS.map(d=>['decks/'+d.id,{title:d.title,order:d.order,source:d.source,cards:d.cards}]));
+const mem={};
+let storageOk=true;
+try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(NS)){try{mem[k.slice(NS.length)]=JSON.parse(localStorage.getItem(k))}catch(e){}}}}catch(e){storageOk=false}
+const get=p=>decks.has(p)?decks.get(p):mem[p];
+const keys=()=>[...decks.keys(),...Object.keys(mem)];
+const listeners=new Set();
+let queued=false;
+const notify=()=>{if(queued)return;queued=true;setTimeout(()=>{queued=false;listeners.forEach(f=>f())},0)};
+const snap=(id,data)=>({id,exists:data!==undefined,data:()=>data,metadata:{fromCache:false,hasPendingWrites:false}});
+const parent=p=>p.split('/').slice(0,-1).join('/');
+function q(coll,filters=[],order=null,lim=null){return{
+  where(f,op,v){return q(coll,[...filters,[f,op,v]],order,lim)},
+  orderBy(f,d='asc'){return q(coll,filters,[f,d],lim)},
+  limit(n){return q(coll,filters,order,n)},
+  run(){
+    let docs=keys().filter(p=>parent(p)===coll).sort().map(p=>({p,id:p.split('/').pop(),d:get(p)}));
+    for(const [f,op,v] of filters)docs=docs.filter(x=>x.d&&(op==='>='?x.d[f]>=v:op==='<='?x.d[f]<=v:x.d[f]===v));
+    if(order)docs.sort((a,b)=>{const x=a.d[order[0]],y=b.d[order[0]];return (x<y?-1:x>y?1:0)*(order[1]==='desc'?-1:1)});
+    if(lim)docs=docs.slice(0,lim);
+    return docs;
+  },
+  async get(){const docs=this.run();return{docs:docs.map(x=>snap(x.id,x.d)),size:docs.length,empty:!docs.length,metadata:{fromCache:false}}},
+  onSnapshot(next){
+    let prev=new Map();
+    const fire=()=>{
+      const docs=this.run(),ch=[],cur=new Map(docs.map(x=>[x.p,x]));
+      for(const x of docs){if(!prev.has(x.p))ch.push({type:'added',doc:snap(x.id,x.d)});else if(prev.get(x.p)!==x.d)ch.push({type:'modified',doc:snap(x.id,x.d)})}
+      for(const [p,d] of prev)if(!cur.has(p))ch.push({type:'removed',doc:snap(p.split('/').pop(),d)});
+      prev=new Map(docs.map(x=>[x.p,x.d]));
+      next({docs:docs.map(x=>snap(x.id,x.d)),size:docs.length,empty:!docs.length,docChanges:()=>ch,metadata:{fromCache:false,hasPendingWrites:false}});
+    };
+    listeners.add(fire);setTimeout(fire,0);return()=>listeners.delete(fire);
+  }
+}}
+const db={
+  collection:c=>q(c),
+  doc:p=>({path:p,
+    async get(){return snap(p.split('/').pop(),get(p))},
+    async set(d){
+      if(decks.has(p))return;
+      const v=JSON.parse(JSON.stringify(d));mem[p]=v;
+      try{localStorage.setItem(NS+p,JSON.stringify(v))}catch(e){storageOk=false;notify();throw {code:'storage_full'}}
+      notify();
+    },
+    async delete(){delete mem[p];try{localStorage.removeItem(NS+p)}catch(e){}notify()},
+    onSnapshot(next){const fire=()=>next(snap(p.split('/').pop(),get(p)));listeners.add(fire);setTimeout(fire,0);return()=>listeners.delete(fire)}
+  })
+};
+window.claude={use:async n=>n==='db'?db:null};
+window.__italianoReset=()=>{try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(NS))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+window.__italianoStorageOk=()=>storageOk;
+})();
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dstr(new Date());
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return dstr(new Date(y,m-1,d+n))};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const IV=[0,1,2,4,8,16,32,64];
+const LEARNED=4, PROD=2;
+
+const S={decks:[],cards:[],byId:new Map(),byDeck:new Map(),prog:new Map(),days:new Map(),settings:{newPerDay:25,skip:[],first:[]},report:null,got:{decks:false,prog:false}};
+const openD=new Set();
+let db=null,tts=null,sess=null,filter='all',showAll=false,raf=0;
+
+const LAB={learned:'Learned',learning:'In progress',new:'Not started',skipped:'Skipped'};
+const arr=v=>Array.isArray(v)?v.map(String):[];
+function skipped(id){return arr(S.settings.skip).includes(String(id))}
+function stat(c){const p=S.prog.get(c.id);if(!p)return skipped(c.deck)?'skipped':'new';return (p.box||0)>=LEARNED?'learned':'learning'}
+function counts(){const c={learned:0,learning:0,new:0,skipped:0};for(const k of S.cards)c[stat(k)]++;return c}
+function show(v){for(const id of ['vLoad','vStart','vCard','vDone'])$(id).hidden=id!==v}
+function warn(t){const w=$('warn');w.textContent=t;w.hidden=!t}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function isPractice(d){return d.source==='practice'}
+function lessonTag(c){return c.l===undefined||c.l===null||c.l===''?'':' · '+(c.k==='g'?'grammar':/^[ABC][12]$/.test(String(c.l))?String(c.l):'lesson '+c.l)}
+function cardKey(it){return String(it||'').toLowerCase().replace(/[\u2019`\u00b4]/g,"'").replace(/\([^)]*\)/g,'').replace(/^\s*(?:(?:il|lo|la|i|gli|le|un|uno|una)\s+|l'|un')/,'').replace(/[\s?!.,\u2026]+$/,'').replace(/\s+/g,' ').trim()}
+
+function rebuildCards(){
+  S.decks.sort((a,b)=>(a.order??99)-(b.order??99)||String(a.id).localeCompare(String(b.id)));
+  S.cards=[];S.byId=new Map();S.byDeck=new Map();
+  /* extra topic decks (source "core") leave out words that a course deck already teaches */
+  const own=new Set();
+  for(const d of S.decks)if(d.source!=='core')for(const c of (Array.isArray(d.cards)?d.cards:[]))if(c&&c.k!=='g')own.add(cardKey(c.it));
+  for(const d of S.decks){
+    const list=[];S.byDeck.set(d.id,list);
+    (Array.isArray(d.cards)?d.cards:[]).forEach((c,i)=>{
+      if(!c||!c.id||S.byId.has(c.id))return;
+      if(d.source==='core'&&own.has(cardKey(c.it))&&!S.prog.has(c.id))return;
+      const card={...c,deck:d.id,chunk:String(d.title||d.id),practice:isPractice(d),idx:i};
+      S.cards.push(card);S.byId.set(c.id,card);list.push(card);
+    });
+  }
+}
+function newLeft(){const t=S.days.get(today());return Math.max(0,(Number(S.settings.newPerDay)||25)-((t&&t.newSeen)||0))}
+function dueCards(){const t=today();return S.cards.filter(c=>{const p=S.prog.get(c.id);return p&&p.due&&p.due<=t})}
+/* order in which decks hand out new cards: practice, then "Learn next" picks, then the rest; skipped decks never */
+function deckRank(d){const first=arr(S.settings.first);return isPractice(d)?[0,d.order??0]:first.includes(String(d.id))?[1,first.indexOf(String(d.id))]:[2,d.order??99]}
+function deckSeq(){return S.decks.filter(d=>!skipped(d.id)).map(d=>({d,r:deckRank(d)})).sort((a,b)=>a.r[0]-b.r[0]||a.r[1]-b.r[1]||String(a.d.id).localeCompare(String(b.d.id))).map(x=>x.d)}
+function unseen(){const out=[];for(const d of deckSeq())for(const c of S.byDeck.get(d.id)||[])if(!S.prog.has(c.id))out.push(c);return out}
+function setDeck(act,id){
+  const skip=arr(S.settings.skip).filter(x=>x!==id),first=arr(S.settings.first).filter(x=>x!==id);
+  if(act==='skip')skip.push(id);
+  if(act==='first')first.unshift(id);
+  S.settings={...S.settings,skip,first};
+  save('meta/settings',S.settings);schedule();
+}
+
+/* ---------- saving ---------- */
+const pend=new Map(),busy=new Set();
+function save(path,data){if(!db)return;pend.set(path,data);if(!busy.has(path))flush(path)}
+async function flush(path){
+  busy.add(path);
+  while(pend.has(path)){
+    const d=pend.get(path);pend.delete(path);
+    for(let a=0;a<2;a++){
+      try{await db.doc(path).set(d);warn('');break}
+      catch(e){
+        const code=e&&e.code;
+        if(code==='unavailable'&&a===0){await sleep(700+Math.random()*900);continue}
+        warn(code==='invalid_argument'?'This view can’t save progress. Open the page as its owner to keep your results.':'Couldn’t save your last answer ('+(code||'error')+'). It will be retried with your next answer.');
+        if(!pend.has(path)&&code!=='invalid_argument')pend.set(path,d);
+        busy.delete(path);return;
+      }
+    }
+  }
+  busy.delete(path);
+}
+
+/* ---------- study ---------- */
+const MODES={flip:'Flip',choice:'Choose',type:'Type',mix:'Mix'};
+const MODE_HINT={flip:'See the card, reveal the answer, then rate yourself.',choice:'Pick the right answer out of four. It is checked for you.',type:'Type the Italian (gaps and English → Italian). Meanings are multiple choice.',mix:'New cards start as multiple choice; once you know them, you type them.'};
+function mode(){const m=S.settings.mode;return MODES[m]?m:'flip'}
+function startSession(){
+  const due=shuffle(dueCards());
+  const nw=unseen().slice(0,newLeft());
+  const q=[];let i=0,j=0;
+  while(i<due.length||j<nw.length){if(i<due.length)q.push(due[i++].id);if(i<due.length)q.push(due[i++].id);if(j<nw.length)q.push(nw[j++].id)}
+  if(!q.length)return;
+  sess={queue:q,done:0,good:0,again:0,startLearned:counts().learned,cur:null,shown:false,prod:false,kind:'flip',ok:null,right:'',opts:[]};
+  show('vCard');nextCard();
+}
+function cardKind(c,p){
+  const m=mode(),box=(p&&p.box)||0,prod=c.k!=='g'&&box>=PROD;
+  if(m==='flip')return 'flip';
+  if(m==='choice')return 'choice';
+  if(m==='type')return (c.k==='g'||prod)?'type':'choice';
+  if(!p||box===0)return 'choice';
+  return (c.k==='g'||prod)?'type':'choice';
+}
+function nextCard(){
+  if(!sess)return;
+  while(sess.queue.length&&!S.byId.has(sess.queue[0]))sess.queue.shift();
+  if(!sess.queue.length){finish();return}
+  const c=S.byId.get(sess.queue[0]);
+  const p=S.prog.get(c.id);
+  dropFocus();
+  sess.cur=c;sess.shown=false;sess.ok=null;
+  sess.prod=c.k!=='g'&&((p&&p.box)||0)>=PROD;
+  sess.kind=cardKind(c,p);
+  sess.right=String(sess.prod?c.it:c.en);
+  const K=sess.kind;
+  $('cAsk').textContent=c.k==='g'?(K==='type'?'Type the missing word':K==='choice'?'Pick the missing word':'Fill the gap'):sess.prod?(K==='type'?'Type it in Italian':K==='choice'?'Pick the Italian':'Say it in Italian'):(K==='choice'?'Pick the meaning':'What does it mean?');
+  setText($('cFront'),sess.prod?c.en:c.it,c.k==='g');
+  $('cFront').lang=sess.prod?'en':'it';
+  setText($('cAns'),sess.right,sess.prod||c.k==='g');
+  $('cAns').lang=sess.prod||c.k==='g'?'it':'en';
+  setText($('cNote'),c.note||'',true);
+  $('cNote').hidden=!c.note;
+  const full=c.k==='g'&&c.s&&clean(c.s)!==clean(c.en)?c.s:'';
+  setText($('cFull'),full,true);$('cFull').hidden=!full;
+  $('cTr').hidden=true;$('cTr').textContent='';$('trBtn').hidden=true;
+  hideGloss();
+  $('cChunk').textContent=c.chunk+lessonTag(c);
+  const left=sess.queue.length;
+  $('cCount').textContent=left+' left';
+  $('cBar').style.width=Math.round(100*sess.done/(sess.done+left))+'%';
+  $('verdict').hidden=true;$('cBack').hidden=true;$('grades').hidden=true;$('cont').hidden=true;
+  $('show').hidden=K!=='flip';$('opts').hidden=K!=='choice';$('typeBox').hidden=K!=='type';
+  $('face').style.cursor=K==='flip'?'pointer':'default';
+  if(K==='choice')buildOptions(c);
+  if(K==='type'){$('typeBox').querySelector('button').hidden=false;const i=$('typeIn');i.value='';i.disabled=false;i.placeholder=c.k==='g'?'Missing word':'In Italian';try{i.focus({preventScroll:true})}catch(e){}}
+  updateSay();
+  if(S.settings.autoSay&&!sess.prod&&c.k!=='g')say();
+}
+function afterAnswer(){
+  const c=sess.cur;
+  if(c.k!=='g'&&!sess.prod)setText($('cFront'),c.it,true);
+  updateAI();
+}
+function dropFocus(){const a=document.activeElement;if(a&&a!==document.body&&a.closest&&a.closest('#stage'))a.blur()}
+function ivLabel(b){const n=IV[b];return n===1?'tomorrow':'in '+n+' days'}
+function reveal(){
+  if(!sess||sess.shown||sess.kind!=='flip')return;
+  sess.shown=true;dropFocus();
+  const b=(S.prog.get(sess.cur.id)||{}).box||0;
+  $('gGood').textContent=ivLabel(Math.min(b+1,7));
+  $('gEasy').textContent=ivLabel(Math.min(b+2,7));
+  $('cBack').hidden=false;$('show').hidden=true;$('grades').hidden=false;
+  afterAnswer();
+  updateSay();
+  if(S.settings.autoSay&&(sess.prod||sess.cur.k==='g'))say();
+}
+
+/* tap a word for its meaning */
+let DICT=new Map(),FORMS=new Map(),ai=null;
+const dk=s=>String(s).toLowerCase().replace(/[\u2019`\u00b4]/g,"'").trim();
+const ARTW=/^(?:(?:il|lo|la|i|gli|le|un|uno|una)\s+|(?:l'|un'))/i;
+function inflect(w){
+  const m=w.match(/^(.*?)(co|go|ca|ga|io|o|a|e)$/);if(!m||m[1].length<2)return [];
+  const st=m[1],e=m[2];
+  if(e==='co'||e==='go')return [st+e[0]+'a',st+e[0]+'hi',st+e[0]+'i',st+e[0]+'he'];
+  if(e==='ca'||e==='ga')return [st+e[0]+'he',st+e[0]+'o',st+e[0]+'hi'];
+  if(e==='io')return [st+'i',st+'ia',st+'ie'];
+  if(e==='o')return [st+'i',st+'a',st+'e'];
+  if(e==='a')return [st+'e',st+'i',st+'o'];
+  return [st+'i'];
+}
+function buildDict(){
+  DICT=new Map();FORMS=new Map();S.it2en=new Map();S.en2it=new Map();
+  const add=(k,c)=>{k=dk(k);if(!k)return;let a=DICT.get(k);if(!a)DICT.set(k,a=[]);if(!a.includes(c))a.push(c)};
+  const later=[];
+  for(const c of S.cards){
+    if(c.k==='g'){const key=verbKey(c.it),ans=low(c.en);if(/(are|ere|ire)$/.test(key)&&ans&&!/\s/.test(ans)&&!FORMS.has(ans))FORMS.set(ans,key);continue}
+    S.it2en.set(low(c.it),c.en);S.en2it.set(low(c.en),c.it);
+    const raw=String(c.it).replace(/[\u2019`\u00b4]/g,"'").replace(/\([^)]*\)/g,' ').replace(/[\u2026?!.,]/g,' ').replace(/^\s*(il|lo|la|l')\/(il|lo|la|l')\s+/i,'');
+    let base='';
+    for(let a of raw.split(/\s*\/\s*/)){
+      a=a.trim();if(!a)continue;
+      if(a.startsWith('-')){if(base)add(base.replace(/[oaie]$/,'')+a.slice(1),c);continue}
+      const n=a.replace(ARTW,'').trim();if(!n)continue;
+      add(n,c);base=n;
+      if(!/\s/.test(n))later.push([n,c]);
+    }
+  }
+  for(const [n,c] of later)for(const f of inflect(dk(n)))if(!DICT.has(f))add(f,c);
+}
+function candidates(t){
+  const out=[t];
+  const s=t.replace(/^(?:dell'|all'|dall'|nell'|sull'|quell'|l'|un'|c'|d')/,'');
+  if(s&&s!==t)out.push(s);
+  for(const x of out.slice()){
+    if(FORMS.has(x))out.push(FORMS.get(x));
+    const v=x.match(/^(.*?)(iscono|isco|isci|isce|iamo|ate|ete|ite|ano|ono|o|i|a|e)$/);
+    if(v&&v[1].length>=2){
+      const st=[v[1],v[1]+'i'];if(/[cg]h$/.test(v[1]))st.push(v[1].slice(0,-1));
+      for(const s2 of st)for(const e of ['are','ere','ire','arsi','ersi','irsi'])out.push(s2+e);
+    }
+    const n=x.match(/^(.*?)(chi|ghi|che|ghe|i|e|a)$/);
+    if(n&&n[1].length>=2){if(n[2].length===3)out.push(n[1]+n[2][0]+'o',n[1]+n[2][0]+'a');else out.push(n[1]+'o',n[1]+'a',n[1]+'e',n[1]+'io')}
+  }
+  return out;
+}
+const BASE={il:'the',lo:'the (also: him, it)',la:'the (also: her, it)',i:'the',gli:'the (also: to him, to them)',le:'the (also: them, to her)',"l'":'the',un:'a, an',uno:'a, an',una:'a, an',"un'":'a, an',di:'of; from',a:'to; at; in',da:'from; by; at (someone\u2019s)',in:'in; to',con:'with',su:'on; about',per:'for; in order to',tra:'between; in (time)',fra:'between; in (time)',e:'and',ed:'and',o:'or',ma:'but',non:'not',che:'that; which; what',qual:'which, what',mi:'me; to me',ti:'you; to you',ci:'us; to us; there',vi:'you (plural); to you',li:'them',si:'oneself; one (impersonal)',mio:'my',mia:'my',miei:'my',mie:'my',tuo:'your',tua:'your',tuoi:'your',tue:'your',suo:'his; her; your (formal)',sua:'his; her; your (formal)',suoi:'his; her; your (formal)',sue:'his; her; your (formal)',nostro:'our',nostra:'our',vostro:'your (plural)',vostra:'your (plural)',del:'of the',dello:'of the',della:'of the',"dell'":'of the',dei:'of the',degli:'of the',delle:'of the',al:'to / at the',allo:'to / at the',alla:'to / at the',"all'":'to / at the',ai:'to / at the',agli:'to / at the',alle:'to / at the',dal:'from the',dallo:'from the',dalla:'from the',"dall'":'from the',dai:'from the',dagli:'from the',dalle:'from the',nel:'in the',nello:'in the',nella:'in the',"nell'":'in the',nei:'in the',negli:'in the',nelle:'in the',sul:'on the',sullo:'on the',sulla:'on the',"sull'":'on the',sui:'on the',sugli:'on the',sulle:'on the','sono':'I am; they are (essere)','sei':'you are (essere)','è':'is; you are, formal (essere)','siamo':'we are (essere)','siete':'you all are (essere)','ho':'I have (avere)','hai':'you have (avere)','ha':'has; you have, formal (avere)','abbiamo':'we have (avere)','avete':'you all have (avere)','hanno':'they have (avere)','faccio':'I do / make (fare)','fai':'you do / make (fare)','fa':'does / makes (fare)','facciamo':'we do / make (fare)','fate':'you all do / make (fare)','fanno':'they do / make (fare)','vado':'I go (andare)','vai':'you go (andare)','va':'goes (andare)','andiamo':'we go (andare)','andate':'you all go (andare)','vanno':'they go (andare)','posso':'I can (potere)','puoi':'you can (potere)','può':'can (potere)','possiamo':'we can (potere)','potete':'you all can (potere)','possono':'they can (potere)'};
+function lookup(tok){
+  const t=dk(tok).replace(/^'+|'+$/g,'');if(!t)return null;
+  for(const x of candidates(t)){const e=DICT.get(x);if(e&&e.length)return e}
+  const m=t.match(/^([a-z]+')(.+)$/);
+  for(const x of [t,m&&m[1]])if(x&&BASE[x])return [{it:x,en:BASE[x]}];
+  return null;
+}
+function tapHTML(s){
+  let depth=0;
+  return String(s||'').split(/([A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff']+)/).map((p,i)=>{
+    if(!(i%2)){for(const ch of p){if(ch==='(')depth++;else if(ch===')')depth=Math.max(0,depth-1)}return esc(p)}
+    if(!/[A-Za-z\u00c0-\u00ff]/.test(p)||(depth&&!lookup(p)))return esc(p);
+    return `<span class="w">${esc(p)}</span>`;
+  }).join('');
+}
+function setText(el,text,tap){if(tap)el.innerHTML=tapHTML(text);else el.textContent=text}
+let gl={tok:'',ctx:''};
+function hideGloss(){$('gloss').hidden=true;for(const w of $('stage').querySelectorAll('.w.on'))w.classList.remove('on')}
+function gloss(w){
+  for(const x of $('stage').querySelectorAll('.w.on'))x.classList.remove('on');
+  w.classList.add('on');
+  const tok=w.textContent,box=w.closest('p,button');
+  gl={tok,ctx:box?box.textContent:tok};
+  const e=lookup(tok),t=$('glossTxt');
+  t.textContent='';
+  if(e){
+    e.slice(0,2).forEach((c,i)=>{if(i)t.append(' \u00b7 ');const b=document.createElement('b');b.lang='it';b.textContent=c.it;t.append(b,' = '+c.en)});
+    $('glossAsk').hidden=true;
+  }else{
+    const b=document.createElement('b');b.lang='it';b.textContent=tok;t.append(b,ai?' isn\u2019t in your decks yet.':' isn\u2019t in your decks yet. Try the word list search below.');
+    $('glossAsk').hidden=!ai;
+  }
+  $('gloss').hidden=false;
+}
+const aiCache=new Map();
+async function askAI(q){
+  if(aiCache.has(q))return aiCache.get(q);
+  const r=await ai(q,{modelTier:'quick'});
+  const t=String((r&&r.text)||'').trim().replace(/^["\u201c]|["\u201d]$/g,'');
+  if(t)aiCache.set(q,t);
+  return t;
+}
+function aiErr(e,el){el.textContent=e&&e.code==='rate_limited'?'Too many questions right now. Try again in a minute.':'Couldn\u2019t ask Claude right now.';if(e&&e.code==='not_granted'){ai=null;updateAI()}}
+$('glossAsk').addEventListener('click',async()=>{
+  if(!ai)return;const t=$('glossTxt'),{tok,ctx}=gl;$('glossAsk').hidden=true;t.textContent='Asking Claude\u2026';
+  try{const a=await askAI(`A beginner is learning Italian. In the Italian text "${ctx}", what does the word "${tok}" mean? Reply with one short line only: the Italian dictionary form, a colon, then the English meaning. Example: "risposta: answer".`);if(gl.tok===tok)t.textContent=a||'No answer.'}
+  catch(e){aiErr(e,t)}
+});
+$('glossX').addEventListener('click',hideGloss);
+$('trBtn').addEventListener('click',async()=>{
+  if(!ai||!sess||!sess.cur)return;const c=sess.cur,el=$('cTr');$('trBtn').hidden=true;el.hidden=false;el.textContent='Translating\u2026';
+  try{const a=await askAI(`Translate this Italian sentence into natural English. Reply with the English translation only.\n\n${clean(c.s||c.it)}`);if(sess&&sess.cur===c)el.textContent=a||'No translation.'}
+  catch(e){aiErr(e,el)}
+});
+function updateAI(){$('trBtn').hidden=!(ai&&sess&&sess.shown&&sess.cur&&sess.cur.k==='g'&&sess.cur.s&&$('cTr').hidden)}
+$('stage').addEventListener('click',e=>{const w=e.target.closest('.w');if(w)gloss(w)});
+
+/* multiple choice */
+const FAM=[['il','lo','la',"l'",'i','gli','le'],['un','uno','una',"un'"],['del','dello','della',"dell'",'dei','degli','delle'],['al','allo','alla',"all'",'ai','agli','alle'],['dal','dallo','dalla',"dall'",'dai','dagli','dalle'],['nel','nello','nella',"nell'",'nei','negli','nelle'],['sul','sullo','sulla',"sull'",'sui','sugli','sulle'],['di','a','da','in','con','su','per','tra'],['mi','ti','lo','la','ci','vi','li','le','gli'],['mio','mia','miei','mie','tuo','tua','tuoi','tue'],['sempre','spesso','qualche volta','raramente','mai'],['bene','male','molto','poco'],['quanto','quanta','quanti','quante'],['anche','neanche','ancora','sempre'],['io','tu','lei','noi','voi','loro']];
+const low=s=>String(s).trim().toLowerCase();
+const capLike=(src,s)=>/^[A-ZÀ-Ý]/.test(src)?s.charAt(0).toUpperCase()+s.slice(1):s;
+function endVariants(w){
+  if(!/^[a-zà-ù]+$/i.test(w)||w.length<3)return [];
+  const m=w.match(/^(.*?)(he|hi|o|a|i|e)$/i);if(!m||m[1].length<2)return [];
+  const stem=m[1],hard=/[cg]$/i.test(stem);
+  return (hard?['o','a','hi','he','i']:['o','a','i','e']).map(e=>stem+e).filter(x=>low(x)!==low(w));
+}
+function regForms(inf){
+  const m=String(inf).match(/^([a-z]+?)(are|ere|ire)$/);if(!m)return [];
+  const st=m[1],t=m[2],h=/[cg]$/.test(st)&&t==='are'?'h':'';
+  const E=t==='are'?['o','i','a','iamo','ate','ano']:t==='ere'?['o','i','e','iamo','ete','ono']:['o','i','e','iamo','ite','ono'];
+  return E.map((e,i)=>(st+((i===1||i===3)?h:'')+e).replace(/ii/g,'i'));
+}
+function verbKey(s){const m=String(s).match(/\(([^)]+)\)\s*$/);if(!m)return '';const w=m[1].split(/[\s,]+/).filter(Boolean);return low(w[w.length-1]||'')}
+function distractors(c){
+  const right=sess.right;
+  if(Array.isArray(c.o)&&c.o.length)return c.o.map(String);
+  if(c.k!=='g'){
+    const field=sess.prod?'it':'en',promptF=sess.prod?'en':'it';
+    const ok=k=>k.k!=='g'&&k.id!==c.id&&low(k[promptF])!==low(c[promptF]);
+    let cand=shuffle((S.byDeck.get(c.deck)||[]).filter(ok).map(k=>k[field]));
+    if(cand.length<3)cand=cand.concat(shuffle(S.cards.filter(ok).map(k=>k[field])));
+    return cand;
+  }
+  const a=low(right);
+  for(const f of FAM)if(f.includes(a))return shuffle(f.filter(x=>x!==a)).map(x=>capLike(right,x));
+  const am=right.match(/^(il|lo|la|i|gli|le|un|uno|una)\s+(.+)$/i);
+  if(am){const def=!/^un/i.test(am[1]);const arts=(def?['il','lo','la','i','gli','le']:['un','uno','una']).filter(x=>x!==low(am[1]));return shuffle(arts).slice(0,2).map(x=>x+' '+am[2]).concat(endVariants(am[2]).map(v=>am[1]+' '+v))}
+  const ap=right.match(/^(l'|un')(.+)$/i);
+  if(ap)return (low(ap[1])==="l'"?['lo ','il ','la ']:['un ','uno ','una ']).map(x=>x+ap[2]);
+  const key=verbKey(c.it);
+  const same=key?shuffle(S.cards.filter(k=>k.k==='g'&&k.id!==c.id&&verbKey(k.it)===key).map(k=>String(k.en))):[];
+  if(/(are|ere|ire)$/.test(key))return same.concat(shuffle(regForms(key)));
+  const ev=endVariants(right);
+  if(new Set(same.map(low)).size>=3)return same.concat(ev);
+  if(ev.length>=3)return shuffle(ev).concat(same);
+  return same.concat(ev,shuffle((S.byDeck.get(c.deck)||[]).filter(k=>k.k==='g'&&k.id!==c.id).map(k=>String(k.en))),shuffle(S.cards.filter(k=>k.k==='g').map(k=>String(k.en))));
+}
+function buildOptions(c){
+  const right=sess.right,seen=new Set([low(right)]),pick=[];
+  for(const d of distractors(c)){const k=low(d);if(!k||seen.has(k))continue;seen.add(k);pick.push(d);if(pick.length===3)break}
+  sess.opts=shuffle([right,...pick]);
+  const lang=sess.prod||c.k==='g'?'it':'en';
+  $('opts').innerHTML=sess.opts.map((o,i)=>`<button type="button" data-i="${i}" lang="${lang}"><span>${i+1}</span><b>${esc(o)}</b></button>`).join('');
+}
+function choose(i){
+  if(!sess||sess.shown||sess.kind!=='choice'||!(i in sess.opts))return;
+  const ok=low(sess.opts[i])===low(sess.right);
+  const c=sess.cur,map=c.k==='g'?null:(sess.prod?S.it2en:S.en2it);
+  for(const b of $('opts').querySelectorAll('button')){
+    const j=Number(b.dataset.i),o=sess.opts[j];b.disabled=true;
+    if(low(o)===low(sess.right))b.classList.add('right');else if(j===i)b.classList.add('wrong');
+    let tr=map&&map.get(low(o));
+    if(c.k==='g'&&low(o)!==low(sess.right)){const k=dk(o).replace(ARTW,''),e=DICT.get(k);tr=e?e[0].en:(BASE[k]||'')}
+    if(tr){const s=document.createElement('small');s.className='og';s.lang=sess.prod?'en':'it';s.textContent=tr;b.querySelector('b').append(s)}
+  }
+  result(ok,ok?'Right!':'Not quite.');
+}
+
+/* typing */
+const ART=/^(?:(?:il|lo|la|i|gli|le|un|uno|una)\s+|(?:l'|un')\s*)/;
+const norm=s=>String(s||'').toLowerCase().replace(/[’`´]/g,"'").replace(/\([^)]*\)/g,' ').replace(/[.!?¿¡,;:"…]/g,' ').replace(/\s+/g,' ').trim();
+const deacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+function accepted(c){
+  const a=sess.right.replace(/^(il|lo|la|l')\/(il|lo|la|l')\s+/i,'');
+  const out=new Set();
+  const add=x=>{const n=norm(x);if(n){out.add(n);out.add(n.replace(ART,''))}};
+  add(a);
+  for(const part of a.split(/\s*\/\s*/))if(!part.startsWith('-'))add(part);
+  if(c.k==='g'){
+    const pw=new Set(norm(c.it).split(' '));
+    const rest=norm(a).split(' ').filter(w=>!pw.has(w)).join(' ');if(rest)out.add(rest);
+    const ap=norm(a).match(/^([a-z]+')/);if(ap){out.add(ap[1]);out.add(ap[1].slice(0,-1))}
+  }
+  out.delete('');return [...out];
+}
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 2;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+function check(){
+  if(!sess||sess.shown||sess.kind!=='type')return;
+  const t=norm($('typeIn').value);
+  if(!t){$('typeIn').focus();return}
+  const acc=accepted(sess.cur),tt=[t,t.replace(ART,'')].filter(Boolean);
+  let ok=tt.some(x=>acc.includes(x)),msg='Right!';
+  if(!ok&&tt.some(x=>acc.some(y=>deacc(y)===deacc(x)))){ok=true;msg='Right! Watch the accent.'}
+  if(!ok)msg=tt.some(x=>acc.some(y=>y.length>=4&&lev(deacc(y),deacc(x))===1))?'So close: one letter off.':'Not quite.';
+  $('typeIn').disabled=true;$('typeBox').querySelector('button').hidden=true;
+  result(ok,msg);
+}
+function result(ok,msg){
+  sess.shown=true;sess.ok=ok;
+  const v=$('verdict');v.textContent=msg;v.className='verdict '+(ok?'ok':'bad');v.hidden=false;
+  $('cBack').hidden=false;$('cont').hidden=false;$('ovrBtn').hidden=ok||sess.kind!=='type';
+  afterAnswer();
+  updateSay();
+  if(S.settings.autoSay&&(sess.prod||sess.cur.k==='g'))say();
+  try{$('contBtn').focus({preventScroll:true})}catch(e){}
+}
+function grade(g){
+  if(!sess||!sess.shown)return;
+  const c=sess.cur,t=today(),old=S.prog.get(c.id);
+  const p={box:0,reps:0,misses:0,lapses:0,first:t,...(old||{})};
+  p.reps=(p.reps||0)+1;p.last=t;
+  if(g===0){
+    if((p.box||0)>=2)p.lapses=(p.lapses||0)+1;
+    p.misses=(p.misses||0)+1;p.box=0;p.due=t;p.again=t;sess.again++;
+    sess.queue.shift();sess.queue.splice(Math.min(3,sess.queue.length),0,c.id);
+  }else{
+    p.box=Math.min((p.box||0)+(g===2?2:1),7);p.due=addDays(t,IV[p.box]);
+    sess.good++;sess.done++;sess.queue.shift();
+  }
+  S.prog.set(c.id,p);
+  const day={date:t,reviews:0,good:0,again:0,newSeen:0,...(S.days.get(t)||{})};
+  day.reviews++;if(g===0)day.again++;else day.good++;
+  if(!old)day.newSeen++;
+  day.learned=counts().learned;
+  S.days.set(t,day);
+  save('progress/'+c.id,p);save('days/'+t,day);
+  schedule();nextCard();
+}
+function finish(){
+  if(!sess)return;
+  const learned=counts().learned,gain=learned-sess.startLearned;
+  const total=sess.done+sess.again;
+  $('doneText').textContent=total?`${total} answers, ${sess.again} of them “again”. You now know ${learned} word${learned===1?'':'s'}${gain>0?`, ${gain} more than before this session`:''}.`:'No cards answered this time.';
+  sess=null;show('vDone');schedule();
+}
+
+/* ---------- speech: Claude's voice first, the device's Italian voice as a fallback ---------- */
+let itVoice=null,sayN=0,noteT=0,noted=false;
+function pickVoice(){try{const vs=window.speechSynthesis?window.speechSynthesis.getVoices():[];itVoice=vs.find(v=>/^it([-_]|$)/i.test(v.lang))||null}catch(e){itVoice=null}updateSay();renderSpeech()}
+function canSpeak(){return !!(itVoice||tts)}
+function clean(s){return String(s||'').replace(/\/-[a-zà-ù]+/gi,'').replace(/\([^)]*\)/g,'').replace(/…|\.\.\./g,' ').replace(/\s+/g,' ').trim()}
+function sayText(){
+  if(!sess||!sess.cur)return '';
+  const c=sess.cur;
+  if(c.k==='g')return sess.shown?clean(c.s||''):'';
+  if(sess.prod&&!sess.shown)return '';
+  return clean(c.it);
+}
+function note(msg,user){if(!user&&noted)return;noted=true;const n=$('toast');n.textContent=msg;n.hidden=false;clearTimeout(noteT);noteT=setTimeout(()=>{n.hidden=true},5000)}
+function sayOn(on){$('say').classList.toggle('on',on)}
+function deviceSay(t,n,user){
+  const ss=window.speechSynthesis;
+  if(!itVoice||!ss){sayOn(false);note('Sound isn’t available here.',user);return}
+  try{
+    ss.cancel();
+    const u=new SpeechSynthesisUtterance(t);u.voice=itVoice;u.lang=itVoice.lang;u.rate=0.95;
+    let started=false;
+    u.onstart=()=>{started=true};
+    u.onend=()=>{if(n===sayN)sayOn(false)};
+    u.onerror=e=>{sayOn(false);if(!started&&e.error!=='interrupted'&&e.error!=='canceled')note('Couldn’t play the sound ('+(e.error||'error')+').',user)};
+    ss.speak(u);
+    setTimeout(()=>{if(n===sayN&&!started&&!ss.speaking){sayOn(false);note('No sound? Check that your phone isn’t on silent.',user)}},2000);
+  }catch(e){sayOn(false);note('Couldn’t play the sound.',user)}
+}
+function say(t,user){
+  t=t||sayText();if(!t)return;
+  const n=++sayN;sayOn(true);
+  if(tts){
+    tts.speak(t,{language:'it',rate:0.9}).then(()=>{if(n===sayN)sayOn(false)},e=>{
+      if(n!==sayN)return;
+      const c=e&&e.code;
+      if(c==='busy'||c==='rate_limited'){sayOn(false);note('The voice is busy right now. Try again in a moment.',user);return}
+      if(c==='viewer_stopped'||c==='stopped'||c==='interrupted'){sayOn(false);return}
+      if(c==='not_granted'){tts=null;updateSay();renderSpeech()}
+      if(itVoice)deviceSay(t,n,user);else{sayOn(false);note('Couldn’t play the sound'+(c?' ('+c+')':'')+'.',user)}
+    });
+    return;
+  }
+  deviceSay(t,n,user);
+}
+function updateSay(){$('say').hidden=!(canSpeak()&&sayText())}
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function renderSpeech(){$('silentTip').hidden=!(IOS&&canSpeak());$('autoWrap').hidden=!canSpeak();$('autoSay').checked=!!S.settings.autoSay}
+$('say').addEventListener('click',()=>say('',true));
+try{if(window.speechSynthesis){pickVoice();window.speechSynthesis.addEventListener('voiceschanged',pickVoice)}}catch(e){}
+
+/* ---------- rendering ---------- */
+function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
+function render(){
+  if(!S.got.decks||!S.got.prog)return;
+  const c=counts(),due=dueCards().length,nl=Math.min(newLeft(),c.new);
+  $('pDue').textContent=due;$('pNew').textContent=nl;$('pLearned').textContent=c.learned;
+  if(document.activeElement!==$('npd'))$('npd').value=Number(S.settings.newPerDay)||25;
+  if(!sess&&$('vDone').hidden)renderStart(c,due,nl);
+  renderNums(c);renderChunks();renderDays();renderTrouble();renderWords();
+}
+function renderStart(c,due,nl){
+  show('vStart');
+  const next=unseen()[0];
+  if(!S.cards.length){
+    $('startChunk').textContent='No cards yet';
+    $('startTitle').textContent='Your decks are empty';
+    $('startHint').textContent='Ask Claude to add the words from your course.';
+    $('startBtn').hidden=true;
+  }else if(due+nl===0){
+    $('startChunk').textContent=next?'Next new cards from: '+next.chunk:'Every card has been introduced';
+    $('startTitle').textContent='All done for today';
+    const fut=S.cards.map(k=>S.prog.get(k.id)).filter(p=>p&&p.due>today()).map(p=>p.due).sort();
+    const nd=fut[0];
+    $('startHint').textContent=nd?`Next reviews: ${nd===addDays(today(),1)?'tomorrow':nd} (${fut.filter(x=>x===nd).length} cards).`:'';
+    $('startBtn').hidden=true;
+  }else{
+    $('startChunk').textContent=next&&nl?'New cards from: '+next.chunk:'Reviews only today';
+    $('startTitle').textContent=[due?`${due} to review`:'',nl?`${nl} new`:''].filter(Boolean).join(' · ');
+    $('startHint').textContent='Tip: tap any underlined Italian word on a card to see what it means.';
+    $('startBtn').hidden=false;
+  }
+  const m=mode();
+  for(const b of $('modeSeg').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.m===m));
+  $('modeHint').textContent=MODE_HINT[m];
+  renderSpeech();
+  const r=S.report;
+  if(r&&r.note){$('noteHead').textContent='Claude’s note · '+String(r.date||'');$('noteText').textContent=String(r.note);$('note').hidden=false}else $('note').hidden=true;
+}
+function renderNums(c){
+  const total=S.cards.length-c.skipped;
+  $('nLearned').textContent=c.learned;
+  $('nLearnedSub').textContent=`learned of ${total} (${total?Math.round(100*c.learned/total):0}%)`+(c.skipped?` · ${c.skipped} skipped`:'');
+  $('nLearning').textContent=c.learning;$('nNew').textContent=c.new;
+  let d=today(),streak=0;
+  if(!((S.days.get(d)||{}).reviews>0))d=addDays(d,-1);
+  while((S.days.get(d)||{}).reviews>0){streak++;d=addDays(d,-1)}
+  $('nStreak').textContent=streak;
+  let rv=0,ok=0;for(let i=0;i<7;i++){const x=S.days.get(addDays(today(),-i));if(x){rv+=x.reviews||0;ok+=x.good||0}}
+  $('nAcc').textContent=rv?Math.round(100*ok/rv)+'%':'–';
+}
+function renderChunks(){
+  const next=unseen()[0],nextKey=next?(next.practice?'__p':next.deck):null;
+  const seq=deckSeq().map(d=>d.id);
+  const groups=[],by=new Map();
+  for(const d of S.decks){
+    const key=isPractice(d)?'__p':d.id;let g=by.get(key);
+    if(!g){g={key,title:key==='__p'?'Practice cards from Claude':String(d.title||d.id),cards:[],rank:key==='__p'?-1:(seq.indexOf(d.id)<0?1e6+(d.order??99):seq.indexOf(d.id))};by.set(key,g);groups.push(g)}
+    g.cards.push(...(S.byDeck.get(d.id)||[]));
+  }
+  groups.sort((a,b)=>a.rank-b.rank);
+  $('chunks').innerHTML=groups.filter(g=>g.cards.length).map(g=>{
+    let l=0,p=0,u=0;for(const k of g.cards){const s=stat(k);if(s==='learned')l++;else if(s==='learning')p++;else u++}
+    const t=g.cards.length,sk=g.key!=='__p'&&skipped(g.key),isNext=g.key===nextKey,open=openD.has(g.key);
+    const tag=sk?'<span class="tag tag-skip">Skipped</span>':isNext?'<span class="tag tag-next">Next up</span>':l===t?'<span class="tag tag-done">Done</span>':'';
+    const id=esc(g.key);
+    let acts='';
+    if(g.key!=='__p'){
+      if(sk)acts=`<button class="pri" data-act="unskip" data-d="${id}">Unskip</button>`;
+      else if(u){acts=(isNext?'':`<button class="pri" data-act="first" data-d="${id}">Learn next</button>`)+`<button data-act="skip" data-d="${id}">Skip</button>`}
+    }
+    const note=sk?'<p class="mute small">New cards from this deck are paused. Cards you started still come back for review.</p>':(!u?'<p class="mute small">Every card in this deck has been introduced.</p>':'');
+    const items=open?g.cards.map(k=>{const s=stat(k);return `<li><span class="it" lang="it">${esc(k.it)}</span><span class="en">${esc(k.en)}</span><span class="st st-${s}">${LAB[s]}</span></li>`}).join(''):'';
+    return `<details class="deck${isNext?' next':''}${sk?' skip':''}" data-d="${id}"${open?' open':''}><summary><span class="dt">${esc(g.title)}${tag}</span><span class="dn">${l} / ${t} learned</span><span class="stack"><i class="cL" style="width:${100*l/t}%"></i><i class="cG" style="width:${100*p/t}%"></i></span></summary><div class="dbody">${acts?`<div class="dacts">${acts}</div>`:''}${note}<ul class="list">${items}</ul></div></details>`;
+  }).join('')||'<p class="mute">No decks yet.</p>';
+}
+function renderDays(){
+  const ds=[];for(let i=13;i>=0;i--)ds.push(addDays(today(),-i));
+  const vals=ds.map(d=>(S.days.get(d)||{}).reviews||0),max=Math.max(10,...vals);
+  const wd=['S','M','T','W','T','F','S'];
+  $('days').innerHTML=ds.map((d,i)=>`<div class="day${i===13?' today':''}"><em>${vals[i]||''}</em><i style="height:${100*vals[i]/max}%"></i></div>`).join('');
+  $('dlab').innerHTML=ds.map(d=>{const [y,m,dd]=d.split('-').map(Number);return `<span>${wd[new Date(y,m-1,dd).getDay()]}</span>`}).join('');
+}
+function renderTrouble(){
+  const rows=S.cards.map(k=>({k,p:S.prog.get(k.id)})).filter(x=>x.p&&(x.p.misses||0)>0).sort((a,b)=>(b.p.misses-a.p.misses)||((a.p.box||0)-(b.p.box||0))).slice(0,8);
+  $('trouble').innerHTML=rows.length?rows.map(({k,p})=>`<li><b lang="it">${esc(k.k==='g'?k.it+' → '+k.en:k.it)}</b><span>${k.k==='g'?'':esc(k.en)+' · '}missed ${p.misses}×</span></li>`).join(''):'<li class="mute">Nothing yet. Words you miss will show up here.</li>';
+}
+function renderWords(){
+  const q=$('q').value.trim().toLowerCase();
+  const m=S.cards.filter(k=>(filter==='all'||stat(k)===filter)&&(!q||String(k.it).toLowerCase().includes(q)||String(k.en).toLowerCase().includes(q)));
+  const lim=showAll?m.length:100;
+  $('wCount').textContent=`${m.length} card${m.length===1?'':'s'}`;
+  $('list').innerHTML=m.slice(0,lim).map(k=>{const s=stat(k);return `<li><span class="it" lang="it">${esc(k.it)}</span><span class="en">${esc(k.en)}</span><span class="st st-${s}">${LAB[s]}</span></li>`}).join('');
+  $('more').hidden=m.length<=lim;$('more').textContent=`Show all ${m.length}`;
+}
+
+/* ---------- events ---------- */
+$('startBtn').addEventListener('click',startSession);
+$('show').addEventListener('click',reveal);
+$('face').addEventListener('click',e=>{if(!e.target.closest('.w'))reveal()});
+$('grades').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b)grade(Number(b.dataset.g))});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)choose(Number(b.dataset.i))});
+$('typeBox').addEventListener('submit',e=>{e.preventDefault();check()});
+$('contBtn').addEventListener('click',()=>{if(sess&&sess.shown)grade(sess.ok?1:0)});
+$('ovrBtn').addEventListener('click',()=>{if(sess&&sess.shown)grade(1)});
+$('stop').addEventListener('click',finish);
+$('backBtn').addEventListener('click',()=>{show('vStart');schedule()});
+$('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.dataset.m===mode())return;S.settings={...S.settings,mode:b.dataset.m};save('meta/settings',S.settings);schedule()});
+$('autoSay').addEventListener('change',()=>{S.settings={...S.settings,autoSay:$('autoSay').checked};save('meta/settings',S.settings)});
+document.addEventListener('keydown',e=>{
+  const ctl=e.target.closest&&e.target.closest('input,textarea,button,summary');
+  if($('vCard').hidden||!sess||(ctl&&ctl.offsetParent!==null))return;
+  if(sess.kind!=='flip'){
+    if(sess.shown&&(e.key==='Enter'||e.key===' ')){e.preventDefault();grade(sess.ok?1:0)}
+    else if(!sess.shown&&sess.kind==='choice'&&/^[1-4]$/.test(e.key)){e.preventDefault();choose(Number(e.key)-1)}
+    return;
+  }
+  if((e.key===' '||e.key==='Enter')&&!sess.shown){e.preventDefault();reveal()}
+  else if(['1','2','3'].includes(e.key)&&sess.shown){e.preventDefault();grade(Number(e.key)-1)}
+});
+for(const b of document.querySelectorAll('.chip'))b.addEventListener('click',()=>{filter=b.dataset.f;showAll=false;for(const x of document.querySelectorAll('.chip'))x.setAttribute('aria-pressed',String(x===b));renderWords()});
+$('q').addEventListener('input',()=>{showAll=false;renderWords()});
+$('more').addEventListener('click',()=>{showAll=true;renderWords()});
+$('chunks').addEventListener('toggle',e=>{const d=e.target;if(!(d instanceof HTMLDetailsElement))return;const id=d.dataset.d,was=openD.has(id);if(d.open){openD.add(id);if(!was)renderChunks()}else openD.delete(id)},true);
+$('chunks').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(b)setDeck(b.dataset.act,b.dataset.d)});
+$('npd').addEventListener('change',()=>{const v=Math.max(1,Math.min(100,Math.round(Number($('npd').value)||25)));$('npd').value=v;if(v!==Number(S.settings.newPerDay)){S.settings={...S.settings,newPerDay:v};save('meta/settings',S.settings);schedule()}});
+
+/* ---------- loading ---------- */
+function offline(t,x){$('loadTitle').textContent=t;$('loadText').textContent=x;show('vLoad')}
+function onErr(e){warn('Couldn’t load your cards ('+((e&&e.code)||'error')+'). Reopen the page later.')}
+(async()=>{
+  if(!(window.claude&&typeof window.claude.use==='function')){offline('Open this page on claude.ai','Your cards and progress are stored with the page there.');return}
+  const timer=setTimeout(()=>{if(!(S.got.decks&&S.got.prog))offline('Still connecting…','Your saved cards can’t be reached yet. This page will update by itself once they load.')},10000);
+  try{db=await window.claude.use('db')}catch(e){db=null}
+  if(!db){clearTimeout(timer);offline('Cards not available here','Open the page while signed in to claude.ai to study and save progress.');return}
+  db.collection('decks').onSnapshot(s=>{S.decks=s.docs.map(d=>({id:d.id,...d.data()}));S.got.decks=true;if(!s.metadata.fromCache&&S.got.prog)clearTimeout(timer);rebuildCards();buildDict();schedule()},onErr);
+  db.collection('progress').onSnapshot(s=>{for(const ch of s.docChanges()){if(ch.type==='removed')S.prog.delete(ch.doc.id);else if(!(sess&&S.prog.has(ch.doc.id)&&ch.doc.metadata.fromCache))S.prog.set(ch.doc.id,{...ch.doc.data()})}S.got.prog=true;if(!s.metadata.fromCache&&S.got.decks)clearTimeout(timer);schedule()},onErr);
+  db.collection('days').where('date','>=',addDays(today(),-60)).onSnapshot(s=>{for(const ch of s.docChanges()){if(ch.type==='removed')S.days.delete(ch.doc.id);else S.days.set(ch.doc.id,{...ch.doc.data()})}schedule()},onErr);
+  db.doc('meta/settings').onSnapshot(s=>{if(s.exists){const d=s.data();S.settings={newPerDay:25,...d,skip:arr(d.skip),first:arr(d.first)}}schedule()},onErr);
+  db.collection('reports').orderBy('date','desc').limit(1).onSnapshot(s=>{S.report=s.docs[0]?{...s.docs[0].data()}:null;schedule()},onErr);
+  window.claude.use('tts').then(t=>{tts=t||null;updateSay();renderSpeech()}).catch(()=>{});
+  window.claude.use('sample').then(s=>{ai=s||null;updateAI()}).catch(()=>{});
+})();
+}
+</script>
+<script>
+{let arm=0;const b=document.getElementById('resetBtn');b.addEventListener('click',()=>{if(!arm){b.textContent='Tap again to delete all your progress';arm=setTimeout(()=>{arm=0;b.textContent='Reset my progress'},4000);return}clearTimeout(arm);window.__italianoReset()})}
+</script>
+</body>
+</html>
